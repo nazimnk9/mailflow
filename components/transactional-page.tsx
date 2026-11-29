@@ -1090,9 +1090,9 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
                 </small>
               </span>
               <div className="event-badges-col">
-                <span className={`node-pill node-pill-${mail.node || '158'}`}>
+                {/* <span className={`node-pill node-pill-${mail.node || '158'}`}>
                   {mail.node || 'node-158'}
-                </span>
+                </span> */}
                 <StatusBadge status={mail.status || 'pending'} />
               </div>
               <span className="event-time">

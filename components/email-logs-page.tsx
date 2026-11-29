@@ -447,7 +447,7 @@ export function EmailLogsPage({
                     <th>Message &amp; Recipient</th>
                     <th>Status</th>
                     <th>From Address</th>
-                    <th>Node</th>
+                    {/* <th>Node</th> */}
                     <th>Events</th>
                     <th>Created At</th>
                     <th style={{ textAlign: 'right', width: '60px' }}>Actions</th>
@@ -517,11 +517,11 @@ export function EmailLogsPage({
                         <td>
                           <span className="log-from-email">{mail.from_email}</span>
                         </td>
-                        <td>
+                        {/* <td>
                           <span className={`node-pill node-pill-${mail.node || '158'}`}>
                             {mail.node || 'node-158'}
                           </span>
-                        </td>
+                        </td> */}
                         <td>
                           <span className="events-count-badge">
                             {eventsCount} {eventsCount === 1 ? 'event' : 'events'}
