@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { WorkspaceGate } from '@/components/workspace-gate'
+import { CreateWorkspaceModal } from '@/components/create-workspace-modal'
 import { dashboardNav, type MockRow } from '@/lib/mock-data'
 import { createContact, issueApiKey, verifySendingDomain } from '@/lib/services'
 import { DashboardContent } from '@/components/dashboard-content'
@@ -294,6 +295,7 @@ export function DashboardApp({ route }: { route: string }) {
   )
 
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>(() => authToken.getWorkspaceId() || '')
+  const [createWorkspaceOpen, setCreateWorkspaceOpen] = useState(false)
 
   useEffect(() => {
     if (workspaces.length === 0) return
@@ -498,24 +500,16 @@ export function DashboardApp({ route }: { route: string }) {
                 ))}
               </>
             )}
-            <Link
-              href="/app/settings/team"
-              className="workspace-manage-link"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '8px',
-                marginTop: '4px',
-                borderRadius: '7px',
-                fontSize: '13.5px',
-                fontWeight: 600,
+            <button
+              type="button"
+              onClick={() => {
+                setWorkspaceOpen(false)
+                setCreateWorkspaceOpen(true)
               }}
-              onClick={() => setWorkspaceOpen(false)}
             >
-              <Settings2 size={15} />
-              <span>Workspace &amp; team settings</span>
-            </Link>
+              <Plus size={15} />
+              <span>Create workspace</span>
+            </button>
           </div>
         )}
       </div>
@@ -822,6 +816,20 @@ export function DashboardApp({ route }: { route: string }) {
       <footer className="dashboard-footer"><span>© 2026 MetroVPS frontend demo</span><span><span className="status-dot green-dot" /> All systems operational</span></footer>
     </div>
     {dialog && <div className="dialog-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setDialog(null) }}><section ref={dialogRef} className="action-dialog" role="dialog" aria-modal="true" aria-labelledby="action-dialog-title"><button className="dialog-close" aria-label="Close dialog" onClick={() => setDialog(null)}><X size={18} /></button>{dialogSuccess ? <div className="dialog-success"><span><Sparkles size={21} /></span><h2 id="action-dialog-title">All set</h2><p>{dialog === 'domain' ? 'Your demo domain verification was queued.' : dialog === 'ticket' ? 'Your demo support request was submitted. No message was sent.' : 'Your demo workspace has been updated.'}</p><button className="button button-primary" onClick={() => setDialog(null)}>Done</button></div> : <><div className="dialog-icon">{dialog === 'key' ? <Braces size={19} /> : dialog === 'domain' ? <Globe2 size={19} /> : dialog === 'ticket' ? <LifeBuoy size={19} /> : <ContactRound size={19} />}</div><div className="eyebrow">DEMO WORKSPACE</div><h2 id="action-dialog-title">{dialog === 'contact' ? 'Add a contact' : dialog === 'key' ? 'Create an API key' : dialog === 'domain' ? 'Add a sending domain' : dialog === 'list' ? 'Create a contact list' : dialog === 'form' ? 'Create a signup form' : dialog === 'ticket' ? 'Create a support ticket' : 'Add a contact attribute'}</h2><p>{dialog === 'contact' ? 'Add a sample subscriber to your audience.' : dialog === 'key' ? 'Create a masked demo credential for your integration.' : dialog === 'domain' ? 'Start domain authentication and verification.' : dialog === 'list' ? 'Create a list to organize your audience.' : dialog === 'form' ? 'Create a reusable signup form for your website.' : dialog === 'ticket' ? 'Tell our team what you need help with.' : 'Add an attribute to describe your contacts.'}</p><form onSubmit={submitAction} className="dialog-form">{dialog === 'contact' && <><label>Name<input placeholder="Jordan Rivera" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label><label>Email address<input type="email" placeholder="jordan@company.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'dialog-email-error' : undefined} {...register('email')} />{errors.email && <small id="dialog-email-error" role="alert">{errors.email.message}</small>}</label></>}{(dialog === 'key' || dialog === 'list' || dialog === 'form' || dialog === 'attribute') && <label>{dialog === 'key' ? 'Key name' : dialog === 'list' ? 'List name' : dialog === 'form' ? 'Form name' : 'Attribute name'}<input placeholder={dialog === 'key' ? 'Production · Core API' : dialog === 'list' ? 'Product updates' : dialog === 'form' ? 'Newsletter signup' : 'Lifecycle stage'} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label>}{dialog === 'domain' && <label>Sending domain<input placeholder="mail.yourcompany.com" aria-invalid={Boolean(errors.domain)} aria-describedby={errors.domain ? 'dialog-domain-error' : undefined} {...register('domain')} />{errors.domain && <small id="dialog-domain-error" role="alert">{errors.domain.message}</small>}</label>}{dialog === 'ticket' && <><label>Your name<input placeholder="Alex Morgan" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label><label>Email address<input type="email" placeholder="you@company.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'dialog-email-error' : undefined} {...register('email')} />{errors.email && <small id="dialog-email-error" role="alert">{errors.email.message}</small>}</label><label>How can we help?<textarea rows={4} placeholder="Describe what you need help with…" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'dialog-message-error' : undefined} {...register('message')} />{errors.message && <small id="dialog-message-error" role="alert">{errors.message.message}</small>}</label></>}<button type="submit" className="button button-primary dialog-submit" disabled={isSubmitting}>{isSubmitting ? 'Saving…' : dialog === 'contact' ? 'Add contact' : dialog === 'key' ? 'Create key' : dialog === 'domain' ? 'Continue to DNS setup' : dialog === 'list' ? 'Create list' : dialog === 'form' ? 'Create form' : dialog === 'ticket' ? 'Submit ticket' : 'Add attribute'}</button><span className="dialog-demo-note">No data is sent to an external service.</span></form></>}</section></div>}
+    <CreateWorkspaceModal
+      isOpen={createWorkspaceOpen}
+      onClose={() => setCreateWorkspaceOpen(false)}
+      onCreated={async (wsId, wsName) => {
+        setCreateWorkspaceOpen(false)
+        if (wsId) {
+          authToken.setWorkspaceId(wsId)
+          setActiveWorkspaceId(wsId)
+        }
+        await refetchWorkspaces()
+        await queryClient.invalidateQueries()
+        setNotice(`Workspace "${wsName}" created and activated.`)
+      }}
+    />
     {notice && <div className="toast-message" role="status"><span className="toast-check">✓</span>{notice}<button aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={14} /></button></div>}
   </div>
 }
