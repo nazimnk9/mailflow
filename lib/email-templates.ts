@@ -19,14 +19,14 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
     tag: 'Feature Release',
     color: 'blue',
     description: 'High-converting announcement template with gradient hero, feature highlight cards, and social proof.',
-    subject: 'Introducing MetroMail v2.4: Smarter Delivery & AI Insights',
+    subject: 'Introducing MetroVPS v2.4: Smarter Delivery & AI Insights',
     preheader: 'See what is new in the latest update to boost your email performance.',
-    plainText: `METROMAIL - PRODUCT UPDATE (v2.4)
+    plainText: `METROVPS - PRODUCT UPDATE (v2.4)
 =====================================
 
 Hey {{first_name}},
 
-We are thrilled to introduce MetroMail v2.4 — our biggest update yet, engineered to keep your messages in the primary inbox.
+We are thrilled to introduce MetroVPS v2.4 — our biggest update yet, engineered to keep your messages in the primary inbox.
 
 WHAT'S NEW:
 * Smart Queueing: Intelligently balance send volume across Gmail, Outlook, and Yahoo.
@@ -36,11 +36,11 @@ WHAT'S NEW:
 Ready to explore what's new?
 Try the new features now: https://app.metrovps.com/campaigns
 
-"MetroMail reduced our bounce rate by 84% in just 3 weeks."
+"MetroVPS reduced our bounce rate by 84% in just 3 weeks."
 — Sarah Lind, VP Engineering at CloudFlow
 
 Best,
-The MetroMail Team
+The MetroVPS Team
 
 --
 You received this email because you subscribed to product updates.
@@ -64,7 +64,7 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="display:inline-block;padding:6px 12px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;font-size:14px;font-weight:700;border-radius:6px;letter-spacing:0.5px;">MetroMail</span>
+                    <span style="display:inline-block;padding:6px 12px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;font-size:14px;font-weight:700;border-radius:6px;letter-spacing:0.5px;">MetroVPS</span>
                   </td>
                   <td align="right">
                     <span style="display:inline-block;padding:4px 10px;background:#eef2ff;color:#3654d8;font-size:11px;font-weight:600;border-radius:999px;">WHAT'S NEW IN V2.4</span>
@@ -125,7 +125,7 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
 
               <!-- Quote / Social Proof -->
               <div style="margin-top:30px;padding:16px 20px;border-left:3px solid #1374f8;background:#f0f7ff;border-radius:0 8px 8px 0;">
-                <p style="margin:0;font-size:13px;font-style:italic;color:#1e3a8a;line-height:1.5;">“MetroMail reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.”</p>
+                <p style="margin:0;font-size:13px;font-style:italic;color:#1e3a8a;line-height:1.5;">“MetroVPS reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.”</p>
                 <span style="display:block;margin-top:6px;font-size:12px;font-weight:600;color:#2563eb;">— Sarah Lind, VP Engineering at CloudFlow</span>
               </div>
             </td>
@@ -133,7 +133,7 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
           <!-- Footer -->
           <tr>
             <td style="padding:24px 36px;background-color:#f8fafc;border-top:1px solid #edf2f7;text-align:center;">
-              <p style="margin:0 0 10px;font-size:12px;color:#94a3b8;line-height:1.5;">You received this email because you are subscribed to product updates.<br>MetroMail Cloud Inc. · 100 Montgomery St, Suite 1200 · San Francisco, CA</p>
+              <p style="margin:0 0 10px;font-size:12px;color:#94a3b8;line-height:1.5;">You received this email because you are subscribed to product updates.<br>MetroVPS Cloud Inc. · 100 Montgomery St, Suite 1200 · San Francisco, CA</p>
               <p style="margin:0;font-size:12px;color:#64748b;">
                 <a href="{{unsubscribe_link}}" style="color:#64748b;text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; 
                 <a href="https://app.metrovps.com/preferences" style="color:#64748b;text-decoration:underline;">Preferences</a> &nbsp;&middot;&nbsp; 
@@ -183,7 +183,7 @@ Every plan includes:
 Offer expires in 48 hours. Don't miss out!
 
 Best,
-The MetroMail Team`,
+The MetroVPS Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -278,7 +278,7 @@ Time: 2:00 PM EST / 11:00 AM PST
 Duration: 45 minutes + Live Q&A
 
 FEATURED SPEAKER:
-Sarah Jenkins — Head of Deliverability at MetroMail
+Sarah Jenkins — Head of Deliverability at MetroVPS
 Former deliverability architect at Fortune 500 email networks.
 
 KEY TAKEAWAYS:
@@ -340,7 +340,7 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
                   </td>
                   <td style="padding-left:14px;vertical-align:middle;">
                     <strong style="display:block;font-size:14px;color:#0f172a;">Sarah Jenkins</strong>
-                    <span style="font-size:12px;color:#64748b;">Head of Deliverability &middot; MetroMail</span>
+                    <span style="font-size:12px;color:#64748b;">Head of Deliverability &middot; MetroVPS</span>
                   </td>
                 </tr>
               </table>
@@ -367,7 +367,7 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
           <!-- Footer -->
           <tr>
             <td style="padding:20px 36px;background-color:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;">
-              <p style="margin:0 0 4px;">MetroMail Live Events &middot; Empowering developers to send better email.</p>
+              <p style="margin:0 0 4px;">MetroVPS Live Events &middot; Empowering developers to send better email.</p>
               <a href="{{unsubscribe_link}}" style="color:#94a3b8;text-decoration:underline;">Unsubscribe</a>
             </td>
           </tr>
@@ -385,9 +385,9 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
     tag: 'Newsletter',
     color: 'cyan',
     description: 'Editorial digest format with issue numbering, featured story card, quick snippets, and feedback poll.',
-    subject: 'MetroMail Dispatch #48: The Future of Email Deliverability',
+    subject: 'MetroVPS Dispatch #48: The Future of Email Deliverability',
     preheader: 'Your weekly breakdown of email infrastructure trends, tips, and tutorials.',
-    plainText: `METROMAIL DISPATCH · ISSUE #48
+    plainText: `METROVPS DISPATCH · ISSUE #48
 ==============================
 
 Hey {{first_name}},
@@ -478,7 +478,7 @@ Unsubscribe: {{unsubscribe_link}}`,
           <!-- Footer -->
           <tr>
             <td style="padding:24px 36px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;font-size:12px;color:#94a3b8;">
-              <p style="margin:0 0 8px;">Curated by the MetroMail Engineering &amp; Growth Team.</p>
+              <p style="margin:0 0 8px;">Curated by the MetroVPS Engineering &amp; Growth Team.</p>
               <a href="{{unsubscribe_link}}" style="color:#94a3b8;text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; 
               <a href="https://app.metrovps.com/preferences" style="color:#94a3b8;text-decoration:underline;">Preferences</a>
             </td>
@@ -497,9 +497,9 @@ Unsubscribe: {{unsubscribe_link}}`,
     tag: 'Formal Letter',
     color: 'navy',
     description: 'Traditional corporate letterhead with clean typography, formal executive structure, and signature block.',
-    subject: 'Important Update Regarding Your MetroMail Enterprise Services',
+    subject: 'Important Update Regarding Your MetroVPS Enterprise Services',
     preheader: 'A personal update from our CEO regarding network expansion and security upgrades.',
-    plainText: `METROMAIL CLOUD INC.
+    plainText: `METROVPS CLOUD INC.
 100 Montgomery Street, Suite 1200
 San Francisco, CA 94104
 
@@ -526,7 +526,7 @@ Warm regards,
 
 Alex Morgan
 Chief Executive Officer
-MetroMail Cloud Inc.
+MetroVPS Cloud Inc.
 alex@metrovps.com
 
 --
@@ -550,7 +550,7 @@ Manage preferences: {{unsubscribe_link}}`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;color:#0f172a;">METROMAIL CLOUD INC.</span>
+                    <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;color:#0f172a;">METROVPS CLOUD INC.</span>
                   </td>
                   <td align="right" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">
                     November 16, 2026
@@ -584,7 +584,7 @@ Manage preferences: {{unsubscribe_link}}`,
                 <p style="margin:0 0 8px;font-size:15px;color:#1e293b;">Warm regards,</p>
                 <div style="font-family:'Brush Script MT',cursive,serif;font-size:26px;color:#0f172a;margin:10px 0 6px;">Alex Morgan</div>
                 <strong style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:#0f172a;">Alex Morgan</strong>
-                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">Chief Executive Officer &middot; MetroMail Cloud Inc.</span>
+                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">Chief Executive Officer &middot; MetroVPS Cloud Inc.</span>
                 <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">alex@metrovps.com</span>
               </div>
             </td>
@@ -592,7 +592,7 @@ Manage preferences: {{unsubscribe_link}}`,
           <!-- Formal Legal Footer -->
           <tr>
             <td style="padding-top:40px;border-top:1px solid #e2e8f0;margin-top:30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:11px;color:#94a3b8;line-height:1.5;text-align:center;">
-              MetroMail Cloud Inc. &middot; 100 Montgomery Street, Suite 1200 &middot; San Francisco, CA 94104<br>
+              MetroVPS Cloud Inc. &middot; 100 Montgomery Street, Suite 1200 &middot; San Francisco, CA 94104<br>
               This official notification was transmitted to {{email}}.<br>
               <a href="{{unsubscribe_link}}" style="color:#64748b;text-decoration:underline;">Communication Preferences</a>
             </td>
@@ -611,9 +611,9 @@ Manage preferences: {{unsubscribe_link}}`,
     tag: 'Onboarding',
     color: 'green',
     description: 'Friendly onboarding email with numbered 3-step checklist, documentation links, and primary getting-started CTA.',
-    subject: 'Welcome to MetroMail! Here is how to get started in 5 minutes',
+    subject: 'Welcome to MetroVPS! Here is how to get started in 5 minutes',
     preheader: 'Follow these 3 quick steps to send your first message.',
-    plainText: `WELCOME TO METROMAIL!
+    plainText: `WELCOME TO METROVPS!
 =====================
 
 Hey {{first_name}},
@@ -637,13 +637,13 @@ Need any help? Our team of deliverability engineers is here 24/7.
 Just reply to this email or visit our help center: https://app.metrovps.com/support
 
 Best,
-The MetroMail Team`,
+The MetroVPS Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to MetroMail</title>
+  <title>Welcome to MetroVPS</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f0fdf4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;">
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#f0fdf4;padding:30px 15px;">
@@ -654,7 +654,7 @@ The MetroMail Team`,
           <tr>
             <td style="padding:32px 36px 20px;text-align:center;background:linear-gradient(180deg,#dcfce7,#ffffff);">
               <div style="width:52px;height:52px;border-radius:12px;background:#16a34a;color:#ffffff;display:inline-block;text-align:center;line-height:52px;font-size:24px;box-shadow:0 4px 10px rgba(22,163,74,0.3);">✓</div>
-              <h1 style="margin:16px 0 6px;font-size:26px;font-weight:800;color:#0f172a;">Welcome to MetroMail, {{first_name}}!</h1>
+              <h1 style="margin:16px 0 6px;font-size:26px;font-weight:800;color:#0f172a;">Welcome to MetroVPS, {{first_name}}!</h1>
               <p style="margin:0;font-size:15px;color:#475569;">We’re thrilled to have you. Here is your quickstart guide to sending your first email in under 5 minutes.</p>
             </td>
           </tr>
@@ -724,9 +724,9 @@ The MetroMail Team`,
     tag: 'Receipt',
     color: 'emerald',
     description: 'Clean transactional invoice with payment confirmation badge, itemized billing summary, and download button.',
-    subject: 'Your MetroMail Receipt for Invoice #MM-INV-2026-9812',
+    subject: 'Your MetroVPS Receipt for Invoice #MM-INV-2026-9812',
     preheader: 'Thank you for your payment of $64.00. Here is your official invoice receipt.',
-    plainText: `PAYMENT RECEIPT - METROMAIL
+    plainText: `PAYMENT RECEIPT - METROVPS
 ===========================
 
 Invoice Number: #MM-INV-2026-9812
@@ -735,7 +735,7 @@ Date: November 16, 2026
 Billed To: {{first_name}} ({{company}})
 
 ITEMIZED CHARGES:
-* MetroMail Growth Plan (Monthly): $49.00
+* MetroVPS Growth Plan (Monthly): $49.00
 * Dedicated IP Address Add-on: $15.00
 -----------------------------------
 Subtotal: $64.00
@@ -748,7 +748,7 @@ You can download a PDF copy of this receipt at:
 https://app.metrovps.com/billing/invoices
 
 Thank you for your business!
-The MetroMail Billing Team`,
+The MetroVPS Billing Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -767,7 +767,7 @@ The MetroMail Billing Team`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-size:18px;font-weight:800;color:#0f172a;">MetroMail</span>
+                    <span style="font-size:18px;font-weight:800;color:#0f172a;">MetroVPS</span>
                     <span style="display:block;font-size:12px;color:#64748b;margin-top:2px;">Invoice #MM-INV-2026-9812</span>
                   </td>
                   <td align="right">
@@ -806,7 +806,7 @@ The MetroMail Billing Team`,
                 </thead>
                 <tbody>
                   <tr style="border-bottom:1px solid #f1f5f9;">
-                    <td style="padding:10px 0;font-size:13px;color:#0f172a;">MetroMail Growth Plan (Monthly)</td>
+                    <td style="padding:10px 0;font-size:13px;color:#0f172a;">MetroVPS Growth Plan (Monthly)</td>
                     <td align="right" style="padding:10px 0;font-size:13px;color:#0f172a;">$49.00</td>
                   </tr>
                   <tr style="border-bottom:1px solid #f1f5f9;">

@@ -251,7 +251,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
       <div className="page-heading-row">
         <div>
           <div className="page-eyebrow">
-            METROMAIL WORKSPACE <span>/</span> CAMPAIGNS
+            METROVPS WORKSPACE <span>/</span> CAMPAIGNS
           </div>
           <h1>Email Campaigns</h1>
           <p>Create, broadcast, and analyze email campaigns to your audience.</p>

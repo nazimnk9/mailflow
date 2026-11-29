@@ -29,7 +29,7 @@ export function MultiChannelBuilder({
   const [channel, setChannel] = useState<ChannelType>(initialChannel)
 
   // SMS State
-  const [smsSenderId, setSmsSenderId] = useState('MetroMail')
+  const [smsSenderId, setSmsSenderId] = useState('MetroVPS')
   const [smsCampaignName, setSmsCampaignName] = useState('Black Friday VIP Early Access')
   const [smsText, setSmsText] = useState(
     'Hi {{contact.FIRSTNAME}}! Your early access to the MetroVPS Black Friday cloud deals is now live. Use code CLOUD50 for 50% off: https://mvm.to/bf26 Reply STOP to opt-out.'

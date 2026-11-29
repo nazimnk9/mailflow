@@ -5,22 +5,22 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://metrovps.com'),
-  title: { default: 'MetroMail | Email marketing and infrastructure by MetroVPS', template: '%s' },
+  title: { default: 'MetroVPS | Email marketing and infrastructure', template: '%s' },
   description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
-  applicationName: 'MetroMail',
+  applicationName: 'MetroVPS',
   generator: 'Next.js',
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'MetroMail by MetroVPS',
-    title: 'MetroMail | Email marketing and infrastructure by MetroVPS',
+    siteName: 'MetroVPS',
+    title: 'MetroVPS | Email marketing and infrastructure',
     description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MetroMail | Email marketing and infrastructure by MetroVPS',
+    title: 'MetroVPS | Email marketing and infrastructure',
     description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
   },
 }

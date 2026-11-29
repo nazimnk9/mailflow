@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ segments:
   const { segments } = await params
   const slug = segments.join('/')
   const root = segments[0]
-  const title = pageTitles[root] ?? segments.at(-1)?.replace(/-/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase()) ?? 'MetroMail'
+  const title = pageTitles[root] ?? segments.at(-1)?.replace(/-/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase()) ?? 'MetroVPS'
   const isPrivate = root === 'app' || root === 'dashboard' || authPages.has(root)
-  const description = isPrivate ? 'MetroMail workspace for campaigns, contacts, automation, and reliable email infrastructure.' : `Explore ${title.toLowerCase()} with MetroMail, the unified email marketing and developer email platform from MetroVPS.`
-  return { title: `${title} | MetroMail by MetroVPS`, description, robots: isPrivate ? { index: false, follow: false } : { index: true, follow: true }, alternates: { canonical: `/${slug}` }, openGraph: { title: `${title} | MetroMail by MetroVPS`, description, type: 'website' }, twitter: { card: 'summary_large_image', title: `${title} | MetroMail`, description } }
+  const description = isPrivate ? 'MetroVPS workspace for campaigns, contacts, automation, and reliable email infrastructure.' : `Explore ${title.toLowerCase()} with MetroVPS, the unified email marketing and developer email platform.`
+  return { title: `${title} | MetroVPS`, description, robots: isPrivate ? { index: false, follow: false } : { index: true, follow: true }, alternates: { canonical: `/${slug}` }, openGraph: { title: `${title} | MetroVPS`, description, type: 'website' }, twitter: { card: 'summary_large_image', title: `${title} | MetroVPS`, description } }
 }
 
 export default async function Page({ params }: { params: Promise<{ segments: string[] }> }) {

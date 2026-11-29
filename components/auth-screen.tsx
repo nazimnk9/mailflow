@@ -45,7 +45,7 @@ const descriptions: Record<string, { eyebrow: string; title: string; note: strin
   login: { eyebrow: 'WELCOME BACK', title: 'Your next send starts here.', note: 'Sign in to your workspace and pick up where you left off.' },
   signup: { eyebrow: 'START SOMETHING GOOD', title: 'A better email day starts now.', note: 'Create a workspace to bring marketing and product email together.' },
   'forgot-password': { eyebrow: 'ACCOUNT RECOVERY', title: 'Let’s get you back in.', note: 'Enter your email and we’ll show a confirmation for the reset flow.' },
-  'reset-password': { eyebrow: 'SECURITY', title: 'Choose a new password.', note: 'Create a strong password for your MetroMail workspace.' },
+  'reset-password': { eyebrow: 'SECURITY', title: 'Choose a new password.', note: 'Create a strong password for your MetroVPS workspace.' },
   'verify-email': { eyebrow: 'VERIFY YOUR EMAIL', title: 'Check your inbox for OTP.', note: 'Enter the verification code sent to your email address.' },
   'two-factor': { eyebrow: 'SECURITY CHECK', title: 'Enter your verification code.', note: 'Use the six-digit code from your authenticator app.' },
   invite: { eyebrow: 'TEAM INVITATION', title: 'You’ve been invited.', note: 'Accept this invitation to join the MetroVPS workspace.' },
@@ -332,7 +332,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
   return (
     <main className="auth-layout">
       <section className="auth-brand-panel">
-        <BrandMark productLabel="Email Cloud" />
+        <BrandMark productLabel="Email Cloud" variant={mode === 'login' ? 'dark' : 'default'} />
         <div className="auth-brand-content">
           <div className="auth-orb auth-orb-one" />
           <div className="auth-orb auth-orb-two" />
@@ -361,7 +361,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
       <section className="auth-form-panel">
         <div className="auth-form-wrap">
           <Link className="auth-back" href="/">
-            <ArrowLeft size={14} /> Back to MetroMail
+            <ArrowLeft size={14} /> Back to MetroVPS
           </Link>
           <div className="auth-form-heading">
             <div className="eyebrow">{details.eyebrow}</div>
@@ -641,7 +641,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
           <div className="auth-switch">
             {mode === 'login' ? (
               <>
-                New to MetroMail?{' '}
+                New to MetroVPS?{' '}
                 <Link href="/signup">
                   Create an account <ArrowRight size={13} />
                 </Link>

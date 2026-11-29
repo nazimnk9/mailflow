@@ -46,7 +46,7 @@ export function FormBuilderView({ onAction = () => {} }: { onAction?: (message: 
   const [activeTab, setActiveTab] = useState<'design' | 'embed'>('design')
 
   // Embed Code Generator
-  const embedCodeSnippet = `<!-- MetroMail Lead Capture Form (${formType}) -->
+  const embedCodeSnippet = `<!-- MetroVPS Lead Capture Form (${formType}) -->
 <div id="metromail-signup-container" data-form-type="${formType}"></div>
 <script src="https://metromail.email/embed/v1/form.js" data-form-id="frm_demo_82a7f" async></script>`
 

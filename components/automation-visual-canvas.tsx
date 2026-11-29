@@ -50,7 +50,7 @@ export function AutomationVisualCanvas({ onAction = () => {} }: { onAction?: (me
       id: 'node-2',
       type: 'email',
       title: 'Welcome & Getting Started',
-      subtitle: 'Email: Introduction to MetroMail Cloud',
+      subtitle: 'Email: Introduction to MetroVPS Cloud',
       stats: '1,204 sent · 58.4% opened',
     },
     {

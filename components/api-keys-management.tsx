@@ -971,7 +971,7 @@ requests.post(
               <p>
                 API keys carry full authentication privileges. Never check keys into
                 Git repositories or expose them in client-side applications. Use backend
-                environment variables (<code>METROMAIL_API_KEY</code>).
+                environment variables (<code>METROVPS_API_KEY</code>).
               </p>
             </div>
             <button
@@ -1641,7 +1641,7 @@ requests.post(
                 <div className="eyebrow">DEVELOPER TOOLS</div>
                 <h2 id="create-api-key-modal-title">Create an API key</h2>
                 <p>
-                  Generate a secret API key to authenticate requests with the MetroMail REST API.
+                  Generate a secret API key to authenticate requests with the MetroVPS REST API.
                 </p>
 
                 {/* Error Banner */}

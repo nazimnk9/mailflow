@@ -1287,7 +1287,7 @@ export function EmailEditor({
                     >
                       <div className={`card-banner-accent banner-${template.color}`}>
                         <div className="card-mock-header">
-                          <span className="card-mock-brand">MetroMail</span>
+                          <span className="card-mock-brand">MetroVPS</span>
                           <span className="card-mock-tag">{template.tag}</span>
                         </div>
                         <h4 className="card-mock-title">{template.name}</h4>

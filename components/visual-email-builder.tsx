@@ -88,7 +88,7 @@ const BLOCK_CATALOG: {
     description: 'Logo banner or brand company name',
     icon: LayoutTemplate,
     defaultData: {
-      brandName: 'MetroMail',
+      brandName: 'MetroVPS',
       tagline: 'High-Performance Email Infrastructure',
       logoUrl: '',
       logoHeight: 44,
@@ -143,7 +143,7 @@ const BLOCK_CATALOG: {
     icon: Quote,
     defaultData: {
       quote:
-        '“MetroMail reduced our bounce rate by 84% in just 3 weeks. The inbox delivery rate is remarkable.”',
+        '“MetroVPS reduced our bounce rate by 84% in just 3 weeks. The inbox delivery rate is remarkable.”',
       author: 'Sarah Lind',
       role: 'VP Engineering at CloudFlow',
       avatar:
@@ -368,7 +368,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'MetroMail',
+          brandName: 'MetroVPS',
           tagline: "WHAT'S NEW IN V2.4",
           logoUrl: '',
           align: 'center',
@@ -453,7 +453,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'quote',
         data: {
-          quote: 'MetroMail reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.',
+          quote: 'MetroVPS reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.',
           author: 'Sarah Lind',
           role: 'VP Engineering at CloudFlow',
           avatar: '',
@@ -467,10 +467,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Cloud Inc.',
+          companyName: 'MetroVPS Cloud Inc.',
           address: '100 Montgomery St, Suite 1200 · San Francisco, CA',
           unsubscribeText: 'Unsubscribe from product updates: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroMail Cloud Inc. All rights reserved.',
+          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -576,7 +576,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Promotions',
+          companyName: 'MetroVPS Promotions',
           address: 'Offer valid on annual billing cycles only.',
           unsubscribeText: 'Unsubscribe from promotional offers: {{unsubscribe_link}}',
           copyright: '30-Day Money-Back Guarantee · Cancel Anytime',
@@ -654,7 +654,7 @@ export const STARTER_LAYOUTS: {
         type: 'callout',
         data: {
           title: 'Speaker: Sarah Jenkins',
-          text: 'Head of Deliverability · MetroMail. Ex-SendGrid Principal Reliability Engineer.',
+          text: 'Head of Deliverability · MetroVPS. Ex-SendGrid Principal Reliability Engineer.',
           iconEmoji: '👩‍💼',
           bgColor: '#f8fafc',
           borderColor: '#7c3aed',
@@ -694,7 +694,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Events Team',
+          companyName: 'MetroVPS Events Team',
           address: "Can't attend live? Register anyway and we'll send you the full recording and slides!",
           unsubscribeText: 'Manage event notifications: {{unsubscribe_link}}',
           copyright: '© 2026 MetroVPS. All rights reserved.',
@@ -833,7 +833,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROMAIL CLOUD INC.',
+          brandName: 'METROVPS CLOUD INC.',
           tagline: '100 Montgomery Street, Suite 1200 · San Francisco, CA 94104',
           logoUrl: '',
           align: 'center',
@@ -846,7 +846,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'heading',
         data: {
-          text: 'Important Update Regarding Your MetroMail Enterprise Services',
+          text: 'Important Update Regarding Your MetroVPS Enterprise Services',
           level: 'h2',
           fontSize: 22,
           fontWeight: 'bold',
@@ -888,7 +888,7 @@ export const STARTER_LAYOUTS: {
         type: 'text',
         data: {
           content:
-            'No action is required on your part. These upgrades will roll out transparently over the coming weekend during our standard maintenance window.\n\nWarm regards,\n\nAlex Morgan\nChief Executive Officer\nMetroMail Cloud Inc.',
+            'No action is required on your part. These upgrades will roll out transparently over the coming weekend during our standard maintenance window.\n\nWarm regards,\n\nAlex Morgan\nChief Executive Officer\nMetroVPS Cloud Inc.',
           fontSize: 15,
           lineHeight: 1.7,
           color: '#334155',
@@ -900,10 +900,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Legal & Compliance Notice',
+          companyName: 'MetroVPS Legal & Compliance Notice',
           address: 'Confidentiality Note: This transmission is intended solely for the recipient named above.',
           unsubscribeText: 'Manage communication preferences: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroMail Cloud Inc. All rights reserved.',
+          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -920,7 +920,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROMAIL',
+          brandName: 'METROVPS',
           tagline: 'High-Performance Delivery Infrastructure',
           logoUrl: '',
           align: 'center',
@@ -933,7 +933,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'heading',
         data: {
-          text: 'Welcome to MetroMail, {{first_name}}!',
+          text: 'Welcome to MetroVPS, {{first_name}}!',
           level: 'h1',
           fontSize: 26,
           fontWeight: 'bold',
@@ -1013,10 +1013,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Customer Success Team',
+          companyName: 'MetroVPS Customer Success Team',
           address: '100 Montgomery St, Suite 1200 · San Francisco, CA',
           unsubscribeText: 'Manage onboarding communications: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroMail Cloud Inc. All rights reserved.',
+          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -1033,7 +1033,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROMAIL BILLING',
+          brandName: 'METROVPS BILLING',
           tagline: 'Invoice #MM-INV-2026-9812 · PAID',
           logoUrl: '',
           align: 'center',
@@ -1076,7 +1076,7 @@ export const STARTER_LAYOUTS: {
         type: 'callout',
         data: {
           title: 'Itemized Charges',
-          text: '• MetroMail Growth Plan (Monthly): $49.00\n• Dedicated Clean IP Address Add-on: $15.00\n-----------------------------------\nSubtotal: $64.00 | Tax (0%): $0.00 | Total Paid: $64.00',
+          text: '• MetroVPS Growth Plan (Monthly): $49.00\n• Dedicated Clean IP Address Add-on: $15.00\n-----------------------------------\nSubtotal: $64.00 | Tax (0%): $0.00 | Total Paid: $64.00',
           iconEmoji: '🧾',
           bgColor: '#f8fafc',
           borderColor: '#10b981',
@@ -1103,10 +1103,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroMail Billing & Financial Operations',
+          companyName: 'MetroVPS Billing & Financial Operations',
           address: 'Questions about this charge? Contact billing@metrovps.com',
           unsubscribeText: 'Manage receipt preferences: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroMail Cloud Inc. All rights reserved.',
+          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -1179,7 +1179,7 @@ export function convertHtmlToEmailBlocks(html: string): EmailBlock[] {
           id: newId(),
           type: 'header',
           data: {
-            brandName: brandH1?.textContent?.trim() || 'METROMAIL',
+            brandName: brandH1?.textContent?.trim() || 'METROVPS',
             tagline: body.querySelector('header p, .email-header p')?.textContent?.trim() || '',
             logoUrl: brandLogo?.getAttribute('src') || '',
             logoHeight: 44,
@@ -1407,7 +1407,7 @@ export function compileBlocksToHtml(blocks: EmailBlock[]): string {
                       };">
                         <tr>
                           <td style="background: linear-gradient(135deg,#1374f8,#075ce0); padding: 8px 18px; border-radius: 10px; font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #ffffff; text-align: center;">
-                            ${d.brandName || 'METROMAIL'}
+                            ${d.brandName || 'METROVPS'}
                           </td>
                         </tr>
                       </table>`
@@ -2626,7 +2626,7 @@ function BlockRenderer({ block }: { block: EmailBlock }) {
                 boxShadow: '0 4px 12px rgba(19, 116, 248, 0.25)',
               }}
             >
-              {d.brandName || 'METROMAIL'}
+              {d.brandName || 'METROVPS'}
             </div>
           )}
           {d.tagline && (
@@ -3324,7 +3324,7 @@ function BlockInspectorForm({
             type="text"
             value={d.brandName || ''}
             onChange={(e) => onUpdate('brandName', e.target.value)}
-            placeholder="e.g. METROMAIL"
+            placeholder="e.g. METROVPS"
           />
 
           <label>Tagline / Subheader</label>

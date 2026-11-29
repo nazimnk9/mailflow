@@ -187,9 +187,9 @@ export function getRowsForRoute(route: string): MockRow[] {
     return suppressionRows
   }
   if (normalized.includes('billing')) return [
-    { name: 'October 2026', detail: 'MetroMail Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Nov 01, 2026', kind: 'Invoice' },
-    { name: 'September 2026', detail: 'MetroMail Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Oct 01, 2026', kind: 'Invoice' },
-    { name: 'August 2026', detail: 'MetroMail Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Sep 01, 2026', kind: 'Invoice' },
+    { name: 'October 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Nov 01, 2026', kind: 'Invoice' },
+    { name: 'September 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Oct 01, 2026', kind: 'Invoice' },
+    { name: 'August 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Sep 01, 2026', kind: 'Invoice' },
   ]
   if (normalized.includes('automation')) return [
     { name: 'New customer welcome', detail: 'Contact joins list · 3 steps', status: 'Active', metric: '1,204 enrolled', date: 'Updated Nov 14, 2026', kind: 'Workflow' },

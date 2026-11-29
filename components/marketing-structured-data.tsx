@@ -11,7 +11,7 @@ const structuredData = {
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'MetroMail',
+      name: 'MetroVPS',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: siteUrl,
