@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { dashboardNav, type MockRow } from '@/lib/mock-data'
 import { createContact, issueApiKey, verifySendingDomain } from '@/lib/services'
 import { DashboardContent } from '@/components/dashboard-content'
@@ -508,6 +509,7 @@ export function DashboardApp({ route }: { route: string }) {
               </div>
             )}
           </div>
+          <ThemeToggle variant="icon" />
           <button className="topbar-icon-button help-top-button" aria-label="Help center" onClick={() => { window.location.href = '/app/support' }}>
             <CircleHelp size={17} />
           </button>
@@ -577,6 +579,9 @@ export function DashboardApp({ route }: { route: string }) {
                 <div className="profile-popover-divider" />
 
                 <div className="profile-popover-menu">
+                  <div style={{ padding: '4px 6px 8px' }}>
+                    <ThemeToggle variant="segmented" />
+                  </div>
                   <Link
                     href="/app/settings"
                     className="profile-popover-item"

@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { BrandMark } from '@/components/brand-mark'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { authToken } from '@/lib/auth-token'
 import {
   useLoginMutation,
@@ -360,9 +361,12 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
 
       <section className="auth-form-panel">
         <div className="auth-form-wrap">
-          <Link className="auth-back" href="/">
-            <ArrowLeft size={14} /> Back to MetroVPS
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '26px' }}>
+            <Link className="auth-back" href="/" style={{ marginBottom: 0 }}>
+              <ArrowLeft size={14} /> Back to MetroVPS
+            </Link>
+            <ThemeToggle variant="icon" />
+          </div>
           <div className="auth-form-heading">
             <div className="eyebrow">{details.eyebrow}</div>
             <h2>{details.title}</h2>

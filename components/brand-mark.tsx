@@ -1,3 +1,7 @@
+'use client'
+
+import { useTheme } from '@/components/providers/theme-provider'
+
 type BrandMarkProps = {
   compact?: boolean
   productLabel?: string
@@ -9,7 +13,9 @@ const logoSource = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo
 const darkLogoSource = '/brand/logo-dark.png'
 
 export function BrandMark({ compact = false, productLabel = 'Email Cloud', className = '', variant = 'default' }: BrandMarkProps) {
-  const src = variant === 'dark' ? darkLogoSource : logoSource
+  const { resolvedTheme, mounted } = useTheme()
+  const useDarkLogo = variant === 'dark' || (mounted && resolvedTheme === 'dark')
+  const src = useDarkLogo ? darkLogoSource : logoSource
   return (
     <a className={`brand-lockup ${compact ? 'brand-lockup-compact' : ''} ${className}`} href="/" aria-label="MetroVPS Email Cloud home">
       <img src={src} alt="MetroVPS" />

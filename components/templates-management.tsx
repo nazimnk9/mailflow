@@ -51,6 +51,11 @@ import {
 } from '@/lib/hooks/use-templates-query'
 import { EmailEditor } from '@/components/email-editor'
 import {
+  FloatingRowActionMenu,
+  RowActionDivider,
+  RowActionMenuItem,
+} from '@/components/floating-row-action-menu'
+import {
   VisualEmailBuilder,
   compileBlocksToHtml,
   getBlocksForPreset,
@@ -217,6 +222,7 @@ function TemplatesListView({
   const [selectedKind, setSelectedKind] = useState<'all' | 'marketing' | 'transactional'>('all')
   const [displayMode, setDisplayMode] = useState<'grid' | 'table'>('grid')
   const [activeDropdownId, setActiveDropdownId] = useState<string | null>(null)
+  const [menuAnchorRect, setMenuAnchorRect] = useState<DOMRect | null>(null)
   const [showPresetsDrawer, setShowPresetsDrawer] = useState(false)
 
   // Query templates
@@ -247,9 +253,17 @@ function TemplatesListView({
     return { total, marketing, transactional }
   }, [templatesList])
 
+  const activeTemplate = useMemo(
+    () => filteredTemplates.find((t) => t.id === activeDropdownId) ?? null,
+    [filteredTemplates, activeDropdownId]
+  )
+
   // Close dropdown on outside click
   useEffect(() => {
-    const handleClick = () => setActiveDropdownId(null)
+    const handleClick = () => {
+      setActiveDropdownId(null)
+      setMenuAnchorRect(null)
+    }
     window.addEventListener('click', handleClick)
     return () => window.removeEventListener('click', handleClick)
   }, [])
@@ -581,77 +595,24 @@ function TemplatesListView({
                     >
                       <button
                         type="button"
-                        className="card-more-btn"
+                        className={`card-more-btn row-action-trigger ${
+                          activeDropdownId === template.id ? 'active' : ''
+                        }`}
                         aria-label="Template actions"
-                        onClick={() =>
-                          setActiveDropdownId(
-                            activeDropdownId === template.id ? null : template.id
-                          )
-                        }
+                        aria-expanded={activeDropdownId === template.id}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (activeDropdownId === template.id) {
+                            setActiveDropdownId(null)
+                            setMenuAnchorRect(null)
+                          } else {
+                            setMenuAnchorRect(e.currentTarget.getBoundingClientRect())
+                            setActiveDropdownId(template.id)
+                          }
+                        }}
                       >
                         <MoreHorizontal size={16} />
                       </button>
-
-                      {activeDropdownId === template.id && (
-                        <div className="card-dropdown-popover">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              onEditTemplate(template, 'visual_builder')
-                            }}
-                          >
-                            <LayoutTemplate size={14} className="text-sky-600" /> Visual Drag &amp; Drop Builder
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              onEditTemplate(template, 'rich_code')
-                            }}
-                          >
-                            <Code2 size={14} /> Rich Text &amp; HTML Editor
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              onPreviewTemplate(template)
-                            }}
-                          >
-                            <Eye size={14} /> Live Preview
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              onOpenVersionHistory(template)
-                            }}
-                          >
-                            <History size={14} /> Version History
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              window.location.href = `/app/campaigns/create?template=${template.id}`
-                            }}
-                          >
-                            <Send size={14} /> Use in Campaign
-                          </button>
-                          <hr />
-                          <button
-                            type="button"
-                            className="danger-item"
-                            onClick={() => {
-                              setActiveDropdownId(null)
-                              onDeleteTemplate(template)
-                            }}
-                          >
-                            <Trash2 size={14} /> Delete Template
-                          </button>
-                        </div>
-                      )}
                     </div>
                   </div>
 
@@ -790,6 +751,84 @@ function TemplatesListView({
           </table>
         </div>
       )}
+
+      {/* Floating 3-dots Action Menu matching table row action menus */}
+      <FloatingRowActionMenu
+        isOpen={Boolean(activeTemplate)}
+        anchorRect={menuAnchorRect}
+        onClose={() => {
+          setActiveDropdownId(null)
+          setMenuAnchorRect(null)
+        }}
+        minWidth="215px"
+      >
+        {activeTemplate && (
+          <>
+            <RowActionMenuItem
+              icon={LayoutTemplate}
+              label="Visual Drag & Drop Builder"
+              onClick={() => {
+                const t = activeTemplate
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                onEditTemplate(t, 'visual_builder')
+              }}
+            />
+            <RowActionMenuItem
+              icon={Code2}
+              label="Rich Text & HTML Editor"
+              onClick={() => {
+                const t = activeTemplate
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                onEditTemplate(t, 'rich_code')
+              }}
+            />
+            <RowActionMenuItem
+              icon={Eye}
+              label="Live Preview"
+              onClick={() => {
+                const t = activeTemplate
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                onPreviewTemplate(t)
+              }}
+            />
+            <RowActionMenuItem
+              icon={History}
+              label="Version History"
+              onClick={() => {
+                const t = activeTemplate
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                onOpenVersionHistory(t)
+              }}
+            />
+            <RowActionMenuItem
+              icon={Send}
+              label="Use in Campaign"
+              onClick={() => {
+                const id = activeTemplate.id
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                window.location.href = `/app/campaigns/create?template=${id}`
+              }}
+            />
+            <RowActionDivider />
+            <RowActionMenuItem
+              icon={Trash2}
+              label="Delete Template"
+              isDanger
+              onClick={() => {
+                const t = activeTemplate
+                setActiveDropdownId(null)
+                setMenuAnchorRect(null)
+                onDeleteTemplate(t)
+              }}
+            />
+          </>
+        )}
+      </FloatingRowActionMenu>
     </div>
   )
 }

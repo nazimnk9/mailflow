@@ -267,7 +267,7 @@ export function PackagesManagement({
           {/* ================================================================ */}
           {currentPackage && (
             <section
-              className="dashboard-panel"
+              className="dashboard-panel active-subscription-card"
               style={{
                 padding: '22px 24px',
                 marginBottom: '18px',
@@ -380,6 +380,7 @@ export function PackagesManagement({
                       </strong>
                     </div>
                     <div
+                      className="active-subscription-track"
                       style={{
                         height: '6px',
                         borderRadius: '999px',

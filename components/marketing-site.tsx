@@ -38,6 +38,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { BrandMark } from '@/components/brand-mark'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { authToken } from '@/lib/auth-token'
 import type { UserProfile } from '@/lib/api/auth'
 import { useLogoutMutation } from '@/lib/hooks/use-auth-mutations'
@@ -525,6 +526,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             </div>
           </nav>
           <div className="marketing-actions">
+            <ThemeToggle variant="icon" />
             {isLoggedIn ? (
               <>
                 <button
