@@ -2,18 +2,22 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from 'lucide-react'
+import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, Check, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, Loader2, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { WorkspaceGate } from '@/components/workspace-gate'
 import { dashboardNav, type MockRow } from '@/lib/mock-data'
 import { createContact, issueApiKey, verifySendingDomain } from '@/lib/services'
 import { DashboardContent } from '@/components/dashboard-content'
 import { authToken } from '@/lib/auth-token'
 import { useLogoutMutation, useProfileQuery } from '@/lib/hooks/use-auth-mutations'
+import { useAcceptInvitationMutation, useWorkspacesQuery } from '@/lib/hooks/use-workspaces-query'
+import type { WorkspaceInvitation, WorkspaceItem } from '@/lib/api/workspaces'
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>> = {
   LayoutDashboard,
@@ -271,10 +275,76 @@ export function DashboardApp({ route }: { route: string }) {
     return displayEmail ? displayEmail.slice(0, 2).toUpperCase() : 'U'
   }, [profile?.full_name, displayEmail])
 
+  const queryClient = useQueryClient()
+  const {
+    data: workspacesRes,
+    isLoading: workspacesLoading,
+    isFetching: workspacesFetching,
+    refetch: refetchWorkspaces,
+  } = useWorkspacesQuery()
+  const acceptInvitationMutation = useAcceptInvitationMutation()
+
+  const workspaces = useMemo(
+    () => workspacesRes?.data?.workspaces ?? [],
+    [workspacesRes?.data?.workspaces]
+  )
+  const workspaceInvitations = useMemo(
+    () => workspacesRes?.data?.invitations ?? [],
+    [workspacesRes?.data?.invitations]
+  )
+
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>(() => authToken.getWorkspaceId() || '')
+
+  useEffect(() => {
+    if (workspaces.length === 0) return
+    const stored = authToken.getWorkspaceId()
+    const match = workspaces.find((w) => w.id === (activeWorkspaceId || stored))
+    const resolved = match ? match.id : workspaces[0].id
+    if (resolved !== activeWorkspaceId) {
+      setActiveWorkspaceId(resolved)
+    }
+    if (resolved && resolved !== stored) {
+      authToken.setWorkspaceId(resolved)
+    }
+  }, [workspaces, activeWorkspaceId])
+
+  const activeWorkspace = useMemo(
+    () => workspaces.find((w: WorkspaceItem) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null,
+    [workspaces, activeWorkspaceId]
+  )
+
+  // Ensure X-Workspace-ID is synchronously available in storage before rendering child pages
+  if (typeof window !== 'undefined' && activeWorkspace?.id && authToken.getWorkspaceId() !== activeWorkspace.id) {
+    authToken.setWorkspaceId(activeWorkspace.id)
+  }
+
+  const handleSwitchWorkspace = async (wsId: string, wsName: string) => {
+    setWorkspaceOpen(false)
+    if (wsId === activeWorkspace?.id) {
+      setNotice(`You are already in ${wsName}.`)
+      return
+    }
+    authToken.setWorkspaceId(wsId)
+    setActiveWorkspaceId(wsId)
+    await queryClient.invalidateQueries()
+    setNotice(`Switched workspace to ${wsName}.`)
+  }
+
+  const handleAcceptInviteInSwitcher = async (invitationId: string) => {
+    try {
+      await acceptInvitationMutation.mutateAsync(invitationId)
+      await refetchWorkspaces()
+      setWorkspaceOpen(false)
+      setNotice('Workspace invitation accepted.')
+    } catch {
+      setNotice('Could not accept workspace invitation.')
+    }
+  }
+
   const logoutMutation = useLogoutMutation()
 
-  const handleSignOut = async (e: React.MouseEvent) => {
-    e.preventDefault()
+  const handleSignOut = async (e?: React.MouseEvent) => {
+    e?.preventDefault()
     if (logoutMutation.isPending) return
     setProfileOpen(false)
     setSidebarProfileOpen(false)
@@ -288,6 +358,39 @@ export function DashboardApp({ route }: { route: string }) {
   }
 
   const currentLabel = allItems.find((item) => normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`))?.label ?? 'Workspace'
+
+  if (workspacesLoading && !workspacesRes) {
+    return (
+      <div
+        className="dashboard-layout"
+        style={{
+          minHeight: '100vh',
+          display: 'grid',
+          placeItems: 'center',
+          padding: '24px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#64748b', fontSize: '14px' }}>
+          <Loader2 size={18} className="animate-spin" />
+          <span>Loading your workspace…</span>
+        </div>
+      </div>
+    )
+  }
+
+  // Block dashboard access if the logged-in user has no workspace yet
+  if (!workspacesLoading && workspacesRes && workspaces.length === 0) {
+    return (
+      <WorkspaceGate
+        invitations={workspaceInvitations}
+        userEmail={displayEmail}
+        isRefetching={workspacesFetching}
+        onRefresh={() => refetchWorkspaces()}
+        onWorkspaceReady={() => refetchWorkspaces()}
+        onSignOut={() => handleSignOut()}
+      />
+    )
+  }
 
   return <div className="dashboard-layout">
     {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
@@ -320,7 +423,102 @@ export function DashboardApp({ route }: { route: string }) {
         </button>
       </div>
       <div className="workspace-switch-wrap" ref={workspaceRef}>
-        <button className="workspace-switch" onClick={() => setWorkspaceOpen(!workspaceOpen)} aria-expanded={workspaceOpen}><span className="workspace-avatar">M</span><span className="workspace-details"><b>MetroVPS</b><small>Growth workspace</small></span><ChevronDown className="workspace-chevron" size={14} /></button>{workspaceOpen && <div className="workspace-menu"><b>Workspaces</b><button onClick={() => { setWorkspaceOpen(false); setNotice('You are already in the MetroVPS demo workspace.') }}><span className="workspace-avatar">M</span><span>MetroVPS <small>Current workspace</small></span></button><button onClick={() => { setWorkspaceOpen(false); setNotice('Workspace switching will connect to your backend.') }}><Plus size={15} /> Create workspace</button></div>}</div>
+        <button
+          className="workspace-switch"
+          onClick={() => setWorkspaceOpen(!workspaceOpen)}
+          aria-expanded={workspaceOpen}
+        >
+          <span className="workspace-avatar" style={{ overflow: 'hidden' }}>
+            {activeWorkspace?.image_url ? (
+              <img
+                src={activeWorkspace.image_url}
+                alt={activeWorkspace.name}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              (activeWorkspace?.name || 'M').slice(0, 1).toUpperCase()
+            )}
+          </span>
+          <span className="workspace-details">
+            <b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {activeWorkspace?.name || 'Workspace'}
+            </b>
+            <small style={{ textTransform: 'capitalize' }}>
+              {activeWorkspace?.access || 'owner'} access
+            </small>
+          </span>
+          <ChevronDown className="workspace-chevron" size={14} />
+        </button>
+        {workspaceOpen && (
+          <div className="workspace-menu">
+            <b>Workspaces</b>
+            {workspaces.map((ws) => {
+              const isCurrent = ws.id === activeWorkspace?.id
+              return (
+                <button
+                  key={ws.id}
+                  onClick={() => handleSwitchWorkspace(ws.id, ws.name)}
+                >
+                  <span className="workspace-avatar" style={{ overflow: 'hidden' }}>
+                    {ws.image_url ? (
+                      <img
+                        src={ws.image_url}
+                        alt={ws.name}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      (ws.name || 'W').slice(0, 1).toUpperCase()
+                    )}
+                  </span>
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {ws.name}
+                    </span>
+                    <small style={{ textTransform: 'capitalize' }}>
+                      {isCurrent ? `Current · ${ws.access}` : `${ws.access} access`}
+                    </small>
+                  </span>
+                  {isCurrent && <Check size={14} />}
+                </button>
+              )
+            })}
+            {workspaceInvitations.length > 0 && (
+              <>
+                <b style={{ marginTop: '6px' }}>Pending Invitations</b>
+                {workspaceInvitations.map((inv) => (
+                  <button
+                    key={inv.id}
+                    onClick={() => handleAcceptInviteInSwitcher(inv.id)}
+                  >
+                    <MailCheck size={15} />
+                    <span>
+                      Accept {inv.name} <small>({inv.access})</small>
+                    </span>
+                  </button>
+                ))}
+              </>
+            )}
+            <Link
+              href="/app/settings/team"
+              className="workspace-manage-link"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px',
+                marginTop: '4px',
+                borderRadius: '7px',
+                fontSize: '13.5px',
+                fontWeight: 600,
+              }}
+              onClick={() => setWorkspaceOpen(false)}
+            >
+              <Settings2 size={15} />
+              <span>Workspace &amp; team settings</span>
+            </Link>
+          </div>
+        )}
+      </div>
       <div className="sidebar-scroll">
         {dashboardNav.map((group) => {
           const isGroupCollapsed = Boolean(collapsedGroups[group.label])

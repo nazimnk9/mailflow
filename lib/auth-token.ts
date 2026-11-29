@@ -6,6 +6,8 @@
 const TOKEN_KEY = 'metromail_access_token'
 const SESSION_KEY = 'metromail_session'
 const USER_EMAIL_KEY = 'metromail_user_email'
+const PENDING_AUTH_KEY = 'metromail_pending_auth'
+const WORKSPACE_ID_KEY = 'metromail_active_workspace_id'
 
 export const authToken = {
   get(): string | null {
@@ -38,11 +40,72 @@ export const authToken = {
     try {
       localStorage.removeItem(TOKEN_KEY)
       localStorage.removeItem(SESSION_KEY)
+      localStorage.removeItem(WORKSPACE_ID_KEY)
       document.cookie = `${TOKEN_KEY}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`
       document.cookie = `${SESSION_KEY}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`
     } catch (e) {
       console.error('Failed to clear client auth state:', e)
     }
+  },
+
+  getWorkspaceId(): string | null {
+    if (typeof window === 'undefined') return null
+    try {
+      return localStorage.getItem(WORKSPACE_ID_KEY)
+    } catch {
+      return null
+    }
+  },
+
+  setWorkspaceId(workspaceId: string): void {
+    if (typeof window === 'undefined') return
+    try {
+      if (workspaceId) {
+        localStorage.setItem(WORKSPACE_ID_KEY, workspaceId)
+      } else {
+        localStorage.removeItem(WORKSPACE_ID_KEY)
+      }
+      window.dispatchEvent(
+        new CustomEvent('metrovps-workspace-changed', { detail: workspaceId || '' })
+      )
+    } catch {}
+  },
+
+  clearWorkspaceId(): void {
+    if (typeof window === 'undefined') return
+    try {
+      localStorage.removeItem(WORKSPACE_ID_KEY)
+      window.dispatchEvent(new CustomEvent('metrovps-workspace-changed', { detail: '' }))
+    } catch {}
+  },
+
+  savePendingAuth(email: string, password: string): void {
+    if (typeof window === 'undefined') return
+    try {
+      sessionStorage.setItem(PENDING_AUTH_KEY, JSON.stringify({ email, password }))
+    } catch {}
+  },
+
+  getPendingAuth(): { email: string; password: string } | null {
+    if (typeof window === 'undefined') return null
+    try {
+      const raw = sessionStorage.getItem(PENDING_AUTH_KEY)
+      if (!raw) return null
+      const parsed = JSON.parse(raw)
+      if (parsed && typeof parsed.email === 'string' && typeof parsed.password === 'string') {
+        return parsed
+      }
+      return null
+    } catch {
+      return null
+    }
+  },
+
+  clearPendingAuth(): void {
+    if (typeof window === 'undefined') return
+    try {
+      sessionStorage.removeItem(PENDING_AUTH_KEY)
+    } catch {}
   },
 
   async remove(): Promise<void> {

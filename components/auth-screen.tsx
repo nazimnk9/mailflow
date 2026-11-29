@@ -78,6 +78,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
   const [showPassword, setShowPassword] = useState(false)
   const [password, setPassword] = useState('')
   const [targetEmail, setTargetEmail] = useState('')
+  const [nextUrl, setNextUrl] = useState<string | null>(null)
   const [resendTimer, setResendTimer] = useState(2.5)
   const [banner, setBanner] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
 
@@ -114,6 +115,10 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
       const emailParam = searchParams.get('email')
       const verifiedParam = searchParams.get('verified')
       const sessionExpiredParam = searchParams.get('session_expired')
+      const nextParam = searchParams.get('next')
+      if (nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')) {
+        setNextUrl(nextParam)
+      }
 
       // Clean URL if accidental password or GET query params were in the URL
       if (searchParams.has('password')) {
@@ -254,7 +259,10 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
         const emailSent = response.data?.email || payloadValues.email || ''
         setTargetEmail(emailSent)
         authToken.saveUserEmail(emailSent)
-        router.push(`/verify-email?email=${encodeURIComponent(emailSent)}`)
+        authToken.savePendingAuth(emailSent, payloadValues.password || '')
+        const verifyQuery = new URLSearchParams({ email: emailSent })
+        if (nextUrl) verifyQuery.set('next', nextUrl)
+        router.push(`/verify-email?${verifyQuery.toString()}`)
       } catch (err: any) {
         setBanner({
           type: 'error',
@@ -279,12 +287,36 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
       }
 
       try {
-        const response = await verifyOtpMutation.mutateAsync({
+        await verifyOtpMutation.mutateAsync({
           email: emailToVerify,
           code: payloadValues.code || '',
         })
 
-        router.push(`/login?verified=true&email=${encodeURIComponent(emailToVerify)}`)
+        // Auto-login immediately after OTP verification (never send user back to /login)
+        const pending = authToken.getPendingAuth()
+        if (
+          pending &&
+          pending.email.toLowerCase() === emailToVerify.toLowerCase() &&
+          pending.password
+        ) {
+          authToken.clearWorkspaceId()
+          await loginMutation.mutateAsync({
+            email: emailToVerify,
+            password: pending.password,
+          })
+          authToken.clearPendingAuth()
+          setBanner({
+            type: 'success',
+            message: 'Email verified and signed in! Redirecting…',
+          })
+          window.location.replace(nextUrl || '/app/overview')
+          return
+        }
+
+        setBanner({
+          type: 'success',
+          message: 'Email verified! Enter your password below to enter your workspace.',
+        })
       } catch (err: any) {
         setBanner({
           type: 'error',
@@ -300,6 +332,8 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
     // 3. LOGIN FLOW
     if (mode === 'login') {
       try {
+        authToken.clearWorkspaceId()
+        authToken.clearPendingAuth()
         const response = await loginMutation.mutateAsync({
           email: payloadValues.email || '',
           password: payloadValues.password || '',
@@ -307,9 +341,9 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
 
         setBanner({
           type: 'success',
-          message: response.message || 'Authentication successful! Redirecting to workspace…',
+          message: response.message || 'Authentication successful! Redirecting…',
         })
-        window.location.href = '/app/overview'
+        window.location.href = nextUrl || '/app/overview'
       } catch (err: any) {
         setBanner({
           type: 'error',
@@ -646,18 +680,27 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
             {mode === 'login' ? (
               <>
                 New to MetroVPS?{' '}
-                <Link href="/signup">
+                <Link href={nextUrl ? `/signup?next=${encodeURIComponent(nextUrl)}` : '/signup'}>
                   Create an account <ArrowRight size={13} />
                 </Link>
               </>
             ) : mode === 'signup' ? (
               <>
-                Already have an account? <Link href="/login">Sign in</Link>
+                Already have an account?{' '}
+                <Link href={nextUrl ? `/login?next=${encodeURIComponent(nextUrl)}` : '/login'}>
+                  Sign in
+                </Link>
               </>
             ) : mode === 'verify-email' ? (
               <>
-                Wrong email address? <Link href="/signup">Register again</Link> ·{' '}
-                <Link href="/login">Sign in</Link>
+                Wrong email address?{' '}
+                <Link href={nextUrl ? `/signup?next=${encodeURIComponent(nextUrl)}` : '/signup'}>
+                  Register again
+                </Link>{' '}
+                ·{' '}
+                <Link href={nextUrl ? `/login?next=${encodeURIComponent(nextUrl)}` : '/login'}>
+                  Sign in
+                </Link>
               </>
             ) : (
               <>

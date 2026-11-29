@@ -283,6 +283,15 @@ export async function apiClient<T>(
     ;(defaultHeaders as Record<string, string>)['Authorization'] = `Bearer ${token}`
   }
 
+  // Attach active X-Workspace-ID header automatically for workspace-scoped APIs
+  const activeWorkspaceId = skipAuth ? null : authToken.getWorkspaceId()
+  const hasExplicitWorkspaceHeader =
+    headers &&
+    Object.keys(headers).some((k) => k.toLowerCase() === 'x-workspace-id')
+  if (activeWorkspaceId && !hasExplicitWorkspaceHeader) {
+    ;(defaultHeaders as Record<string, string>)['X-Workspace-ID'] = activeWorkspaceId
+  }
+
   const config: RequestInit = {
     ...customConfig,
     credentials: 'same-origin',

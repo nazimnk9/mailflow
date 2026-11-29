@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { WorkspaceSettingsPanel } from '@/components/workspace-settings-panel'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import {
   useDeleteAvatarMutation,
@@ -189,24 +190,26 @@ export function SettingsPage({
           <h1>Account settings</h1>
           <p>Manage your personal profile, avatar, workspace details, and preferences.</p>
         </div>
-        <button
-          type="button"
-          className="button button-primary"
-          disabled={isBusy || (active === 'Profile' && profileLoading)}
-          onClick={() => handleSaveProfile()}
-        >
-          {updateProfileMutation.isPending ? (
-            <>
-              <Loader2 size={14} className="animate-spin" />
-              <span>Saving…</span>
-            </>
-          ) : (
-            <>
-              <Check size={14} />
-              <span>Save changes</span>
-            </>
-          )}
-        </button>
+        {active !== 'Team' && (
+          <button
+            type="button"
+            className="button button-primary"
+            disabled={isBusy || (active === 'Profile' && profileLoading)}
+            onClick={() => handleSaveProfile()}
+          >
+            {updateProfileMutation.isPending ? (
+              <>
+                <Loader2 size={14} className="animate-spin" />
+                <span>Saving…</span>
+              </>
+            ) : (
+              <>
+                <Check size={14} />
+                <span>Save changes</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       <div className="settings-layout">
@@ -476,33 +479,7 @@ export function SettingsPage({
               </div>
             )
           ) : active === 'Team' ? (
-            <div className="team-list">
-              <div className="team-member-row">
-                <span className="user-avatar" style={{ overflow: 'hidden' }}>
-                  {profile?.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt={profile.full_name}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                  ) : (
-                    initials
-                  )}
-                </span>
-                <span>
-                  <b>{profile?.full_name || 'Workspace Owner'}</b>
-                  <small>{profile?.email || '—'}</small>
-                </span>
-                <StatusBadge status="Owner" />
-              </div>
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => onAction('Team invitation form opened.')}
-              >
-                Invite team member <Plus size={14} />
-              </button>
-            </div>
+            <WorkspaceSettingsPanel onAction={onAction} />
           ) : active === 'Security' ? (
             <div className="settings-fields">
               <label>

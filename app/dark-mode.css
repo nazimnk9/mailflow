@@ -2070,3 +2070,176 @@ html.dark .recharts-cartesian-grid-horizontal line,
 html.dark .recharts-cartesian-grid-vertical line {
   stroke: rgba(148, 163, 184, 0.12) !important;
 }
+
+/* Interactive Workspace Settings Input & Select Fields (Light & Dark Mode) */
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ws-field-label {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #334155;
+  letter-spacing: 0.01em;
+}
+.ws-input-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.ws-input-box:hover {
+  border-color: #94a3b8;
+}
+.ws-input-box:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.ws-field-icon {
+  color: #64748b;
+  flex-shrink: 0;
+  transition: color 0.16s ease;
+}
+.ws-input-box:focus-within .ws-field-icon {
+  color: #2563eb;
+}
+.ws-input-box input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.ws-input-box input::placeholder {
+  color: #94a3b8;
+  font-weight: 450;
+}
+.ws-select-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.ws-select-box.ws-select-compact {
+  height: 34px;
+  border-radius: 8px;
+}
+.ws-select-box:hover {
+  border-color: #94a3b8;
+}
+.ws-select-box:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.ws-select-box select {
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 34px 0 12px !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+}
+.ws-select-box.ws-select-compact select {
+  padding: 0 30px 0 10px !important;
+  font-size: 13px;
+}
+.ws-select-chevron {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  color: #64748b;
+  transition: color 0.16s ease;
+}
+.ws-select-box:focus-within .ws-select-chevron {
+  color: #2563eb;
+}
+
+/* Dark Mode for Workspace Settings Inputs & Selects */
+html.dark .ws-field-label {
+  color: #cbd5e1;
+}
+html.dark .ws-input-box,
+html.dark .ws-select-box {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+html.dark .ws-input-box:hover,
+html.dark .ws-select-box:hover {
+  border-color: #64748b !important;
+}
+html.dark .ws-input-box:focus-within,
+html.dark .ws-select-box:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+}
+html.dark .ws-input-box input,
+html.dark .ws-select-box select {
+  color: #f8fafc !important;
+}
+html.dark .ws-select-box select option {
+  background-color: #111827;
+  color: #f8fafc;
+}
+html.dark .ws-field-icon,
+html.dark .ws-select-chevron {
+  color: #94a3b8;
+}
+html.dark .ws-input-box:focus-within .ws-field-icon,
+html.dark .ws-select-box:focus-within .ws-select-chevron {
+  color: #60a5fa;
+}
+
+/* Disabled State for Workspace Inputs & Selects (Read-Only Access) */
+.ws-select-box.is-disabled,
+.ws-select-box:has(select:disabled),
+.ws-input-box:has(input:disabled) {
+  opacity: 0.6;
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+.ws-select-box.is-disabled select,
+.ws-select-box select:disabled,
+.ws-input-box input:disabled {
+  cursor: not-allowed;
+  color: #64748b;
+}
+html.dark .ws-select-box.is-disabled,
+html.dark .ws-select-box:has(select:disabled),
+html.dark .ws-input-box:has(input:disabled) {
+  opacity: 0.55;
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+html.dark .ws-select-box.is-disabled select,
+html.dark .ws-select-box select:disabled,
+html.dark .ws-input-box input:disabled {
+  color: #94a3b8 !important;
+}
