@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   Loader2,
+  Pencil,
   Plus,
   RefreshCw,
   Trash2,
@@ -85,8 +86,13 @@ export function SettingsPage({
   const profile = profileRes?.data
 
   // Form state synced with live profile
+  const [isEditing, setIsEditing] = useState(false)
   const [fullName, setFullName] = useState('')
   const [phoneNumber, setPhoneNumber] = useState('')
+  const [companyName, setCompanyName] = useState('MetroVPS')
+  const [companyTimezone, setCompanyTimezone] = useState('America/Los_Angeles')
+  const [draftCompanyName, setDraftCompanyName] = useState('MetroVPS')
+  const [draftCompanyTimezone, setDraftCompanyTimezone] = useState('America/Los_Angeles')
   const [formError, setFormError] = useState<string | null>(null)
   const [avatarError, setAvatarError] = useState<string | null>(null)
   const [removeAvatarModalOpen, setRemoveAvatarModalOpen] = useState(false)
@@ -110,10 +116,47 @@ export function SettingsPage({
     }
   }, [profile])
 
+  const startEditing = () => {
+    setFormError(null)
+    setSaved(false)
+    if (active === 'Profile' && profile) {
+      setFullName(profile.full_name || '')
+      setPhoneNumber(profile.phone_number || '')
+    } else if (active === 'Company') {
+      setDraftCompanyName(companyName)
+      setDraftCompanyTimezone(companyTimezone)
+    }
+    setIsEditing(true)
+  }
+
+  const cancelEditing = () => {
+    setFormError(null)
+    if (profile) {
+      setFullName(profile.full_name || '')
+      setPhoneNumber(profile.phone_number || '')
+    }
+    setDraftCompanyName(companyName)
+    setDraftCompanyTimezone(companyTimezone)
+    setIsEditing(false)
+  }
+
   const handleSaveProfile = async (e?: React.FormEvent) => {
     if (e) e.preventDefault()
     setFormError(null)
     setSaved(false)
+
+    if (active === 'Company') {
+      if (!draftCompanyName.trim()) {
+        setFormError('Workspace name is required.')
+        return
+      }
+      setCompanyName(draftCompanyName.trim())
+      setCompanyTimezone(draftCompanyTimezone)
+      setIsEditing(false)
+      setSaved(true)
+      onAction('Company settings saved.')
+      return
+    }
 
     if (active !== 'Profile') {
       setSaved(true)
@@ -131,6 +174,7 @@ export function SettingsPage({
         full_name: fullName.trim(),
         phone_number: phoneNumber.trim() || null,
       })
+      setIsEditing(false)
       setSaved(true)
       onAction(res?.message || 'Profile updated.')
     } catch (err: any) {
@@ -190,26 +234,6 @@ export function SettingsPage({
           <h1>Account settings</h1>
           <p>Manage your personal profile, avatar, workspace details, and preferences.</p>
         </div>
-        {active !== 'Team' && (
-          <button
-            type="button"
-            className="button button-primary"
-            disabled={isBusy || (active === 'Profile' && profileLoading)}
-            onClick={() => handleSaveProfile()}
-          >
-            {updateProfileMutation.isPending ? (
-              <>
-                <Loader2 size={14} className="animate-spin" />
-                <span>Saving…</span>
-              </>
-            ) : (
-              <>
-                <Check size={14} />
-                <span>Save changes</span>
-              </>
-            )}
-          </button>
-        )}
       </div>
 
       <div className="settings-layout">
@@ -223,6 +247,7 @@ export function SettingsPage({
                 setFormError(null)
                 setAvatarError(null)
                 setSaved(false)
+                setIsEditing(false)
                 selectTab(item)
               }}
             >
@@ -241,11 +266,26 @@ export function SettingsPage({
                   : 'Only administrators can update workspace-wide settings.'}
               </p>
             </div>
-            {saved && (
-              <span className="settings-saved">
-                <Check size={13} /> Saved
-              </span>
-            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {saved && (
+                <span className="settings-saved">
+                  <Check size={13} /> Saved
+                </span>
+              )}
+              {(active === 'Profile' || active === 'Company') &&
+                !isEditing &&
+                !(active === 'Profile' && (profileLoading || (profileIsError && !profile))) && (
+                  <button
+                    type="button"
+                    className="settings-edit-icon-btn"
+                    onClick={startEditing}
+                    aria-label={`Edit ${active.toLowerCase()} settings`}
+                    title={`Edit ${active.toLowerCase()} settings`}
+                  >
+                    <Pencil size={15} />
+                  </button>
+                )}
+            </div>
           </div>
 
           {active === 'Profile' ? (
@@ -272,38 +312,9 @@ export function SettingsPage({
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 {/* Avatar Management Card */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '16px',
-                    padding: '16px',
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '10px',
-                    border: '1px solid #e2e8f0',
-                  }}
-                >
+                <div className="settings-avatar-card">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                    <div
-                      style={{
-                        width: '72px',
-                        height: '72px',
-                        borderRadius: '50%',
-                        backgroundColor: '#1374f8',
-                        color: '#ffffff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '22px',
-                        fontWeight: 700,
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                        border: '2px solid #ffffff',
-                        boxShadow: '0 2px 10px rgba(15, 23, 42, 0.1)',
-                      }}
-                    >
+                    <div className="settings-avatar-circle">
                       {profile?.avatar_url ? (
                         <img
                           src={profile.avatar_url}
@@ -316,10 +327,10 @@ export function SettingsPage({
                     </div>
 
                     <div>
-                      <strong style={{ display: 'block', fontSize: '14.5px', color: '#0f172a' }}>
+                      <strong className="settings-avatar-title">
                         Profile picture
                       </strong>
-                      <small style={{ display: 'block', fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
+                      <small className="settings-avatar-subtitle">
                         PNG, JPG, GIF or WebP, up to 2 MB.
                       </small>
                     </div>
@@ -408,74 +419,156 @@ export function SettingsPage({
                   </div>
                 )}
 
-                {/* Profile Fields Form */}
-                <form onSubmit={handleSaveProfile} className="settings-fields">
-                  <label>
-                    Full name *
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => {
-                        setFullName(e.target.value)
-                        setSaved(false)
-                      }}
-                      placeholder="Jane A. Doe"
-                      disabled={updateProfileMutation.isPending}
-                      required
-                    />
-                  </label>
-
-                  <label>
-                    Phone number
-                    <input
-                      type="tel"
-                      value={phoneNumber}
-                      onChange={(e) => {
-                        setPhoneNumber(e.target.value)
-                        setSaved(false)
-                      }}
-                      placeholder="+8801712345678"
-                      disabled={updateProfileMutation.isPending}
-                    />
-                  </label>
-
-                  <label>
-                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Email address</span>
-                      {profile?.is_verified && (
-                        <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            fontSize: '11.5px',
-                            fontWeight: 600,
-                            color: '#15803d',
-                          }}
-                        >
-                          <CheckCircle2 size={12} /> Verified
-                        </span>
-                      )}
-                    </span>
-                    <input type="email" value={profile?.email || ''} readOnly disabled />
-                  </label>
-
-                  {profile?.created_at && (
+                {/* Profile Details (View mode) or Form (Edit mode) */}
+                {isEditing ? (
+                  <form onSubmit={handleSaveProfile} className="settings-fields">
                     <label>
-                      Member since
+                      Full name *
                       <input
                         type="text"
-                        value={new Date(profile.created_at).toLocaleDateString('en-US', {
-                          month: 'long',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })}
-                        readOnly
-                        disabled
+                        value={fullName}
+                        onChange={(e) => {
+                          setFullName(e.target.value)
+                          setSaved(false)
+                        }}
+                        placeholder="Jane A. Doe"
+                        disabled={updateProfileMutation.isPending}
+                        autoFocus
+                        required
                       />
                     </label>
-                  )}
-                </form>
+
+                    <label>
+                      Phone number
+                      <input
+                        type="tel"
+                        value={phoneNumber}
+                        onChange={(e) => {
+                          setPhoneNumber(e.target.value)
+                          setSaved(false)
+                        }}
+                        placeholder="+8801712345678"
+                        disabled={updateProfileMutation.isPending}
+                      />
+                    </label>
+
+                    <label>
+                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span>Email address</span>
+                        {profile?.is_verified && (
+                          <span
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '11.5px',
+                              fontWeight: 600,
+                              color: '#15803d',
+                            }}
+                          >
+                            <CheckCircle2 size={12} /> Verified
+                          </span>
+                        )}
+                      </span>
+                      <input type="email" value={profile?.email || ''} readOnly disabled />
+                    </label>
+
+                    {profile?.created_at && (
+                      <label>
+                        Member since
+                        <input
+                          type="text"
+                          value={new Date(profile.created_at).toLocaleDateString('en-US', {
+                            month: 'long',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                          readOnly
+                          disabled
+                        />
+                      </label>
+                    )}
+
+                    <div className="settings-edit-actions">
+                      <button
+                        type="button"
+                        className="button button-secondary"
+                        disabled={updateProfileMutation.isPending}
+                        onClick={cancelEditing}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="button button-primary"
+                        disabled={isBusy}
+                      >
+                        {updateProfileMutation.isPending ? (
+                          <>
+                            <Loader2 size={14} className="animate-spin" />
+                            <span>Saving…</span>
+                          </>
+                        ) : (
+                          <>
+                            <Check size={14} />
+                            <span>Save changes</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="settings-readonly-grid">
+                    <div className="settings-readonly-item">
+                      <span className="settings-readonly-label">Full name</span>
+                      <span className="settings-readonly-value">{profile?.full_name || '—'}</span>
+                    </div>
+
+                    <div className="settings-readonly-item">
+                      <span className="settings-readonly-label">Phone number</span>
+                      <span className="settings-readonly-value">
+                        {profile?.phone_number || 'Not provided'}
+                      </span>
+                    </div>
+
+                    <div className="settings-readonly-item">
+                      <span
+                        className="settings-readonly-label"
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                      >
+                        <span>Email address</span>
+                        {profile?.is_verified && (
+                          <span
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '11.5px',
+                              fontWeight: 600,
+                              color: '#15803d',
+                            }}
+                          >
+                            <CheckCircle2 size={12} /> Verified
+                          </span>
+                        )}
+                      </span>
+                      <span className="settings-readonly-value">{profile?.email || '—'}</span>
+                    </div>
+
+                    {profile?.created_at && (
+                      <div className="settings-readonly-item">
+                        <span className="settings-readonly-label">Member since</span>
+                        <span className="settings-readonly-value">
+                          {new Date(profile.created_at).toLocaleDateString('en-US', {
+                            month: 'long',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )
           ) : active === 'Team' ? (
@@ -552,21 +645,63 @@ export function SettingsPage({
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="settings-fields">
+          ) : isEditing ? (
+            <form onSubmit={handleSaveProfile} className="settings-fields">
               <label>
-                Workspace name
-                <input defaultValue="MetroVPS" />
+                Workspace name *
+                <input
+                  value={draftCompanyName}
+                  onChange={(e) => {
+                    setDraftCompanyName(e.target.value)
+                    setSaved(false)
+                  }}
+                  autoFocus
+                  required
+                />
               </label>
               <label>
                 Timezone
-                <select defaultValue="America/Los_Angeles">
+                <select
+                  value={draftCompanyTimezone}
+                  onChange={(e) => {
+                    setDraftCompanyTimezone(e.target.value)
+                    setSaved(false)
+                  }}
+                >
                   <option value="America/Los_Angeles">Pacific Time (US &amp; Canada)</option>
                   <option value="America/New_York">Eastern Time (US &amp; Canada)</option>
                   <option value="Europe/London">London</option>
                   <option value="Asia/Dhaka">Dhaka (Asia/Dhaka)</option>
                 </select>
               </label>
+              <div className="settings-edit-actions">
+                <button type="button" className="button button-secondary" onClick={cancelEditing}>
+                  Cancel
+                </button>
+                <button type="submit" className="button button-primary">
+                  <Check size={14} />
+                  <span>Save changes</span>
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="settings-readonly-grid">
+              <div className="settings-readonly-item">
+                <span className="settings-readonly-label">Workspace name</span>
+                <span className="settings-readonly-value">{companyName}</span>
+              </div>
+              <div className="settings-readonly-item">
+                <span className="settings-readonly-label">Timezone</span>
+                <span className="settings-readonly-value">
+                  {companyTimezone === 'America/Los_Angeles'
+                    ? 'Pacific Time (US & Canada)'
+                    : companyTimezone === 'America/New_York'
+                      ? 'Eastern Time (US & Canada)'
+                      : companyTimezone === 'Europe/London'
+                        ? 'London'
+                        : 'Dhaka (Asia/Dhaka)'}
+                </span>
+              </div>
             </div>
           )}
         </section>

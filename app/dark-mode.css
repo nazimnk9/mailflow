@@ -2342,3 +2342,239 @@ html.dark .settings-password:has(input[readonly]) {
   background-color: #1e293b !important;
   border-color: #334155 !important;
 }
+
+/* Account Settings View-Only Summary & Edit Icon Toggle */
+.settings-edit-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.settings-edit-icon-btn:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1374f8;
+}
+.settings-edit-icon-btn:focus-visible {
+  outline: 2px solid #1374f8;
+  outline-offset: 2px;
+}
+
+.settings-readonly-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 4px;
+}
+@media (max-width: 720px) {
+  .settings-readonly-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-readonly-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e9edf3;
+  background-color: #f8fafc;
+}
+.settings-readonly-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+.settings-readonly-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.settings-edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #eff2f5;
+}
+
+html.dark .settings-edit-icon-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+html.dark .settings-edit-icon-btn:hover {
+  background-color: #334155;
+  border-color: #475569;
+  color: #60a5fa;
+}
+html.dark .settings-readonly-item {
+  background-color: #1a2332;
+  border-color: #2e3b4e;
+  transition: border-color 0.15s ease;
+}
+html.dark .settings-readonly-item:hover {
+  border-color: #3b4b63;
+}
+html.dark .settings-readonly-label {
+  color: #94a3b8;
+}
+html.dark .settings-readonly-value {
+  color: #f1f5f9;
+}
+html.dark .settings-edit-actions {
+  border-top-color: #263244;
+}
+
+/* Account Settings Avatar Card (Light & Dark Mode) */
+.settings-avatar-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+.settings-avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #1374f8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+}
+.settings-avatar-title {
+  display: block;
+  font-size: 14.5px;
+  color: #0f172a;
+}
+.settings-avatar-subtitle {
+  display: block;
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Account Settings Dark Mode: Left Nav, Right Cards, Selected & Hover States */
+html.dark .settings-nav {
+  background-color: #111827 !important;
+  border: 1px solid #263244 !important;
+}
+html.dark .settings-nav button {
+  color: #cbd5e1 !important;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+html.dark .settings-nav button:hover {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+html.dark .settings-nav button.active {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+  color: #60a5fa !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  font-weight: 600;
+}
+
+html.dark .settings-form-card {
+  background-color: #111827 !important;
+  border: 1px solid #263244 !important;
+}
+html.dark .settings-form-heading {
+  border-bottom-color: #263244 !important;
+}
+html.dark .settings-form-heading h2 {
+  color: #f1f5f9 !important;
+}
+html.dark .settings-form-heading p {
+  color: #94a3b8 !important;
+}
+
+html.dark .settings-avatar-card {
+  background-color: #1a2332;
+  border-color: #2e3b4e;
+}
+html.dark .settings-avatar-circle {
+  border-color: #334155;
+}
+html.dark .settings-avatar-title {
+  color: #f1f5f9;
+}
+html.dark .settings-avatar-subtitle {
+  color: #94a3b8;
+}
+
+html.dark .settings-fields input:not(:disabled):not([readonly]),
+html.dark .settings-fields select:not(:disabled) {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark .settings-fields input:not(:disabled):not([readonly]):focus,
+html.dark .settings-fields select:not(:disabled):focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  outline: none;
+}
+
+html.dark .security-setting {
+  border-bottom-color: #263244 !important;
+}
+html.dark .security-setting b {
+  color: #f1f5f9 !important;
+}
+html.dark .security-setting small {
+  color: #94a3b8 !important;
+}
+html.dark .toggle-switch {
+  background-color: #334155 !important;
+  border: 1px solid #475569;
+}
+html.dark .toggle-switch.toggle-on {
+  background-color: #2563eb !important;
+  border-color: #3b82f6;
+}
+
+/* Team tab inner cards inside Account Settings (Dark Mode) */
+html.dark .settings-form-card [style*="background-color: rgb(255, 255, 255)"],
+html.dark .settings-form-card [style*="background-color: rgb(248, 250, 252)"] {
+  background-color: #1a2332 !important;
+  border-color: #2e3b4e !important;
+}
+html.dark .settings-form-card [style*="background-color: rgb(239, 246, 255)"] {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+html.dark .settings-form-card [style*="background-color: rgb(255, 251, 235)"] {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark .settings-form-card [style*="color: rgb(15, 23, 42)"] {
+  color: #f1f5f9 !important;
+}
