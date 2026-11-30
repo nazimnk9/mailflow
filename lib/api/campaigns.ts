@@ -79,7 +79,7 @@ export interface CampaignActionResponse {
 export const campaignsApi = {
   /**
    * List campaigns
-   * GET /api/campaigns/list-campaigns
+   * GET /api/v1/campaigns/list-campaigns
    */
   listCampaigns(params?: {
     page?: number
@@ -87,7 +87,7 @@ export const campaignsApi = {
     search?: string
     status?: string
   }): Promise<GetCampaignsResponse> {
-    return apiClient<GetCampaignsResponse>('/campaigns/list-campaigns', {
+    return apiClient<GetCampaignsResponse>('/v1/campaigns/list-campaigns', {
       method: 'GET',
       params: params as Record<string, string | number | boolean | undefined>,
     })
@@ -95,20 +95,20 @@ export const campaignsApi = {
 
   /**
    * Get single campaign by ID
-   * GET /api/campaigns/get-campaign/{campaign_id}
+   * GET /api/v1/campaigns/get-campaign/{campaign_id}
    */
   getCampaign(campaignId: string): Promise<GetCampaignResponse> {
-    return apiClient<GetCampaignResponse>(`/campaigns/get-campaign/${campaignId}`, {
+    return apiClient<GetCampaignResponse>(`/v1/campaigns/get-campaign/${campaignId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Create a new campaign
-   * POST /api/campaigns/create-campaign
+   * POST /api/v1/campaigns/create-campaign
    */
   createCampaign(payload: CampaignRequestPayload): Promise<GetCampaignResponse> {
-    return apiClient<GetCampaignResponse>('/campaigns/create-campaign', {
+    return apiClient<GetCampaignResponse>('/v1/campaigns/create-campaign', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
@@ -116,10 +116,10 @@ export const campaignsApi = {
 
   /**
    * Update an existing campaign
-   * PATCH /api/campaigns/update-campaign/{campaign_id}
+   * PATCH /api/v1/campaigns/update-campaign/{campaign_id}
    */
   updateCampaign(campaignId: string, payload: Partial<CampaignRequestPayload>): Promise<GetCampaignResponse> {
-    return apiClient<GetCampaignResponse>(`/campaigns/update-campaign/${campaignId}`, {
+    return apiClient<GetCampaignResponse>(`/v1/campaigns/update-campaign/${campaignId}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
     })
@@ -127,30 +127,30 @@ export const campaignsApi = {
 
   /**
    * Delete a campaign
-   * DELETE /api/campaigns/delete-campaign/{campaign_id}
+   * DELETE /api/v1/campaigns/delete-campaign/{campaign_id}
    */
   deleteCampaign(campaignId: string): Promise<CampaignActionResponse> {
-    return apiClient<CampaignActionResponse>(`/campaigns/delete-campaign/${campaignId}`, {
+    return apiClient<CampaignActionResponse>(`/v1/campaigns/delete-campaign/${campaignId}`, {
       method: 'DELETE',
     })
   },
 
   /**
    * Send a campaign immediately
-   * POST /api/campaigns/send-campaign/{campaign_id}
+   * POST /api/v1/campaigns/send-campaign/{campaign_id}
    */
   sendCampaign(campaignId: string): Promise<GetCampaignResponse> {
-    return apiClient<GetCampaignResponse>(`/campaigns/send-campaign/${campaignId}`, {
+    return apiClient<GetCampaignResponse>(`/v1/campaigns/send-campaign/${campaignId}`, {
       method: 'POST',
     })
   },
 
   /**
    * Re-run a sent campaign
-   * POST /api/campaigns/re-run-campaign/{campaign_id}
+   * POST /api/v1/campaigns/re-run-campaign/{campaign_id}
    */
   reRunCampaign(campaignId: string): Promise<GetCampaignResponse> {
-    return apiClient<GetCampaignResponse>(`/campaigns/re-run-campaign/${campaignId}`, {
+    return apiClient<GetCampaignResponse>(`/v1/campaigns/re-run-campaign/${campaignId}`, {
       method: 'POST',
     })
   },

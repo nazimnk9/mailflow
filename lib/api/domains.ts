@@ -53,30 +53,30 @@ export interface DeleteDomainResponse {
 export const domainsApi = {
   /**
    * Fetch all sending domains
-   * GET /api/domains/list-domains
+   * GET /api/v1/domains/list-domains
    */
   getDomains(): Promise<GetDomainsResponse> {
-    return apiClient<GetDomainsResponse>('/domains/list-domains', {
+    return apiClient<GetDomainsResponse>('/v1/domains/list-domains', {
       method: 'GET',
     })
   },
 
   /**
    * Fetch a specific domain by ID
-   * GET /api/domains/get-domain/{domain_id}
+   * GET /api/v1/domains/get-domain/{domain_id}
    */
   getDomainById(domainId: string): Promise<GetDomainByIdResponse> {
-    return apiClient<GetDomainByIdResponse>(`/domains/get-domain/${domainId}`, {
+    return apiClient<GetDomainByIdResponse>(`/v1/domains/get-domain/${domainId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Add a new sending domain
-   * POST /api/domains/add-domain
+   * POST /api/v1/domains/add-domain
    */
   createDomain(payload: CreateDomainPayload): Promise<CreateDomainResponse> {
-    return apiClient<CreateDomainResponse>('/domains/add-domain', {
+    return apiClient<CreateDomainResponse>('/v1/domains/add-domain', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
@@ -84,20 +84,20 @@ export const domainsApi = {
 
   /**
    * Delete a domain by ID
-   * DELETE /api/domains/delete-domain/{domain_id}
+   * DELETE /api/v1/domains/delete-domain/{domain_id}
    */
   deleteDomain(domainId: string): Promise<DeleteDomainResponse> {
-    return apiClient<DeleteDomainResponse>(`/domains/delete-domain/${domainId}`, {
+    return apiClient<DeleteDomainResponse>(`/v1/domains/delete-domain/${domainId}`, {
       method: 'DELETE',
     })
   },
 
   /**
    * Verify domain DNS configuration
-   * POST /api/domains/verify-domain/{domain_id}
+   * POST /api/v1/domains/verify-domain/{domain_id}
    */
   verifyDomain(domainId: string): Promise<GetDomainByIdResponse> {
-    return apiClient<GetDomainByIdResponse>(`/domains/verify-domain/${domainId}`, {
+    return apiClient<GetDomainByIdResponse>(`/v1/domains/verify-domain/${domainId}`, {
       method: 'POST',
     })
   },

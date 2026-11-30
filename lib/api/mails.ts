@@ -125,12 +125,12 @@ export interface GetMailByIdResponse {
 export const mailsApi = {
   /**
    * Send a transactional email message
-   * POST /api/mails/send-mail
+   * POST /api/v1/mails/send-mail
    */
   sendMail(payload: SendMailPayload | FormData): Promise<SendMailResponse> {
     const isFormData =
       typeof FormData !== 'undefined' && payload instanceof FormData
-    return apiClient<SendMailResponse>('/mails/send-mail', {
+    return apiClient<SendMailResponse>('/v1/mails/send-mail', {
       method: 'POST',
       body: isFormData ? payload : JSON.stringify(payload),
     })
@@ -138,10 +138,10 @@ export const mailsApi = {
 
   /**
    * Fetch all sent email logs
-   * GET /api/mails/list-mails
+   * GET /api/v1/mails/list-mails
    */
   getMails(params?: GetMailsParams): Promise<GetMailsResponse> {
-    return apiClient<GetMailsResponse>('/mails/list-mails', {
+    return apiClient<GetMailsResponse>('/v1/mails/list-mails', {
       method: 'GET',
       params: params as Record<string, string | number | boolean | undefined>,
     })
@@ -149,20 +149,20 @@ export const mailsApi = {
 
   /**
    * Fetch a single mail log with timeline events by ID
-   * GET /api/mails/get-mail/{mail_id}
+   * GET /api/v1/mails/get-mail/{mail_id}
    */
   getMailById(mailId: string): Promise<GetMailByIdResponse> {
-    return apiClient<GetMailByIdResponse>(`/mails/get-mail/${mailId}`, {
+    return apiClient<GetMailByIdResponse>(`/v1/mails/get-mail/${mailId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Fetch mail delivery statistics
-   * GET /api/mails/get-stats
+   * GET /api/v1/mails/get-stats
    */
   getStats(days: 7 | 30 | 90 = 30): Promise<MailStatsResponse> {
-    return apiClient<MailStatsResponse>('/mails/get-stats', {
+    return apiClient<MailStatsResponse>('/v1/mails/get-stats', {
       method: 'GET',
       params: { days },
     })

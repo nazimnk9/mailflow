@@ -105,7 +105,7 @@ export interface ListTagsResponse {
 export const contactsApi = {
   /**
    * Fetch paginated contacts with optional search, status, and tags filter
-   * GET /api/contacts/list-contacts
+   * GET /api/v1/contacts/list-contacts
    */
   getContacts(params?: GetContactsParams): Promise<GetContactsResponse> {
     const cleanParams: Record<string, string | number | boolean | undefined> = {}
@@ -119,7 +119,7 @@ export const contactsApi = {
       cleanParams.tags = params.tags.trim()
     }
 
-    return apiClient<GetContactsResponse>('/contacts/list-contacts', {
+    return apiClient<GetContactsResponse>('/v1/contacts/list-contacts', {
       method: 'GET',
       params: cleanParams,
     })
@@ -127,20 +127,20 @@ export const contactsApi = {
 
   /**
    * Fetch a single contact by ID
-   * GET /api/contacts/get-contact/{contact_id}
+   * GET /api/v1/contacts/get-contact/{contact_id}
    */
   getContact(contactId: string): Promise<GetContactResponse> {
-    return apiClient<GetContactResponse>(`/contacts/get-contact/${contactId}`, {
+    return apiClient<GetContactResponse>(`/v1/contacts/get-contact/${contactId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Add a new contact
-   * POST /api/contacts/add-contact
+   * POST /api/v1/contacts/add-contact
    */
   createContact(payload: CreateContactPayload): Promise<CreateContactResponse> {
-    return apiClient<CreateContactResponse>('/contacts/add-contact', {
+    return apiClient<CreateContactResponse>('/v1/contacts/add-contact', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
@@ -148,10 +148,10 @@ export const contactsApi = {
 
   /**
    * Update an existing contact
-   * PATCH /api/contacts/update-contact/{contact_id}
+   * PATCH /api/v1/contacts/update-contact/{contact_id}
    */
   patchContact(contactId: string, payload: PatchContactPayload): Promise<PatchContactResponse> {
-    return apiClient<PatchContactResponse>(`/contacts/update-contact/${contactId}`, {
+    return apiClient<PatchContactResponse>(`/v1/contacts/update-contact/${contactId}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
     })
@@ -159,17 +159,17 @@ export const contactsApi = {
 
   /**
    * Delete a contact by ID
-   * DELETE /api/contacts/delete-contact/{contact_id}
+   * DELETE /api/v1/contacts/delete-contact/{contact_id}
    */
   deleteContact(contactId: string): Promise<DeleteContactResponse> {
-    return apiClient<DeleteContactResponse>(`/contacts/delete-contact/${contactId}`, {
+    return apiClient<DeleteContactResponse>(`/v1/contacts/delete-contact/${contactId}`, {
       method: 'DELETE',
     })
   },
 
   /**
    * Bulk import contacts from a UTF-8 CSV file with optional tags
-   * POST /api/contacts/import-contacts
+   * POST /api/v1/contacts/import-contacts
    */
   importContacts(file: File, tags?: string[]): Promise<ImportContactsResponse> {
     const formData = new FormData()
@@ -181,7 +181,7 @@ export const contactsApi = {
       })
     }
 
-    return apiClient<ImportContactsResponse>('/contacts/import-contacts', {
+    return apiClient<ImportContactsResponse>('/v1/contacts/import-contacts', {
       method: 'POST',
       body: formData,
     })
@@ -189,10 +189,10 @@ export const contactsApi = {
 
   /**
    * List all unique contact tags
-   * GET /api/contacts/list-tags
+   * GET /api/v1/contacts/list-tags
    */
   listTags(): Promise<ListTagsResponse> {
-    return apiClient<ListTagsResponse>('/contacts/list-tags', {
+    return apiClient<ListTagsResponse>('/v1/contacts/list-tags', {
       method: 'GET',
     })
   },

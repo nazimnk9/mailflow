@@ -290,8 +290,9 @@ export function ApiKeysManagement({
 
   // Quick start code snippets requested by user
   const codeSnippets: Record<CodeLanguage, string> = {
-    cURL: `curl "$API_URL/api/mails/send-mail" \\
+    cURL: `curl "$API_URL/api/v1/mails/send-mail" \\
   -H "Authorization: Bearer $MAILER_API_KEY" \\
+  -H "X-Workspace-ID: $WORKSPACE_ID" \\
   -H "Content-Type: application/json" \\
   -d '{
     "from_email": "no-reply@yourdomain.com",
@@ -299,10 +300,11 @@ export function ApiKeysManagement({
     "subject": "Your server is ready",
     "html": "<p>Your VPS <b>vps-sg-142</b> is online.</p>"
   }'`,
-    'Node.js': `const res = await fetch(\`\${process.env.API_URL}/api/mails/send-mail\`, {
+    'Node.js': `const res = await fetch(\`\${process.env.API_URL}/api/v1/mails/send-mail\`, {
   method: "POST",
   headers: {
     Authorization: \`Bearer \${process.env.MAILER_API_KEY}\`,
+    "X-Workspace-ID": process.env.WORKSPACE_ID || "",
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -315,8 +317,11 @@ export function ApiKeysManagement({
     Python: `import os, requests
 
 requests.post(
-    f"{os.environ['API_URL']}/api/mails/send-mail",
-    headers={"Authorization": f"Bearer {os.environ['MAILER_API_KEY']}"},
+    f"{os.environ['API_URL']}/api/v1/mails/send-mail",
+    headers={
+        "Authorization": f"Bearer {os.environ['MAILER_API_KEY']}",
+        "X-Workspace-ID": os.environ["WORKSPACE_ID"],
+    },
     json={
         "from_email": "no-reply@yourdomain.com",
         "to": ["customer@example.com"],

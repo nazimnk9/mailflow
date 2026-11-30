@@ -70,40 +70,40 @@ export interface CancelPackageRequestResponse {
 export const packagesApi = {
   /**
    * List all available subscription packages
-   * GET /api/packages/list-packages
+   * GET /api/v1/packages/list-packages
    */
   listPackages(): Promise<ListPackagesResponse> {
-    return apiClient<ListPackagesResponse>('/packages/list-packages', {
+    return apiClient<ListPackagesResponse>('/v1/packages/list-packages', {
       method: 'GET',
     })
   },
 
   /**
    * Get current active workspace subscription, usage, and pending request
-   * GET /api/packages/get-subscription
+   * GET /api/v1/packages/get-subscription
    */
   getSubscription(): Promise<GetSubscriptionResponse> {
-    return apiClient<GetSubscriptionResponse>('/packages/get-subscription', {
+    return apiClient<GetSubscriptionResponse>('/v1/packages/get-subscription', {
       method: 'GET',
     })
   },
 
   /**
    * List all package upgrade/switch requests
-   * GET /api/packages/list-requests
+   * GET /api/v1/packages/list-requests
    */
   listRequests(): Promise<ListPackageRequestsResponse> {
-    return apiClient<ListPackageRequestsResponse>('/packages/list-requests', {
+    return apiClient<ListPackageRequestsResponse>('/v1/packages/list-requests', {
       method: 'GET',
     })
   },
 
   /**
    * Request a package upgrade or switch
-   * POST /api/packages/request-package
+   * POST /api/v1/packages/request-package
    */
   requestPackage(payload: RequestPackagePayload): Promise<RequestPackageResponse> {
-    return apiClient<RequestPackageResponse>('/packages/request-package', {
+    return apiClient<RequestPackageResponse>('/v1/packages/request-package', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
@@ -111,11 +111,11 @@ export const packagesApi = {
 
   /**
    * Cancel a pending package request
-   * POST /api/packages/cancel-request/{package_request_id}
+   * POST /api/v1/packages/cancel-request/{package_request_id}
    */
   cancelRequest(packageRequestId: string): Promise<CancelPackageRequestResponse> {
     return apiClient<CancelPackageRequestResponse>(
-      `/packages/cancel-request/${packageRequestId}`,
+      `/v1/packages/cancel-request/${packageRequestId}`,
       {
         method: 'POST',
       }

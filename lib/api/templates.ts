@@ -78,14 +78,14 @@ export interface DeleteTemplateResponse {
 export const templatesApi = {
   /**
    * List templates
-   * GET /api/templates/list-templates
+   * GET /api/v1/templates/list-templates
    */
   listTemplates(params?: {
     kind?: TemplateKind
     page?: number
     page_size?: number
   }): Promise<GetTemplatesResponse> {
-    return apiClient<GetTemplatesResponse>('/templates/list-templates', {
+    return apiClient<GetTemplatesResponse>('/v1/templates/list-templates', {
       method: 'GET',
       params: params as Record<string, string | number | boolean | undefined>,
     })
@@ -93,20 +93,20 @@ export const templatesApi = {
 
   /**
    * Get single template by ID
-   * GET /api/templates/get-template/{template_id}
+   * GET /api/v1/templates/get-template/{template_id}
    */
   getTemplate(templateId: string): Promise<GetTemplateResponse> {
-    return apiClient<GetTemplateResponse>(`/templates/get-template/${templateId}`, {
+    return apiClient<GetTemplateResponse>(`/v1/templates/get-template/${templateId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Create a new template
-   * POST /api/templates/create-template
+   * POST /api/v1/templates/create-template
    */
   createTemplate(payload: CreateTemplatePayload): Promise<GetTemplateResponse> {
-    return apiClient<GetTemplateResponse>('/templates/create-template', {
+    return apiClient<GetTemplateResponse>('/v1/templates/create-template', {
       method: 'POST',
       body: JSON.stringify(payload),
     })
@@ -114,10 +114,10 @@ export const templatesApi = {
 
   /**
    * Update an existing template
-   * PATCH /api/templates/update-template/{template_id}
+   * PATCH /api/v1/templates/update-template/{template_id}
    */
   updateTemplate(templateId: string, payload: Partial<CreateTemplatePayload>): Promise<GetTemplateResponse> {
-    return apiClient<GetTemplateResponse>(`/templates/update-template/${templateId}`, {
+    return apiClient<GetTemplateResponse>(`/v1/templates/update-template/${templateId}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
     })
@@ -125,30 +125,30 @@ export const templatesApi = {
 
   /**
    * Delete a template
-   * DELETE /api/templates/delete-template/{template_id}
+   * DELETE /api/v1/templates/delete-template/{template_id}
    */
   deleteTemplate(templateId: string): Promise<DeleteTemplateResponse> {
-    return apiClient<DeleteTemplateResponse>(`/templates/delete-template/${templateId}`, {
+    return apiClient<DeleteTemplateResponse>(`/v1/templates/delete-template/${templateId}`, {
       method: 'DELETE',
     })
   },
 
   /**
    * List all versions of a template
-   * GET /api/templates/list-versions/{template_id}
+   * GET /api/v1/templates/list-versions/{template_id}
    */
   listVersions(templateId: string): Promise<GetTemplateVersionsResponse> {
-    return apiClient<GetTemplateVersionsResponse>(`/templates/list-versions/${templateId}`, {
+    return apiClient<GetTemplateVersionsResponse>(`/v1/templates/list-versions/${templateId}`, {
       method: 'GET',
     })
   },
 
   /**
    * Get a specific version of a template
-   * GET /api/templates/get-version/{template_id}/{number}
+   * GET /api/v1/templates/get-version/{template_id}/{number}
    */
   getVersion(templateId: string, number: number): Promise<GetTemplateVersionResponse> {
-    return apiClient<GetTemplateVersionResponse>(`/templates/get-version/${templateId}/${number}`, {
+    return apiClient<GetTemplateVersionResponse>(`/v1/templates/get-version/${templateId}/${number}`, {
       method: 'GET',
     })
   },

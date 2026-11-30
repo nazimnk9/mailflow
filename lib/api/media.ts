@@ -21,7 +21,7 @@ export interface MediaUploadResponse {
 }
 
 /**
- * Uploads an image file to the backend via /api/proxy/media/upload-image.
+ * Uploads an image file to the backend via /api/proxy/v1/media/upload-image.
  * If backend fails or is offline, falls back seamlessly to a Base64 Data URL.
  */
 export async function uploadMediaImage(file: File, width?: number, height?: number): Promise<string> {
@@ -38,7 +38,7 @@ export async function uploadMediaImage(file: File, width?: number, height?: numb
     if (width) formData.append('width', String(width))
     if (height) formData.append('height', String(height))
 
-    const res = await apiClient<MediaUploadResponse>('/media/upload-image', {
+    const res = await apiClient<MediaUploadResponse>('/v1/media/upload-image', {
       method: 'POST',
       body: formData,
     })
