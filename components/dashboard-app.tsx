@@ -398,28 +398,18 @@ export function DashboardApp({ route }: { route: string }) {
     {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
     <aside className={`dashboard-sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'sidebar-mobile-open' : ''}`} aria-label="Workspace navigation">
       <div className="sidebar-brand-row">
-        {!collapsed ? (
-          <>
-            <BrandMark compact />
-            <button
-              className="sidebar-collapse-button"
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              onClick={() => setCollapsed(true)}
-            >
-              <PanelLeftClose size={17} />
-            </button>
-          </>
-        ) : (
-          <button
-            className="sidebar-collapse-button sidebar-expand-button"
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
-            onClick={() => setCollapsed(false)}
-          >
-            <PanelLeftOpen size={18} />
-          </button>
-        )}
+        <div className="sidebar-brand-lockup-wrap" aria-hidden={collapsed}>
+          <BrandMark compact />
+        </div>
+        <button
+          type="button"
+          className={`sidebar-collapse-button ${collapsed ? 'sidebar-expand-button' : ''}`}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          onClick={() => setCollapsed(!collapsed)}
+        >
+          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={17} />}
+        </button>
         <button ref={mobileCloseRef} className="sidebar-mobile-close" aria-label="Close navigation" onClick={() => setMobileOpen(false)}>
           <X size={18} />
         </button>
@@ -542,29 +532,32 @@ export function DashboardApp({ route }: { route: string }) {
                 </div>
               )}
 
-              {(!isGroupCollapsed || collapsed) && (
-                <div className="sidebar-group-items">
-                  {group.items.map((item) => {
-                    const Icon = iconMap[item.icon] ?? LayoutDashboard
-                    const active = normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`)
-                    return (
-                      <Link
-                        key={item.href}
-                        className={`sidebar-link ${active ? 'sidebar-link-active' : ''}`}
-                        href={item.href}
-                        title={collapsed ? item.label : undefined}
-                        aria-label={collapsed ? item.label : undefined}
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        <Icon size={17} strokeWidth={active ? 2.2 : 1.8} />
-                        <span>{item.label}</span>
-                        {item.href === '/app/logs' && <i className="sidebar-live-dot" />}
-                      </Link>
-                    )
-                  })}
+              <div className={`sidebar-accordion ${!isGroupCollapsed || collapsed ? 'sidebar-accordion-open' : ''}`}>
+                <div className="sidebar-accordion-inner">
+                  <div className="sidebar-group-items">
+                    {group.items.map((item) => {
+                      const Icon = iconMap[item.icon] ?? LayoutDashboard
+                      const active = normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`)
+                      return (
+                        <Link
+                          key={item.href}
+                          className={`sidebar-link ${active ? 'sidebar-link-active' : ''}`}
+                          href={item.href}
+                          title={collapsed ? item.label : undefined}
+                          aria-label={collapsed ? item.label : undefined}
+                          aria-current={active ? 'page' : undefined}
+                          tabIndex={!isGroupCollapsed || collapsed ? 0 : -1}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          <Icon size={17} strokeWidth={active ? 2.2 : 1.8} />
+                          <span>{item.label}</span>
+                          {item.href === '/app/logs' && <i className="sidebar-live-dot" />}
+                        </Link>
+                      )
+                    })}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           )
         })}

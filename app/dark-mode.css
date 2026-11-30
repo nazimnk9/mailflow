@@ -2740,3 +2740,199 @@ html.dark .skeleton-card {
   background-color: #111827;
   border-color: #263244;
 }
+
+/* Smooth, Interactive & Attractive Sidebar Animations */
+.dashboard-sidebar {
+  overflow-x: hidden;
+  transition:
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+  will-change: width, transform;
+}
+
+.dashboard-main {
+  transition: margin-left 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-brand-lockup-wrap {
+  display: flex;
+  align-items: center;
+  max-width: 170px;
+  opacity: 1;
+  overflow: hidden;
+  transform: translateX(0);
+  transition:
+    max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-collapsed .sidebar-brand-lockup-wrap {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+.sidebar-brand-row,
+.sidebar-scroll,
+.sidebar-link,
+.workspace-switch,
+.sidebar-user,
+.sidebar-help-link {
+  transition:
+    padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.2s ease;
+}
+
+.sidebar-link svg,
+.sidebar-user-avatar {
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.16s ease;
+}
+
+.sidebar-link:hover {
+  transform: translateX(3px);
+}
+.sidebar-link:hover svg {
+  transform: scale(1.12);
+}
+
+.sidebar-collapsed .sidebar-link:hover {
+  transform: scale(1.06);
+}
+
+.sidebar-link-active::before {
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.workspace-switch:hover {
+  transform: translateY(-1px);
+}
+
+.sidebar-link span,
+.workspace-details,
+.sidebar-user-name,
+.sidebar-help-link span,
+.sidebar-group-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-collapsed .workspace-details,
+.sidebar-collapsed .workspace-chevron,
+.sidebar-collapsed .sidebar-link span,
+.sidebar-collapsed .sidebar-link i,
+.sidebar-collapsed .sidebar-help-link span,
+.sidebar-collapsed .sidebar-user-name,
+.sidebar-collapsed .sidebar-user > svg {
+  display: block !important;
+  max-width: 0 !important;
+  opacity: 0 !important;
+  transform: translateX(-8px);
+  pointer-events: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sidebar-collapsed .workspace-switch,
+.sidebar-collapsed .sidebar-link,
+.sidebar-collapsed .sidebar-user,
+.sidebar-collapsed .sidebar-help-link {
+  gap: 0 !important;
+}
+
+.sidebar-collapse-button,
+.sidebar-mobile-close {
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.sidebar-collapse-button:hover,
+.sidebar-mobile-close:hover {
+  transform: scale(1.07);
+}
+.sidebar-collapse-button:active,
+.sidebar-mobile-close:active {
+  transform: scale(0.92);
+}
+
+/* Smooth Sidebar Group Accordion Animation */
+.sidebar-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+.sidebar-accordion-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.sidebar-accordion-inner {
+  overflow: hidden;
+}
+
+.sidebar-group-chevron {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+}
+
+@keyframes sidebar-scrim-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mobile-sidebar-scrim {
+  animation: sidebar-scrim-fade 0.26s ease forwards;
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar,
+  .dashboard-main,
+  .sidebar-brand-lockup-wrap,
+  .sidebar-brand-row,
+  .sidebar-scroll,
+  .sidebar-link,
+  .sidebar-link svg,
+  .workspace-switch,
+  .sidebar-user,
+  .sidebar-help-link,
+  .sidebar-link span,
+  .workspace-details,
+  .sidebar-user-name,
+  .sidebar-help-link span,
+  .sidebar-group-label,
+  .sidebar-collapse-button,
+  .sidebar-mobile-close,
+  .sidebar-accordion,
+  .sidebar-group-chevron {
+    transition: none !important;
+  }
+  .mobile-sidebar-scrim {
+    animation: none !important;
+  }
+}
