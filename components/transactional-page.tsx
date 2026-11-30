@@ -29,6 +29,7 @@ import {
   Eye,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { TableSkeleton } from '@/components/skeleton-loader'
 import { EmailEditor } from '@/components/email-editor'
 import { useDomainsQuery } from '@/lib/hooks/use-domains-query'
 import { useMailsQuery, useSendMailMutation } from '@/lib/hooks/use-mails-query'
@@ -1060,9 +1061,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
         </div>
 
         {mailsLoading ? (
-          <div className="loading-state-p">
-            <Loader2 size={16} className="animate-spin" /> Loading recent email activity...
-          </div>
+          <TableSkeleton rows={4} columns={3} showHeader={false} />
         ) : recentMails.length === 0 ? (
           <div className="empty-recent-box">
             <Mail size={24} className="text-slate-400" />

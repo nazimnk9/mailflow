@@ -20,6 +20,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { CardsGridSkeleton, Skeleton, TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import type { PackageItem, PackageRequestItem } from '@/lib/api/packages'
@@ -245,20 +246,13 @@ export function PackagesManagement({
       )}
 
       {isInitialLoading ? (
-        <div
-          className="dashboard-panel"
-          style={{
-            padding: '60px 20px',
-            textAlign: 'center',
-            color: '#64748b',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '10px',
-          }}
-        >
-          <Loader2 size={28} className="animate-spin text-blue-600" />
-          <span>Loading your active subscription and packages…</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div className="skeleton-card" style={{ padding: '20px 24px' }}>
+            <Skeleton width="32%" height={18} borderRadius={6} />
+            <Skeleton width="55%" height={13} borderRadius={4} style={{ marginTop: 8 }} />
+            <Skeleton width="100%" height={12} borderRadius={999} style={{ marginTop: 16 }} />
+          </div>
+          <CardsGridSkeleton count={3} columns={3} cardHeight={240} />
         </div>
       ) : (
         <>
@@ -778,8 +772,8 @@ export function PackagesManagement({
                 <tbody>
                   {requestsLoading ? (
                     <tr>
-                      <td colSpan={7} className="table-empty-state" style={{ height: '120px' }}>
-                        <Loader2 size={22} className="animate-spin mx-auto text-blue-600" />
+                      <td colSpan={7} style={{ padding: 0 }}>
+                        <TableSkeleton rows={4} columns={6} showHeader={false} />
                       </td>
                     </tr>
                   ) : paginatedRequests.length === 0 ? (

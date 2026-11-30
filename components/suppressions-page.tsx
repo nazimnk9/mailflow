@@ -25,6 +25,7 @@ import {
   RowActionMenuItem,
 } from '@/components/floating-row-action-menu'
 import { StatusBadge } from '@/components/status-badge'
+import { TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import type { SuppressionItem } from '@/lib/api/suppressions'
@@ -442,18 +443,8 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={5} className="table-empty-state" style={{ height: '140px' }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: '8px',
-                      }}
-                    >
-                      <Loader2 size={24} className="animate-spin" style={{ color: '#146ef5' }} />
-                      <span>Loading suppression list…</span>
-                    </div>
+                  <td colSpan={5} style={{ padding: 0 }}>
+                    <TableSkeleton rows={6} columns={5} showHeader={false} />
                   </td>
                 </tr>
               ) : items.length === 0 ? (

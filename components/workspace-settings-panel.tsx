@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { Skeleton, TableSkeleton } from '@/components/skeleton-loader'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import { authToken } from '@/lib/auth-token'
 import {
@@ -299,9 +300,17 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
 
   if (wsLoading && !activeWorkspace) {
     return (
-      <div className="domain-loading-container" style={{ padding: '32px' }}>
-        <Loader2 size={22} className="animate-spin text-blue-600" />
-        <span>Loading workspace details…</span>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div className="skeleton-card" style={{ padding: '18px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Skeleton width={42} height={42} borderRadius={10} />
+            <div style={{ flex: 1 }}>
+              <Skeleton width="35%" height={16} borderRadius={5} />
+              <Skeleton width="55%" height={12} borderRadius={4} style={{ marginTop: 8 }} />
+            </div>
+          </div>
+        </div>
+        <TableSkeleton rows={4} columns={4} />
       </div>
     )
   }

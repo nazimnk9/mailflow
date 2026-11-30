@@ -7,6 +7,7 @@ import {
   RowActionMenuItem,
 } from '@/components/floating-row-action-menu'
 import { StatusBadge } from '@/components/status-badge'
+import { CardsGridSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import type { ContactItem, ImportContactsResult } from '@/lib/api/contacts'
@@ -1151,18 +1152,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                 <tbody>
                   {contactsLoading ? (
                     <tr>
-                      <td colSpan={6} className="table-empty-state" style={{ height: '140px' }}>
-                        <div
-                          style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            gap: '8px',
-                          }}
-                        >
-                          <Loader2 size={24} className="animate-spin" style={{ color: '#146ef5' }} />
-                          <span>Loading contacts…</span>
-                        </div>
+                      <td colSpan={6} style={{ padding: 0 }}>
+                        <TableSkeleton rows={6} columns={5} showHeader={false} />
                       </td>
                     </tr>
                   ) : contactsList.length === 0 ? (
@@ -1404,10 +1395,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           </div>
 
           {tagsLoading ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#64748b' }}>
-              <Loader2 size={24} className="animate-spin mx-auto mb-2 text-blue-600" />
-              <span>Loading tags…</span>
-            </div>
+            <CardsGridSkeleton count={6} columns={3} cardHeight={120} />
           ) : filteredTags.length === 0 ? (
             <div style={{ padding: '48px', textAlign: 'center', color: '#64748b' }}>
               <Tag size={32} className="mx-auto mb-2 text-slate-300" />

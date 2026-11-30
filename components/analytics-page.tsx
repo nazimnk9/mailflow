@@ -30,6 +30,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { DataExportMenu } from '@/components/data-export-menu'
+import { CardsGridSkeleton, MetricsRowSkeleton, Skeleton } from '@/components/skeleton-loader'
 import { StatusBadge } from '@/components/status-badge'
 import { TablePagination } from '@/components/table-pagination'
 import { formatApiErrorMessage } from '@/lib/api-client'
@@ -339,20 +340,13 @@ export function AnalyticsPage({
 
       {/* Loading State */}
       {isLoading ? (
-        <div
-          className="dashboard-panel"
-          style={{
-            padding: '64px 20px',
-            textAlign: 'center',
-            color: '#64748b',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '10px',
-          }}
-        >
-          <Loader2 size={28} className="animate-spin text-blue-600" />
-          <span>Loading live analytics for the last {days} days…</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <MetricsRowSkeleton count={4} />
+          <div className="skeleton-card" style={{ padding: '20px' }}>
+            <Skeleton width="28%" height={16} borderRadius={6} />
+            <Skeleton width="100%" height={220} borderRadius={10} style={{ marginTop: 14 }} />
+          </div>
+          <CardsGridSkeleton count={2} columns={2} cardHeight={160} />
         </div>
       ) : (
         <>
@@ -856,7 +850,7 @@ export function AnalyticsPage({
             </section>
           </div>
 
-          {/* Daily Breakdown Table */}
+          {/* Daily Breakdown Table (temporarily commented out)
           <section className="data-panel" style={{ marginTop: '14px' }}>
             <div className="data-panel-top">
               <div>
@@ -936,6 +930,7 @@ export function AnalyticsPage({
               onPageSizeChange={(pageSize) => setDailyPagination({ pageIndex: 0, pageSize })}
             />
           </section>
+          */}
         </>
       )}
     </>

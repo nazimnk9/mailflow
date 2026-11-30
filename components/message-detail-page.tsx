@@ -21,6 +21,7 @@ import {
   Download,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { DetailPageSkeleton } from '@/components/skeleton-loader'
 import {
   AttachmentPreviewModal,
   type PreviewableAttachment,
@@ -82,12 +83,7 @@ export function MessageDetailPage({
   }
 
   if (isLoading && !mail) {
-    return (
-      <div className="message-detail-loading-wrap">
-        <Loader2 size={32} className="animate-spin text-blue-600" />
-        <p>Loading email delivery details for message {mailId}...</p>
-      </div>
-    )
+    return <DetailPageSkeleton />
   }
 
   if (!mail) {

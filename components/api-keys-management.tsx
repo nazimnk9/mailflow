@@ -9,6 +9,7 @@ import {
   Braces,
   Check,
   CheckCircle2,
+  Clock,
   Code2,
   Copy,
   Eye,
@@ -35,6 +36,7 @@ import {
 } from '@/lib/hooks/use-api-keys-query'
 import type { ApiKeyCreatedItem, ApiKeyItem } from '@/lib/api/api-keys'
 import { formatApiErrorMessage } from '@/lib/api-client'
+import { TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 
 interface ApiKeysManagementProps {
@@ -612,20 +614,7 @@ requests.post(
             </div>
 
             {/* Loading State */}
-            {isLoading && (
-              <div
-                style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}
-              >
-                <Loader2
-                  size={30}
-                  className="animate-spin"
-                  style={{ margin: '0 auto 12px', color: '#176ef5' }}
-                />
-                <p style={{ fontSize: '14px', fontWeight: 500 }}>
-                  Loading API keys from backend…
-                </p>
-              </div>
-            )}
+            {isLoading && <TableSkeleton rows={5} columns={5} />}
 
             {/* Desktop Table View - Note: RAW SECRET KEY IS NEVER EXPOSED HERE, ONLY PREFIX */}
             {!isLoading && (
@@ -1005,17 +994,43 @@ requests.post(
       {/* TAB 2: SMTP RELAY VIEW (Reference image 1 design)        */}
       {/* ======================================================== */}
       {activeTab === 'smtp' && (
-        <section
-          style={{
-            maxWidth: '920px',
-            backgroundColor: '#ffffff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
-            padding: '28px 32px',
-          }}
-        >
-          {/* Card Header */}
+        <section className="smtp-coming-soon-card">
+          <div className="smtp-coming-soon-inner">
+            <div className="smtp-coming-soon-icon">
+              <Server size={24} />
+            </div>
+            <span className="smtp-coming-soon-badge">
+              <Clock size={12} />
+              <span>Coming Soon</span>
+            </span>
+            <h2 className="smtp-coming-soon-title">SMTP Relay is Coming Soon</h2>
+            <p className="smtp-coming-soon-desc">
+              Dedicated SMTP relay credentials for WordPress, WHMCS, Laravel, and third-party mail
+              clients are currently in final preparation. In the meantime, you can send emails using
+              our REST API.
+            </p>
+            <div className="smtp-coming-soon-actions">
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={() => handleTabChange('keys')}
+              >
+                <Key size={14} />
+                <span>Manage API Keys</span>
+              </button>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => handleTabChange('quickstart')}
+              >
+                <span>View Quick Start</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/*
+          Card Header
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '24px' }}>
             <div
               style={{
@@ -1057,9 +1072,9 @@ requests.post(
             </div>
           </div>
 
-          {/* Credentials Display Fields */}
+          Credentials Display Fields
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-            {/* Field 1: Host */}
+            Field 1: Host
             <div>
               <label
                 style={{
@@ -1125,7 +1140,7 @@ requests.post(
               </div>
             </div>
 
-            {/* Field 2: Port */}
+            Field 2: Port
             <div>
               <label
                 style={{
@@ -1191,7 +1206,7 @@ requests.post(
               </div>
             </div>
 
-            {/* Field 3: Username */}
+            Field 3: Username
             <div>
               <label
                 style={{
@@ -1255,7 +1270,7 @@ requests.post(
               </div>
             </div>
 
-            {/* Field 4: Password */}
+            Field 4: Password
             <div>
               <label
                 style={{
@@ -1315,7 +1330,7 @@ requests.post(
             </div>
           </div>
 
-          {/* Integration Guide Footer */}
+          Integration Guide Footer
           <div
             style={{
               marginTop: '26px',
@@ -1353,6 +1368,7 @@ requests.post(
               <ArrowRight size={13} />
             </button>
           </div>
+          */}
         </section>
       )}
 

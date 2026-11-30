@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { FloatingRowActionMenu, RowActionMenuItem, RowActionDivider } from '@/components/floating-row-action-menu'
 import { StatusBadge } from '@/components/status-badge'
+import { TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 import {
   AttachmentPreviewModal,
@@ -418,10 +419,7 @@ export function EmailLogsPage({
 
         {/* Loading Skeleton */}
         {isLoading ? (
-          <div className="table-loading-container">
-            <Loader2 size={24} className="animate-spin text-blue-600" />
-            <span>Loading emails from live API...</span>
-          </div>
+          <TableSkeleton rows={6} columns={5} />
         ) : filteredMails.length === 0 ? (
           <div className="table-empty-container">
             <Mail size={32} className="text-slate-400" />

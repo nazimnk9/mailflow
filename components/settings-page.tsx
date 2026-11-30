@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/status-badge'
+import { ProfileSettingsSkeleton } from '@/components/skeleton-loader'
 import { WorkspaceSettingsPanel } from '@/components/workspace-settings-panel'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import {
@@ -60,9 +61,15 @@ export function SettingsPage({
   showPassword: boolean
   setShowPassword: (value: boolean) => void
 }) {
-  const tabs = ['Profile', 'Company', 'Team', 'Security', 'Notifications']
+  const tabs = ['Profile', 'Company', 'Workspace', 'Security', 'Notifications']
   const routeSub = route.split('/')[1] === 'settings' ? route.split('/')[2] : undefined
-  const active = routeSub ? routeSub[0].toUpperCase() + routeSub.slice(1) : selectedTab
+  const active = routeSub
+    ? routeSub.toLowerCase() === 'team'
+      ? 'Workspace'
+      : routeSub[0].toUpperCase() + routeSub.slice(1)
+    : selectedTab === 'Team'
+      ? 'Workspace'
+      : selectedTab
 
   const selectTab = (item: string) => {
     setSelectedTab(item)
@@ -290,10 +297,7 @@ export function SettingsPage({
 
           {active === 'Profile' ? (
             profileLoading ? (
-              <div style={{ padding: '36px 16px', textAlign: 'center', color: '#64748b' }}>
-                <Loader2 size={24} className="animate-spin mx-auto mb-2 text-blue-600" />
-                <span>Loading your profile…</span>
-              </div>
+              <ProfileSettingsSkeleton />
             ) : profileIsError && !profile ? (
               <div className="transactional-error-banner" role="alert">
                 <AlertCircle size={18} />
@@ -571,7 +575,7 @@ export function SettingsPage({
                 )}
               </div>
             )
-          ) : active === 'Team' ? (
+          ) : active === 'Workspace' ? (
             <WorkspaceSettingsPanel onAction={onAction} />
           ) : active === 'Security' ? (
             <div className="settings-fields">

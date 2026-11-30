@@ -36,6 +36,7 @@ import {
   Wand2,
   X,
 } from 'lucide-react'
+import { CardsGridSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 import {
   type TemplateItem,
   type TemplateKind,
@@ -469,12 +470,7 @@ function TemplatesListView({
       </div>
 
       {/* Loading & Error States */}
-      {isLoading && (
-        <div className="templates-state-box">
-          <Loader2 size={24} className="spin" color="#1374f8" />
-          <p>Loading email templates from server...</p>
-        </div>
-      )}
+      {isLoading && <CardsGridSkeleton count={6} columns={3} cardHeight={210} />}
 
       {isError && (
         <div className="templates-state-box error-state">
@@ -1346,10 +1342,7 @@ function TemplateVersionHistoryModal({
         </div>
 
         {isLoading ? (
-          <div className="templates-state-box" style={{ padding: '30px' }}>
-            <Loader2 size={24} className="spin" color="#1374f8" />
-            <p>Fetching revision history...</p>
-          </div>
+          <TableSkeleton rows={4} columns={3} showHeader={false} />
         ) : versions.length === 0 ? (
           <div className="templates-state-box" style={{ padding: '30px' }}>
             <History size={28} color="#94a3b8" />

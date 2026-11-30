@@ -36,6 +36,7 @@ import {
   Workflow,
   X,
 } from 'lucide-react'
+import { CardsGridSkeleton, DetailPageSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 import {
   useCampaignsQuery,
   useCampaignByIdQuery,
@@ -411,11 +412,8 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={6} className="table-empty-state" style={{ padding: '40px' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#64748b' }}>
-                      <Loader2 size={18} className="spin" />
-                      <span>Loading campaigns from API…</span>
-                    </div>
+                  <td colSpan={6} style={{ padding: 0 }}>
+                    <TableSkeleton rows={6} columns={5} showHeader={false} />
                   </td>
                 </tr>
               ) : campaigns.length === 0 ? (
@@ -1867,10 +1865,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                   </div>
 
                   {templatesLoading ? (
-                    <div style={{ padding: '24px', textAlign: 'center', color: '#64748b', fontSize: '13px' }}>
-                      <Loader2 size={18} className="animate-spin mx-auto mb-2 text-blue-600" />
-                      Loading saved templates…
-                    </div>
+                    <CardsGridSkeleton count={3} columns={3} cardHeight={110} />
                   ) : filteredSavedTemplates.length === 0 ? (
                     <div
                       style={{
@@ -2197,12 +2192,7 @@ function CampaignReportView({
   }
 
   if (isLoading) {
-    return (
-      <div style={{ padding: '60px', textAlign: 'center' }}>
-        <Loader2 size={24} className="spin" style={{ margin: '0 auto 12px', color: '#2563eb' }} />
-        <p style={{ color: '#64748b' }}>Loading campaign report…</p>
-      </div>
-    )
+    return <DetailPageSkeleton />
   }
 
   if (error || !campaign) {

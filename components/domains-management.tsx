@@ -31,6 +31,7 @@ import {
 } from '@/lib/hooks/use-domains-query'
 import type { DnsRecord, DomainItem } from '@/lib/api/domains'
 import { formatApiErrorMessage } from '@/lib/api-client'
+import { CardsGridSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 
 interface DomainsManagementProps {
   route: string
@@ -435,12 +436,7 @@ export function DomainsManagement({
       )}
 
       {/* Loading State */}
-      {isDomainsLoading && (
-        <div className="domain-loading-container">
-          <Loader2 size={26} className="animate-spin text-blue-600" />
-          <p>Loading your sending domains…</p>
-        </div>
-      )}
+      {isDomainsLoading && <CardsGridSkeleton count={3} columns={2} cardHeight={180} />}
 
       {/* Error State */}
       {!isDomainsLoading && isDomainsError && (
@@ -569,12 +565,7 @@ export function DomainsManagement({
                     </div>
 
                     {isSingleLoading ? (
-                      <div style={{ padding: '24px', textAlign: 'center' }}>
-                        <Loader2 size={20} className="animate-spin text-blue-500" />
-                        <span style={{ marginLeft: '8px', fontSize: '13px', color: '#64748b' }}>
-                          Fetching latest DNS records…
-                        </span>
-                      </div>
+                      <TableSkeleton rows={3} columns={4} showHeader={false} />
                     ) : (
                       <div className="dns-records">
                         {(activeInspectedDomain?.dns_records || domain.dns_records || []).map(
