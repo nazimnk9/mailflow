@@ -173,14 +173,14 @@ export function MessageDetailPage({
               <small>MESSAGE ID</small>
               <code>{mail.id}</code>
             </div>
-            <div>
+            {/* <div>
               <small>SENDING NODE</small>
               <div>
                 <span className={`node-pill node-pill-${mail.node || '158'}`}>
                   <Server size={12} /> {mail.node || 'node-158'}
                 </span>
               </div>
-            </div>
+            </div> */}
             {mail.reply_to && (
               <div>
                 <small>REPLY-TO</small>
@@ -306,7 +306,7 @@ export function MessageDetailPage({
           )}
 
           {/* Content Viewer Tabs */}
-          <div className="message-content-tabs-wrap">
+          {/* <div className="message-content-tabs-wrap">
             <div className="message-tabs-header">
               <button
                 type="button"
@@ -328,7 +328,7 @@ export function MessageDetailPage({
                 onClick={() => setActiveTab('headers')}
               >
                 <Server size={13} /> Headers &amp; JSON
-              </button> */}
+              </button>
             </div>
 
             <div className="message-tab-content">
@@ -361,7 +361,7 @@ export function MessageDetailPage({
                 </div>
               )}
             </div>
-          </div>
+          </div> */}
         </section>
 
         {/* Right Column: Event Timeline */}
