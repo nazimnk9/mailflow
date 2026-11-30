@@ -2243,3 +2243,62 @@ html.dark .ws-select-box select:disabled,
 html.dark .ws-input-box input:disabled {
   color: #94a3b8 !important;
 }
+
+/* Universal Modal Close Icon Placement, Dialog Actions & Production Danger Button */
+.action-dialog {
+  position: relative !important;
+}
+.action-dialog .dialog-head {
+  padding-right: 40px;
+}
+.action-dialog .dialog-head > button,
+.action-dialog .dialog-close {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: #64748b !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+  z-index: 10 !important;
+}
+.action-dialog .dialog-head > button:hover,
+.action-dialog .dialog-close:hover {
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+}
+.action-dialog .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.button-danger {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  border: 1px solid #dc2626 !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22) !important;
+}
+.button-danger:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  border-color: #b91c1c !important;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3) !important;
+}
+
+html.dark .action-dialog .dialog-head > button,
+html.dark .action-dialog .dialog-close {
+  color: #94a3b8 !important;
+}
+html.dark .action-dialog .dialog-head > button:hover,
+html.dark .action-dialog .dialog-close:hover {
+  color: #f8fafc !important;
+  background-color: #1e293b !important;
+}

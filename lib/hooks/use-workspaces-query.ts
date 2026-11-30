@@ -52,7 +52,10 @@ export function useCreateWorkspaceMutation() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: UpdateWorkspacePayload) => workspacesApi.createWorkspace(payload),
-    onSuccess: () => {
+    onSuccess: (res) => {
+      if (res?.data?.id) {
+        authToken.setWorkspaceId(res.data.id)
+      }
       queryClient.invalidateQueries({ queryKey: WORKSPACE_QUERY_KEYS.list })
     },
   })
@@ -155,6 +158,19 @@ export function useLeaveWorkspaceMutation() {
   return useMutation({
     mutationFn: (workspaceId: string) => workspacesApi.leaveWorkspace(workspaceId),
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: WORKSPACE_QUERY_KEYS.list })
+    },
+  })
+}
+
+export function useDeleteWorkspaceMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (workspaceId: string) => workspacesApi.deleteWorkspace(workspaceId),
+    onSuccess: (_res, workspaceId) => {
+      if (authToken.getWorkspaceId() === workspaceId) {
+        authToken.clearWorkspaceId()
+      }
       queryClient.invalidateQueries({ queryKey: WORKSPACE_QUERY_KEYS.list })
     },
   })

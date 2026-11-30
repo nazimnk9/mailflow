@@ -146,14 +146,7 @@ export function CreateWorkspaceModal({
       setPendingInvites([])
       onCreated(finalId, created?.name || trimmedName)
     } catch (err: any) {
-      const status = err?.status || err?.response?.status
-      if (status === 404 || status === 405) {
-        setErrorMsg(
-          'Workspace creation endpoint (/api/v1/workspaces/create-workspace) returned 404 on the backend server. Please enable it on the backend to create additional workspaces.'
-        )
-      } else {
-        setErrorMsg(formatApiErrorMessage(err, 'Failed to create workspace. Please try again.'))
-      }
+      setErrorMsg(formatApiErrorMessage(err, 'Failed to create workspace. Please try again.'))
     } finally {
       setIsSubmitting(false)
     }
@@ -183,6 +176,7 @@ export function CreateWorkspaceModal({
           </div>
           <button
             type="button"
+            className="dialog-close"
             aria-label="Close"
             disabled={isSubmitting}
             onClick={resetAndClose}

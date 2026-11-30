@@ -2085,13 +2085,8 @@ requests.post(
               </button>
               <button
                 type="button"
-                className="button"
-                style={{
-                  backgroundColor: '#dc2626',
-                  color: '#ffffff',
-                  border: 'none',
-                  minWidth: '120px',
-                }}
+                className="button button-danger"
+                style={{ minWidth: '120px' }}
                 disabled={deleteApiKeyMutation.isPending}
                 onClick={handleConfirmDelete}
               >

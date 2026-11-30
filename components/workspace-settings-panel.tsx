@@ -29,6 +29,7 @@ import { authToken } from '@/lib/auth-token'
 import {
   useAcceptInvitationMutation,
   useDeleteWorkspaceImageMutation,
+  useDeleteWorkspaceMutation,
   useInviteMemberMutation,
   useLeaveWorkspaceMutation,
   useRemoveMemberMutation,
@@ -116,6 +117,8 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
   const [inviteAccess, setInviteAccess] = useState<'read' | 'write'>('read')
   const [panelError, setPanelError] = useState<string | null>(null)
   const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false)
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const [updatingMemberId, setUpdatingMemberId] = useState<string | null>(null)
   const [removingMemberId, setRemovingMemberId] = useState<string | null>(null)
   const [revokingId, setRevokingId] = useState<string | null>(null)
@@ -137,6 +140,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
   const acceptInvitationMutation = useAcceptInvitationMutation()
   const revokeInvitationMutation = useRevokeInvitationMutation(activeWorkspace?.id)
   const leaveWorkspaceMutation = useLeaveWorkspaceMutation()
+  const deleteWorkspaceMutation = useDeleteWorkspaceMutation()
 
   const handleRenameWorkspace = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -271,6 +275,25 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
     } catch (err: any) {
       setConfirmLeaveOpen(false)
       setPanelError(formatApiErrorMessage(err, 'Failed to leave workspace.'))
+    }
+  }
+
+  const handleDeleteWorkspace = async () => {
+    if (!activeWorkspace) return
+    setDeleteError(null)
+    try {
+      const res = await deleteWorkspaceMutation.mutateAsync(activeWorkspace.id)
+      setConfirmDeleteOpen(false)
+      await refetchWorkspaces()
+      await queryClient.invalidateQueries()
+      onAction(res?.message || 'Workspace deleted.')
+    } catch (err: any) {
+      setDeleteError(
+        formatApiErrorMessage(
+          err,
+          'Could not delete workspace. Make sure this is not your only workspace and no campaign is currently sending.'
+        )
+      )
     }
   }
 
@@ -438,7 +461,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
                   <span>Remove</span>
                 </button>
               )}
-              {activeWorkspace.access !== 'owner' && (
+              {activeWorkspace.access !== 'owner' ? (
                 <button
                   type="button"
                   className="button button-secondary"
@@ -446,6 +469,24 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
                 >
                   <LogOut size={14} />
                   <span>Leave</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  style={{ color: '#dc2626' }}
+                  title={
+                    workspaces.length <= 1
+                      ? "You can't delete your only workspace"
+                      : 'Delete this workspace'
+                  }
+                  onClick={() => {
+                    setDeleteError(null)
+                    setConfirmDeleteOpen(true)
+                  }}
+                >
+                  <Trash2 size={14} />
+                  <span>Delete workspace</span>
                 </button>
               )}
             </div>
@@ -820,6 +861,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
               <h2>Leave workspace</h2>
               <button
                 type="button"
+                className="dialog-close"
                 aria-label="Close"
                 disabled={leaveWorkspaceMutation.isPending}
                 onClick={() => setConfirmLeaveOpen(false)}
@@ -842,12 +884,80 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{ backgroundColor: '#dc2626', borderColor: '#dc2626' }}
+                className="button button-danger"
                 disabled={leaveWorkspaceMutation.isPending}
                 onClick={handleLeaveWorkspace}
               >
                 {leaveWorkspaceMutation.isPending ? 'Leaving…' : 'Leave workspace'}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* Delete Workspace Confirmation Modal */}
+      {confirmDeleteOpen && activeWorkspace && (
+        <div
+          className="dialog-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !deleteWorkspaceMutation.isPending) {
+              setConfirmDeleteOpen(false)
+            }
+          }}
+        >
+          <section className="action-dialog action-dialog-sm" role="dialog" aria-modal="true">
+            <div className="dialog-head">
+              <h2>Delete workspace</h2>
+              <button
+                type="button"
+                className="dialog-close"
+                aria-label="Close"
+                disabled={deleteWorkspaceMutation.isPending}
+                onClick={() => setConfirmDeleteOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <p className="dialog-copy">
+              Are you sure you want to permanently delete{' '}
+              <strong>{activeWorkspace.name}</strong>? All workspace domains, contacts, campaigns,
+              templates, and team memberships will be removed.
+            </p>
+            {deleteError && (
+              <div className="transactional-error-banner" style={{ marginBottom: '14px' }} role="alert">
+                <AlertCircle size={16} />
+                <div className="error-body">
+                  <p>{deleteError}</p>
+                </div>
+              </div>
+            )}
+            <div className="dialog-actions">
+              <button
+                type="button"
+                className="button button-secondary"
+                disabled={deleteWorkspaceMutation.isPending}
+                onClick={() => setConfirmDeleteOpen(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="button button-danger"
+                disabled={deleteWorkspaceMutation.isPending}
+                onClick={handleDeleteWorkspace}
+              >
+                {deleteWorkspaceMutation.isPending ? (
+                  <>
+                    <Loader2 size={14} className="animate-spin" />
+                    <span>Deleting…</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={14} />
+                    <span>Delete workspace</span>
+                  </>
+                )}
               </button>
             </div>
           </section>

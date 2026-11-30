@@ -2210,13 +2210,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{
-                  flex: 1,
-                  backgroundColor: '#dc2626',
-                  borderColor: '#dc2626',
-                  color: '#fff',
-                }}
+                className="button button-danger"
+                style={{ flex: 1 }}
                 disabled={deleteContactMutation.isPending}
                 onClick={handleDeleteContact}
               >

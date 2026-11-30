@@ -225,4 +225,17 @@ export const workspacesApi = {
       }
     )
   },
+
+  /**
+   * Delete a workspace (owner only; cannot delete only workspace or while campaign is sending)
+   * DELETE /api/v1/workspaces/delete-workspace/:workspaceId
+   */
+  deleteWorkspace(workspaceId: string): Promise<ApiResponse<null>> {
+    return apiClient<ApiResponse<null>>(
+      `v1/workspaces/delete-workspace/${encodeURIComponent(workspaceId)}`,
+      {
+        method: 'DELETE',
+      }
+    )
+  },
 }
