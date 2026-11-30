@@ -1284,7 +1284,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
   // Form states
   const [name, setName] = useState('')
   const [subject, setSubject] = useState('')
-  const [fromName, setFromName] = useState('MetroVPS Team')
+  const [fromName, setFromName] = useState('')
   const [fromEmail, setFromEmail] = useState('')
   const [replyTo, setReplyTo] = useState('')
   const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -1404,13 +1404,6 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       })
       .catch(() => {})
   }, [])
-
-  // Auto-set default fromEmail when verified domains load
-  useEffect(() => {
-    if (!fromEmail && verifiedDomains.length > 0) {
-      setFromEmail(`hello@${verifiedDomains[0].name}`)
-    }
-  }, [verifiedDomains, fromEmail])
 
   // Mutations
   const createCampaignMutation = useCreateCampaignMutation()
@@ -1565,7 +1558,9 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
           {step === 0 && (
             <div className="builder-fields">
               <label>
-                Campaign name *
+                <span>
+                  Campaign name <span style={{ color: '#ef4444' }}>*</span>
+                </span>
                 <input
                   required
                   value={name}
@@ -1575,7 +1570,9 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
               </label>
 
               <label>
-                Subject line *
+                <span>
+                  Subject line <span style={{ color: '#ef4444' }}>*</span>
+                </span>
                 <input
                   required
                   value={subject}
@@ -1594,7 +1591,9 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
               </label>
 
               <label>
-                From Email Address *
+                <span>
+                  From Email Address <span style={{ color: '#ef4444' }}>*</span>
+                </span>
                 {verifiedDomains.length > 0 ? (
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <input
