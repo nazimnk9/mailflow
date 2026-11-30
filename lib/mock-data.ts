@@ -11,46 +11,48 @@ export type NavItem = { label: string; href: string; icon: string }
 export type NavGroup = { label: string; icon?: string; items: NavItem[] }
 
 export const dashboardNav: NavGroup[] = [
-  { label: 'Workspace', icon: 'LayoutDashboard', items: [
-    { label: 'Overview', href: '/app/overview', icon: 'LayoutDashboard' },
-  //   { label: 'Campaigns', href: '/app/campaigns', icon: 'Send' },
-  //   { label: 'SMS & WhatsApp', href: '/app/campaigns/sms', icon: 'Smartphone' },
-  //   { label: 'Contacts & CRM', href: '/app/contacts', icon: 'ContactRound' },
-  //   { label: 'Sales Deals', href: '/app/deals', icon: 'Kanban' },
-  //   { label: 'Automations', href: '/app/automations', icon: 'Workflow' },
-  //   { label: 'Form Builder', href: '/app/forms', icon: 'Sliders' },
-  ] },
-  { label: 'Deliverability', icon: 'Send', items: [
-    { label: 'Domains', href: '/app/domains', icon: 'Globe2' },
-    { label: 'Suppression List', href: '/app/suppressions', icon: 'ShieldBan' },
-    { label: 'Webhooks', href: '/app/webhooks', icon: 'Webhook' },
-    // { label: 'Mailing Lists', href: '/app/mailing-lists', icon: 'Users' },
-    // { label: 'Domain Settings', href: '/app/domain-settings', icon: 'Settings2' },
-    // { label: 'Receiving', href: '/app/receiving', icon: 'Inbox' },
-    { label: 'Transactional email', href: '/app/transactional', icon: 'MailCheck' },
-    // { label: 'Email Validator', href: '/app/verify', icon: 'CheckCheck' },
-    // { label: 'Inbox Placement', href: '/app/inbox-placement', icon: 'Inbox' },
-    // { label: 'Inbound Routes', href: '/app/inbound-routes', icon: 'Route' },
-    { label: 'SMTP & API', href: '/app/api-keys', icon: 'Braces' },
-    { label: 'Email logs', href: '/app/logs', icon: 'ListFilter' },
-  ] },
-   { label: 'Marketing', icon: 'Sparkles', items: [
-    { label: 'Campaigns', href: '/app/campaigns', icon: 'Send' },
-    { label: 'Templates', href: '/app/templates', icon: 'LayoutTemplate' },
-    // { label: 'SMS & WhatsApp', href: '/app/campaigns/sms', icon: 'Smartphone' },
-    { label: 'Contacts', href: '/app/contacts', icon: 'ContactRound' },
-    // { label: 'Sales Deals', href: '/app/deals', icon: 'Kanban' },
-    // { label: 'Automations', href: '/app/automations', icon: 'Workflow' },
-    // { label: 'Form Builder', href: '/app/forms', icon: 'Sliders' },
-  ] },
-  { label: 'Billing', icon: 'CreditCard', items: [
-    { label: 'Packages & Plans', href: '/app/packages', icon: 'CreditCard' },
-  ] },
-  // { label: 'Manage', items: [
-  //   { label: 'Billing & usage', href: '/app/billing', icon: 'CreditCard' },
-  //   { label: 'Settings', href: '/app/settings', icon: 'Settings2' },
-  //   { label: 'Help & support', href: '/app/support', icon: 'CircleHelp' },
-  // ] },
+  {
+    label: 'Workspace',
+    icon: 'LayoutDashboard',
+    items: [
+      { label: 'Overview', href: '/app/overview', icon: 'LayoutDashboard' },
+    ],
+  },
+  {
+    label: 'Marketing',
+    icon: 'Sparkles',
+    items: [
+      { label: 'Campaigns', href: '/app/campaigns', icon: 'Send' },
+      { label: 'Templates', href: '/app/templates', icon: 'LayoutTemplate' },
+      { label: 'Contacts', href: '/app/contacts', icon: 'ContactRound' },
+      { label: 'Transactional Email', href: '/app/transactional', icon: 'MailCheck' },
+    ],
+  },
+  {
+    label: 'Deliverability',
+    icon: 'Globe2',
+    items: [
+      { label: 'Sending Domains', href: '/app/domains', icon: 'Globe2' },
+      { label: 'Suppression List', href: '/app/suppressions', icon: 'ShieldBan' },
+      { label: 'Email Logs', href: '/app/logs', icon: 'ListFilter' },
+    ],
+  },
+  {
+    label: 'Developers',
+    icon: 'Braces',
+    items: [
+      { label: 'SMTP & API Keys', href: '/app/api-keys', icon: 'Braces' },
+      { label: 'Webhooks', href: '/app/webhooks', icon: 'Webhook' },
+    ],
+  },
+  {
+    label: 'Billing & Settings',
+    icon: 'CreditCard',
+    items: [
+      { label: 'Packages & Plans', href: '/app/packages', icon: 'CreditCard' },
+      { label: 'Account & Team', href: '/app/settings', icon: 'Settings2' },
+    ],
+  },
 ]
 
 export const chartData = [

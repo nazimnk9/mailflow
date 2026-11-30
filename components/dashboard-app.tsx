@@ -559,7 +559,7 @@ export function DashboardApp({ route }: { route: string }) {
                       >
                         <Icon size={17} strokeWidth={active ? 2.2 : 1.8} />
                         <span>{item.label}</span>
-                        {item.label === 'Email logs' && <i className="sidebar-live-dot" />}
+                        {item.href === '/app/logs' && <i className="sidebar-live-dot" />}
                       </Link>
                     )
                   })}
