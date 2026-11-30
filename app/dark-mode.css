@@ -2309,3 +2309,36 @@ html.dark .action-dialog .dialog-close:hover {
   flex-shrink: 0;
   margin-left: 4px;
 }
+
+/* Account Settings & Dashboard Non-Editable / Disabled Field Colors (Light & Dark Mode) */
+.settings-fields input:disabled,
+.settings-fields input[readonly],
+.settings-fields select:disabled,
+.settings-fields textarea:disabled {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+  cursor: not-allowed !important;
+  opacity: 0.85;
+}
+.settings-password:has(input[readonly]) {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.dark .settings-fields input:disabled,
+html.dark .settings-fields input[readonly],
+html.dark .settings-fields select:disabled,
+html.dark .settings-fields textarea:disabled,
+html.dark .dashboard-content-area input:disabled,
+html.dark .dashboard-content-area input[readonly] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+  cursor: not-allowed !important;
+  opacity: 0.75;
+}
+html.dark .settings-password:has(input[readonly]) {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
