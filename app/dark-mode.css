@@ -2302,3 +2302,10 @@ html.dark .action-dialog .dialog-close:hover {
   color: #f8fafc !important;
   background-color: #1e293b !important;
 }
+
+/* Keep close icon inline inside Template Preview flex header so it never overlaps Edit Template */
+.action-dialog .preview-modal-header .dialog-close {
+  position: static !important;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
