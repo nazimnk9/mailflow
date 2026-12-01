@@ -50,7 +50,7 @@ export const dashboardNav: NavGroup[] = [
     icon: 'CreditCard',
     items: [
       { label: 'Packages & Plans', href: '/app/packages', icon: 'CreditCard' },
-      { label: 'Account & Team', href: '/app/settings', icon: 'Settings2' },
+      { label: 'Workspace', href: '/app/settings', icon: 'Settings2' },
     ],
   },
 ]

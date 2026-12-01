@@ -730,7 +730,7 @@ requests.post(
                                   >
                                     <code
                                       style={{
-                                        fontFamily: 'monospace',
+                                        fontFamily: 'var(--font-mono)',
                                         fontSize: '12px',
                                         color: '#475569',
                                         backgroundColor: '#f1f5f9',
@@ -899,7 +899,7 @@ requests.post(
                       <div className="mobile-card-top">
                         <div>
                           <b>{item.name}</b>
-                          <small style={{ fontFamily: 'monospace' }}>
+                          <small style={{ fontFamily: 'var(--font-mono)' }}>
                             {item.prefix}••••••••
                           </small>
                         </div>
@@ -1100,7 +1100,7 @@ requests.post(
               >
                 <code
                   style={{
-                    fontFamily: 'ui-monospace, monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '14px',
                     color: '#0f172a',
                     fontWeight: 500,
@@ -1166,7 +1166,7 @@ requests.post(
               >
                 <code
                   style={{
-                    fontFamily: 'ui-monospace, monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '14px',
                     color: '#0f172a',
                     fontWeight: 500,
@@ -1232,7 +1232,7 @@ requests.post(
               >
                 <code
                   style={{
-                    fontFamily: 'ui-monospace, monospace',
+                    fontFamily: 'var(--font-mono)',
                     fontSize: '14px',
                     color: '#0f172a',
                     fontWeight: 500,
@@ -1489,7 +1489,7 @@ requests.post(
               style={{
                 margin: 0,
                 overflowX: 'auto',
-                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+                fontFamily: 'var(--font-mono)',
                 fontSize: '13.5px',
                 lineHeight: 1.7,
                 color: '#e2e8f0',
@@ -1911,7 +1911,7 @@ requests.post(
                   <code
                     style={{
                       flex: 1,
-                      fontFamily: 'monospace',
+                      fontFamily: 'var(--font-mono)',
                       fontSize: '13px',
                       color: '#f8fafc',
                       wordBreak: 'break-all',
@@ -1999,7 +1999,7 @@ requests.post(
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span>Key prefix</span>
-                    <code style={{ fontFamily: 'monospace', color: '#0f172a' }}>
+                    <code style={{ fontFamily: 'var(--font-mono)', color: '#0f172a' }}>
                       {createdKeyData.prefix}
                     </code>
                   </div>

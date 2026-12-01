@@ -108,7 +108,7 @@ export function DomainSettingsPage({ onAction }: Props) {
             </span>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <b style={{ fontSize: 16, color: '#1e293b', fontFamily: 'ui-monospace, monospace' }}>
+                <b style={{ fontSize: 16, color: '#1e293b', fontFamily: 'var(--font-mono)' }}>
                   {activeDomain?.name}
                 </b>
                 <StatusBadge status={activeDomain?.is_verified ? 'Verified' : 'Action needed'} />
@@ -185,7 +185,7 @@ export function DomainSettingsPage({ onAction }: Props) {
                   onChange={(e) => setCustomTrackingSubdomain(e.target.value)}
                   style={{ maxWidth: 180 }}
                 />
-                <span style={{ fontFamily: 'ui-monospace, monospace', color: '#64748b', fontSize: 14 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', color: '#64748b', fontSize: 14 }}>
                   .{selectedDomainName}
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 8, fontSize: 13, color: '#15803d' }}>
@@ -327,7 +327,7 @@ export function DomainSettingsPage({ onAction }: Props) {
             <div style={{ gridColumn: '1/-1' }}>
               <small>WEBHOOK SIGNING KEY</small>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <code style={{ fontSize: 13, color: '#334155', fontFamily: 'ui-monospace, monospace' }}>
+                <code style={{ fontSize: 13, color: '#334155', fontFamily: 'var(--font-mono)' }}>
                   whsec_984f93a82e98124b893a710928e492b19283e740192834b7
                 </code>
                 <button

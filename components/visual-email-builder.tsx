@@ -4583,7 +4583,7 @@ function BlockInspectorForm({
             rows={8}
             value={d.code || ''}
             onChange={(e) => onUpdate('code', e.target.value)}
-            style={{ fontFamily: 'monospace', fontSize: '12px' }}
+            style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}
             placeholder="<div>Enter raw HTML code...</div>"
           />
 

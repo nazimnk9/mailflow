@@ -375,7 +375,7 @@ export function MailingListsPage({ onAction }: Props) {
                           <Mail size={15} />
                         </span>
                         <span>
-                          <b style={{ fontFamily: 'ui-monospace, monospace', fontSize: 14 }}>{item.address}</b>
+                          <b style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}>{item.address}</b>
                           <small>{item.domain}</small>
                         </span>
                       </div>
@@ -580,7 +580,7 @@ export function MailingListsPage({ onAction }: Props) {
             <div className="dialog-head">
               <div>
                 <h2>Members: {activeListForMembers.name}</h2>
-                <p style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13 }}>
                   {activeListForMembers.address} · {currentMembers.length} active members
                 </p>
               </div>
@@ -626,7 +626,7 @@ export function MailingListsPage({ onAction }: Props) {
                     currentMembers.map((m) => (
                       <tr key={m.id}>
                         <td>
-                          <b style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13.5 }}>{m.address}</b>
+                          <b style={{ fontFamily: 'var(--font-mono)', fontSize: 13.5 }}>{m.address}</b>
                         </td>
                         <td>{m.name}</td>
                         <td>
