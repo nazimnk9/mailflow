@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://metrovps.com'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nanomailer.com'
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -6,16 +6,16 @@ const structuredData = {
     {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
-      name: 'MetroVPS',
+      name: 'NanoMailer',
       url: siteUrl,
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'MetroVPS',
+      name: 'NanoMailer',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: siteUrl,
-      description: 'Email marketing, customer automation, transactional delivery, and developer email infrastructure by MetroVPS.',
+      description: 'Email marketing, customer automation, transactional delivery, and developer email infrastructure by NanoMailer.',
       provider: { '@id': `${siteUrl}/#organization` },
     },
   ],

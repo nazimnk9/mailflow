@@ -13,12 +13,16 @@
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 .theme-icon-button:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+.profile-popover {
+  width: 262px;
+}
 .theme-segmented {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3px;
-  padding: 3px;
-  border-radius: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9px;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
 }
@@ -27,18 +31,33 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 5px 8px;
-  border: 0;
+  min-width: 0;
+  padding: 6px 6px;
+  border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
   color: #64748b;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.theme-segmented-btn:hover { color: #0f172a; }
-.theme-segmented-btn.is-active { background: #ffffff; color: #0f172a; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+.theme-segmented-btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+.theme-segmented-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.55); }
+.theme-segmented-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+.theme-segmented-btn.is-active svg {
+  color: #1374f8;
+}
 .marketing-nav-wrap > .brand-lockup { flex-shrink: 0; }
 .marketing-actions { gap: 14px; flex-shrink: 0; white-space: nowrap; }
 
@@ -71,10 +90,16 @@ html.dark body { background: #0b1120; color: #e2e8f0; }
 html.dark ::selection { background: #1d4ed8; color: #ffffff; }
 html.dark .theme-icon-button { background: #111827; border-color: #1e293b; color: #cbd5e1; }
 html.dark .theme-icon-button:hover { background: #1e293b; border-color: #334155; color: #f8fafc; }
-html.dark .theme-segmented { background: #0f172a; border-color: #1e293b; }
+html.dark .theme-segmented { background: #0b1120; border-color: #334155; }
 html.dark .theme-segmented-btn { color: #94a3b8; }
-html.dark .theme-segmented-btn:hover { color: #f1f5f9; }
-html.dark .theme-segmented-btn.is-active { background: #1e293b; color: #f8fafc; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+html.dark .theme-segmented-btn:hover { color: #f1f5f9; background: rgba(30, 41, 59, 0.6); }
+html.dark .theme-segmented-btn.is-active {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+html.dark .theme-segmented-btn.is-active svg { color: #60a5fa; }
 html.dark ::selection { background-color: rgba(59, 130, 246, 0.16); color: #93c5fd; }
 html.dark .brand-product-label { color: #f8fafc; border-left-color: #1e293b; }
 html.dark .button-secondary { background-color: #1e293b; color: #f8fafc; border: 1px solid #475569; }
@@ -2788,7 +2813,7 @@ html.dark .skeleton-card {
 .sidebar-brand-lockup-wrap {
   display: flex;
   align-items: center;
-  max-width: 170px;
+  max-width: 195px;
   opacity: 1;
   overflow: hidden;
   transform: translateX(0);
@@ -3436,6 +3461,25 @@ samp,
 .html-code-textarea,
 .infra-card-head small {
   font-family: var(--font-mono) !important;
+}
+
+/* Larger Brand Logo Sizing */
+.brand-lockup img {
+  width: 172px;
+  height: auto;
+}
+.brand-lockup-compact img {
+  width: 176px;
+}
+.sidebar-brand-row .brand-lockup img {
+  width: 168px;
+}
+@media (max-width: 720px) {
+  .brand-lockup img,
+  .brand-lockup-compact img,
+  .sidebar-brand-row .brand-lockup img {
+    width: 150px;
+  }
 }
 
 @media (max-width: 720px) {

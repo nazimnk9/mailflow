@@ -277,7 +277,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
             <span>{isFetching ? 'Refreshing…' : 'Refresh'}</span>
           </button>
 
-          <DataExportMenu rows={exportRows} fileName="metromail-suppressions" onAction={onAction} />
+          <DataExportMenu rows={exportRows} fileName="nanomailer-suppressions" onAction={onAction} />
 
           <button
             type="button"

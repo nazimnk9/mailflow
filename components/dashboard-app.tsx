@@ -708,7 +708,7 @@ export function DashboardApp({ route }: { route: string }) {
             <Menu size={19} />
           </button>
           <div className="breadcrumb">
-            <span>MetroVPS</span><i>/</i><b>{currentLabel}</b>
+            <span>NanoMailer</span><i>/</i><b>{currentLabel}</b>
           </div>
         </div>
         <div className="topbar-actions">
@@ -751,7 +751,7 @@ export function DashboardApp({ route }: { route: string }) {
                 </div>
                 <p>
                   <span className="notification-icon"><ShieldBan size={14} /></span>
-                  <span><b>Domain needs attention</b><small>mg.metrovps.net is missing a DKIM record.</small><em>12 minutes ago</em></span>
+                  <span><b>Domain needs attention</b><small>mg.nanomailer.net is missing a DKIM record.</small><em>12 minutes ago</em></span>
                 </p>
                 <p>
                   <span className="notification-icon notification-blue"><Send size={14} /></span>
@@ -804,7 +804,7 @@ export function DashboardApp({ route }: { route: string }) {
                 <div className="profile-popover-divider" />
 
                 <div className="profile-popover-menu">
-                  <div style={{ padding: '4px 6px 8px' }}>
+                  <div style={{ padding: '4px 0 8px' }}>
                     <ThemeToggle variant="segmented" />
                   </div>
                   <Link

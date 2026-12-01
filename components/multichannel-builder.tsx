@@ -29,20 +29,20 @@ export function MultiChannelBuilder({
   const [channel, setChannel] = useState<ChannelType>(initialChannel)
 
   // SMS State
-  const [smsSenderId, setSmsSenderId] = useState('MetroVPS')
+  const [smsSenderId, setSmsSenderId] = useState('NanoMailer')
   const [smsCampaignName, setSmsCampaignName] = useState('Black Friday VIP Early Access')
   const [smsText, setSmsText] = useState(
-    'Hi {{contact.FIRSTNAME}}! Your early access to the MetroVPS Black Friday cloud deals is now live. Use code CLOUD50 for 50% off: https://mvm.to/bf26 Reply STOP to opt-out.'
+    'Hi {{contact.FIRSTNAME}}! Your early access to the NanoMailer Black Friday cloud deals is now live. Use code CLOUD50 for 50% off: https://mvm.to/bf26 Reply STOP to opt-out.'
   )
   const [includeOptOut, setIncludeOptOut] = useState(true)
 
   // WhatsApp State
-  const [waSenderNumber, setWaSenderNumber] = useState('+1 (888) 249-1024 (MetroVPS Verified)')
+  const [waSenderNumber, setWaSenderNumber] = useState('+1 (888) 249-1024 (NanoMailer Verified)')
   const [waCampaignName, setWaCampaignName] = useState('Order Delivery Notification')
   const [waTemplate, setWaTemplate] = useState('order_update_v2')
   const [waCustomerName, setWaCustomerName] = useState('Alex')
   const [waOrderId, setWaOrderId] = useState('#MVP-94821')
-  const [waTrackingLink, setWaTrackingLink] = useState('https://metrovps.com/track/94821')
+  const [waTrackingLink, setWaTrackingLink] = useState('https://nanomailer.com/track/94821')
 
   // Calculate SMS stats
   const smsCharCount = smsText.length
@@ -277,7 +277,7 @@ export function MultiChannelBuilder({
                 <div className="whatsapp-header">
                   <div className="wa-avatar">M</div>
                   <div className="wa-contact-meta">
-                    <b>MetroVPS Cloud</b>
+                    <b>NanoMailer Cloud</b>
                     <span className="wa-verified">
                       <CheckCircle2 size={12} /> Official Business
                     </span>
@@ -289,7 +289,7 @@ export function MultiChannelBuilder({
                   <div className="whatsapp-message-bubble">
                     <h5 className="wa-bubble-heading">Order Dispatched</h5>
                     <p>
-                      Hello <b>{waCustomerName}</b>! Your MetroVPS order <b>{waOrderId}</b> has been
+                      Hello <b>{waCustomerName}</b>! Your NanoMailer order <b>{waOrderId}</b> has been
                       successfully processed and dispatched.
                     </p>
                     <p className="wa-body-sub">

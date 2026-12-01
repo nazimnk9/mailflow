@@ -34,12 +34,12 @@ export function DomainSettingsPage({ onAction }: Props) {
     liveDomains.length > 0
       ? liveDomains
       : [
-          { id: '1', name: 'mail.metrovps.com', is_verified: true },
-          { id: '2', name: 'updates.metrovps.com', is_verified: true },
-          { id: '3', name: 'mg.metrovps.net', is_verified: false },
+          { id: '1', name: 'mail.nanomailer.com', is_verified: true },
+          { id: '2', name: 'updates.nanomailer.com', is_verified: true },
+          { id: '3', name: 'mg.nanomailer.net', is_verified: false },
         ]
 
-  const [selectedDomainName, setSelectedDomainName] = useState(availableDomains[0]?.name || 'mail.metrovps.com')
+  const [selectedDomainName, setSelectedDomainName] = useState(availableDomains[0]?.name || 'mail.nanomailer.com')
   const activeDomain = availableDomains.find((d) => d.name === selectedDomainName) || availableDomains[0]
 
   // General settings state

@@ -20,24 +20,24 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://metrovps.com'),
-  title: { default: 'MetroVPS | Email marketing and infrastructure', template: '%s' },
-  description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
-  applicationName: 'MetroVPS',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nanomailer.com'),
+  title: { default: 'NanoMailer | Email marketing and infrastructure', template: '%s' },
+  description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one NanoMailer workspace.',
+  applicationName: 'NanoMailer',
   generator: 'Next.js',
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'MetroVPS',
-    title: 'MetroVPS | Email marketing and infrastructure',
-    description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
+    siteName: 'NanoMailer',
+    title: 'NanoMailer | Email marketing and infrastructure',
+    description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one NanoMailer workspace.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MetroVPS | Email marketing and infrastructure',
-    description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one MetroVPS workspace.',
+    title: 'NanoMailer | Email marketing and infrastructure',
+    description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one NanoMailer workspace.',
   },
 }
 

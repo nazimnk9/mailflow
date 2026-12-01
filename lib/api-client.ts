@@ -376,7 +376,12 @@ export async function apiClient<T>(
         authToken.clearClientState()
         const path = window.location.pathname
         if (path !== '/login' && path !== '/signup') {
-          window.location.href = '/login?session_expired=true'
+          try {
+            await fetch('/api/auth/logout', { method: 'POST' })
+          } catch {
+            // ignore logout cleanup errors
+          }
+          window.location.replace('/login?session_expired=true')
         }
       }
     }

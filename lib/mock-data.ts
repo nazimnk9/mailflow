@@ -69,7 +69,7 @@ const campaignRows: MockRow[] = [
   { name: 'November product notes', detail: 'Product updates · 8,420 recipients', status: 'Sent', metric: '42.8% opens', date: 'Nov 12, 2026', kind: 'Campaign' },
   { name: 'A little something for you', detail: 'Customer newsletter · 5,106 recipients', status: 'Scheduled', metric: '—', date: 'Nov 18, 2026', kind: 'Campaign' },
   { name: 'Fall collection is here', detail: 'E-commerce · 12,208 recipients', status: 'Sent', metric: '38.2% opens', date: 'Nov 08, 2026', kind: 'Campaign' },
-  { name: 'Welcome to MetroVPS', detail: 'Welcome series · 2,084 recipients', status: 'Draft', metric: '—', date: 'Nov 06, 2026', kind: 'Campaign' },
+  { name: 'Welcome to NanoMailer', detail: 'Welcome series · 2,084 recipients', status: 'Draft', metric: '—', date: 'Nov 06, 2026', kind: 'Campaign' },
   { name: 'October round-up', detail: 'Monthly newsletter · 7,612 recipients', status: 'Sent', metric: '45.1% opens', date: 'Oct 30, 2026', kind: 'Campaign' },
   { name: 'Early access: Atlas', detail: 'Product launch · 3,920 recipients', status: 'Sent', metric: '51.4% opens', date: 'Oct 22, 2026', kind: 'Campaign' },
 ]
@@ -117,9 +117,9 @@ const logRows: MockRow[] = [
 ]
 
 const domainRows: MockRow[] = [
-  { name: 'mail.metrovps.com', detail: 'Default sending domain · US East', status: 'Verified', metric: '99.98% health', date: 'Added Oct 18, 2026', kind: 'Domain' },
-  { name: 'updates.metrovps.com', detail: 'Marketing · US East', status: 'Verified', metric: '98.4% health', date: 'Added Oct 08, 2026', kind: 'Domain' },
-  { name: 'mg.metrovps.net', detail: 'Transactional · EU West', status: 'Action needed', metric: 'DKIM missing', date: 'Added Nov 14, 2026', kind: 'Domain' },
+  { name: 'mail.nanomailer.com', detail: 'Default sending domain · US East', status: 'Verified', metric: '99.98% health', date: 'Added Oct 18, 2026', kind: 'Domain' },
+  { name: 'updates.nanomailer.com', detail: 'Marketing · US East', status: 'Verified', metric: '98.4% health', date: 'Added Oct 08, 2026', kind: 'Domain' },
+  { name: 'mg.nanomailer.net', detail: 'Transactional · EU West', status: 'Action needed', metric: 'DKIM missing', date: 'Added Nov 14, 2026', kind: 'Domain' },
 ]
 
 const keyRows: MockRow[] = [
@@ -189,9 +189,9 @@ export function getRowsForRoute(route: string): MockRow[] {
     return suppressionRows
   }
   if (normalized.includes('billing')) return [
-    { name: 'October 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Nov 01, 2026', kind: 'Invoice' },
-    { name: 'September 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Oct 01, 2026', kind: 'Invoice' },
-    { name: 'August 2026', detail: 'MetroVPS Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Sep 01, 2026', kind: 'Invoice' },
+    { name: 'October 2026', detail: 'NanoMailer Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Nov 01, 2026', kind: 'Invoice' },
+    { name: 'September 2026', detail: 'NanoMailer Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Oct 01, 2026', kind: 'Invoice' },
+    { name: 'August 2026', detail: 'NanoMailer Growth · Visa ending 4242', status: 'Paid', metric: '$49.00', date: 'Sep 01, 2026', kind: 'Invoice' },
   ]
   if (normalized.includes('automation')) return [
     { name: 'New customer welcome', detail: 'Contact joins list · 3 steps', status: 'Active', metric: '1,204 enrolled', date: 'Updated Nov 14, 2026', kind: 'Workflow' },

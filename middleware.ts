@@ -25,6 +25,16 @@ export function middleware(request: NextRequest) {
 
   // 2. Auth routes when already logged in (/login, /signup)
   const isAuthPath = pathname === '/login' || pathname === '/signup'
+  const isSessionExpired = request.nextUrl.searchParams.get('session_expired') === 'true'
+
+  if (isAuthPath && isSessionExpired) {
+    const response = NextResponse.next()
+    response.cookies.set('metromail_access_token', '', { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 0 })
+    response.cookies.set('metromail_refresh_token', '', { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 0 })
+    response.cookies.set('metromail_session', '', { httpOnly: false, sameSite: 'lax', path: '/', maxAge: 0 })
+    return response
+  }
+
   if (isAuthPath && hasAuthToken) {
     const response = NextResponse.redirect(new URL('/app/overview', request.url))
     response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')

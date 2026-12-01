@@ -46,9 +46,9 @@ export function FormBuilderView({ onAction = () => {} }: { onAction?: (message: 
   const [activeTab, setActiveTab] = useState<'design' | 'embed'>('design')
 
   // Embed Code Generator
-  const embedCodeSnippet = `<!-- MetroVPS Lead Capture Form (${formType}) -->
-<div id="metromail-signup-container" data-form-type="${formType}"></div>
-<script src="https://metromail.email/embed/v1/form.js" data-form-id="frm_demo_82a7f" async></script>`
+  const embedCodeSnippet = `<!-- NanoMailer Lead Capture Form (${formType}) -->
+<div id="nanomailer-signup-container" data-form-type="${formType}"></div>
+<script src="https://nanomailer.com/embed/v1/form.js" data-form-id="frm_demo_82a7f" async></script>`
 
   const handleCopyCode = async () => {
     try {

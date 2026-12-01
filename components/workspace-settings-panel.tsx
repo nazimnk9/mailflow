@@ -74,10 +74,10 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
       })
     }
 
-    window.addEventListener('metrovps-workspace-changed', syncWorkspace)
+    window.addEventListener('nanomailer-workspace-changed', syncWorkspace)
     window.addEventListener('storage', syncWorkspace)
     return () => {
-      window.removeEventListener('metrovps-workspace-changed', syncWorkspace)
+      window.removeEventListener('nanomailer-workspace-changed', syncWorkspace)
       window.removeEventListener('storage', syncWorkspace)
     }
   }, [])

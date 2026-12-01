@@ -241,7 +241,7 @@ export function AnalyticsPage({
 
             <DataExportMenu
               rows={exportRows}
-              fileName={`metromail-analytics-${days}d`}
+              fileName={`nanomailer-analytics-${days}d`}
               onAction={onAction}
             />
           </div>
@@ -313,7 +313,7 @@ export function AnalyticsPage({
 
             <DataExportMenu
               rows={exportRows}
-              fileName={`metromail-analytics-${days}d`}
+              fileName={`nanomailer-analytics-${days}d`}
               onAction={onAction}
             />
           </div>

@@ -1135,7 +1135,7 @@ function TemplateEditorView({
           <label>Default Subject Line (Optional)</label>
           <input
             type="text"
-            placeholder="e.g. Welcome to MetroVPS, {{first_name}}!"
+            placeholder="e.g. Welcome to NanoMailer, {{first_name}}!"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
           />

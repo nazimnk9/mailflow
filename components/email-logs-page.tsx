@@ -257,7 +257,7 @@ export function EmailLogsPage({
       <div className="page-heading-row">
         <div>
           <div className="page-eyebrow">
-            METROVPS WORKSPACE <span>/</span> EMAIL LOGS
+            NANOMAILER WORKSPACE <span>/</span> EMAIL LOGS
           </div>
           <h1>Email logs</h1>
           <p>Inspect message outcomes, delivery status, latency, and remote MTA responses.</p>

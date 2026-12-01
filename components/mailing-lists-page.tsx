@@ -45,39 +45,39 @@ type ListMember = {
 const INITIAL_LISTS: MailingList[] = [
   {
     id: 'list-1',
-    address: 'newsletter@mail.metrovps.com',
+    address: 'newsletter@mail.nanomailer.com',
     name: 'Weekly Developer Dispatch',
     description: 'Weekly tech updates, release changelogs, and tips sent to opted-in subscribers.',
     accessLevel: 'Read only',
     memberCount: 4820,
-    domain: 'mail.metrovps.com',
+    domain: 'mail.nanomailer.com',
     createdAt: 'Oct 24, 2026',
   },
   {
     id: 'list-2',
-    address: 'announcements@updates.metrovps.com',
+    address: 'announcements@updates.nanomailer.com',
     name: 'Product Announcements',
     description: 'Major release broadcasts and critical service alerts for customers.',
     accessLevel: 'Read only',
     memberCount: 12450,
-    domain: 'updates.metrovps.com',
+    domain: 'updates.nanomailer.com',
     createdAt: 'Nov 02, 2026',
   },
   {
     id: 'list-3',
-    address: 'community-chat@mail.metrovps.com',
+    address: 'community-chat@mail.nanomailer.com',
     name: 'Community Open Forum',
     description: 'Discussion list where any member can send and receive peer messages.',
     accessLevel: 'Members only',
     memberCount: 380,
-    domain: 'mail.metrovps.com',
+    domain: 'mail.nanomailer.com',
     createdAt: 'Nov 10, 2026',
   },
 ]
 
 const INITIAL_MEMBERS: Record<string, ListMember[]> = {
   'list-1': [
-    { id: 'mem-1', address: 'alex.morgan@metrovps.com', name: 'Alex Morgan', subscribed: true, vars: { role: 'Lead Architect', tier: 'Enterprise' }, createdAt: 'Nov 12, 2026' },
+    { id: 'mem-1', address: 'alex.morgan@nanomailer.com', name: 'Alex Morgan', subscribed: true, vars: { role: 'Lead Architect', tier: 'Enterprise' }, createdAt: 'Nov 12, 2026' },
     { id: 'mem-2', address: 'avery.chen@northstar.io', name: 'Avery Chen', subscribed: true, vars: { company: 'Northstar' }, createdAt: 'Nov 14, 2026' },
     { id: 'mem-3', address: 'jordan.rivera@studiojuniper.co', name: 'Jordan Rivera', subscribed: true, vars: { tier: 'Pro' }, createdAt: 'Nov 15, 2026' },
     { id: 'mem-4', address: 'jamie.park@hey.com', name: 'Jamie Park', subscribed: false, vars: {}, createdAt: 'Nov 16, 2026' },
@@ -91,7 +91,7 @@ type Props = {
 export function MailingListsPage({ onAction }: Props) {
   const { data: domainsResponse } = useDomainsQuery()
   const liveDomains = domainsResponse?.data ?? []
-  const availableDomains = liveDomains.length > 0 ? liveDomains.map((d) => d.name) : ['mail.metrovps.com', 'updates.metrovps.com', 'mg.metrovps.net']
+  const availableDomains = liveDomains.length > 0 ? liveDomains.map((d) => d.name) : ['mail.nanomailer.com', 'updates.nanomailer.com', 'mg.nanomailer.net']
 
   const [lists, setLists] = useState<MailingList[]>(INITIAL_LISTS)
   const [membersMap, setMembersMap] = useState<Record<string, ListMember[]>>(INITIAL_MEMBERS)
@@ -102,7 +102,7 @@ export function MailingListsPage({ onAction }: Props) {
   // Create list modal state
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [newAlias, setNewAlias] = useState('')
-  const [newDomain, setNewDomain] = useState(availableDomains[0] || 'mail.metrovps.com')
+  const [newDomain, setNewDomain] = useState(availableDomains[0] || 'mail.nanomailer.com')
   const [newName, setNewName] = useState('')
   const [newDescription, setNewDescription] = useState('')
   const [newAccessLevel, setNewAccessLevel] = useState<'Everyone' | 'Members only' | 'Read only'>('Read only')

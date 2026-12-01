@@ -155,7 +155,7 @@ export function WorkspaceGate({
                 Signed in as <strong>{userEmail}</strong>.{' '}
               </>
             ) : null}
-            You need an active workspace before accessing the MetroVPS dashboard, domains, campaigns,
+            You need an active workspace before accessing the NanoMailer dashboard, domains, campaigns,
             and API keys.
           </p>
 
@@ -283,7 +283,7 @@ export function WorkspaceGate({
           color: '#64748b',
         }}
       >
-        <span>© 2026 MetroVPS</span>
+        <span>© 2026 NanoMailer</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
           <ShieldCheck size={14} /> Workspace access protected
         </span>

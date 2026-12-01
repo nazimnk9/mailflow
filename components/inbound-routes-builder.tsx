@@ -35,7 +35,7 @@ const INITIAL_ROUTES: InboundRule[] = [
     priority: 0,
     expression: 'match_recipient',
     pattern: 'support@.*',
-    forwardUrl: 'https://api.metrovps.com/webhooks/inbound-support',
+    forwardUrl: 'https://api.nanomailer.com/webhooks/inbound-support',
     storeMessage: true,
     active: true,
   },
@@ -45,7 +45,7 @@ const INITIAL_ROUTES: InboundRule[] = [
     priority: 1,
     expression: 'match_recipient',
     pattern: 'billing@.*',
-    forwardUrl: 'https://api.metrovps.com/webhooks/inbound-billing',
+    forwardUrl: 'https://api.nanomailer.com/webhooks/inbound-billing',
     storeMessage: true,
     active: true,
   },
@@ -55,7 +55,7 @@ const INITIAL_ROUTES: InboundRule[] = [
     priority: 2,
     expression: 'catch_all',
     pattern: '.*',
-    forwardUrl: 'https://api.metrovps.com/webhooks/inbound-catchall',
+    forwardUrl: 'https://api.nanomailer.com/webhooks/inbound-catchall',
     storeMessage: false,
     active: true,
   },
@@ -66,7 +66,7 @@ export function InboundRoutesBuilder({ onAction = () => {} }: { onAction?: (mess
   const [modalOpen, setModalOpen] = useState(false)
 
   // Tester state
-  const [testEmail, setTestEmail] = useState('support@metrovps.com')
+  const [testEmail, setTestEmail] = useState('support@nanomailer.com')
   const [testResult, setTestResult] = useState<string | null>(null)
 
   // Form State
@@ -208,7 +208,7 @@ export function InboundRoutesBuilder({ onAction = () => {} }: { onAction?: (mess
                 type="email"
                 value={testEmail}
                 onChange={(e) => setTestEmail(e.target.value)}
-                placeholder="support@metrovps.com"
+                placeholder="support@nanomailer.com"
               />
             </label>
             <button

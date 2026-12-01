@@ -3,8 +3,8 @@ import { cookies } from 'next/headers'
 import { InvitationAcceptPage } from '@/components/invitation-accept-page'
 
 export const metadata: Metadata = {
-  title: 'Workspace Invitation | MetroVPS',
-  description: 'Accept your invitation to join a MetroVPS workspace.',
+  title: 'Workspace Invitation | NanoMailer',
+  description: 'Accept your invitation to join a NanoMailer workspace.',
   robots: { index: false, follow: false },
 }
 
@@ -19,9 +19,9 @@ export default async function InvitationPage({
   const { invitationId } = await params
   const cookieStore = await cookies()
   const isAuthenticated =
-    cookieStore.has('metromail_access_token') ||
-    cookieStore.has('metromail_refresh_token') ||
-    cookieStore.get('metromail_session')?.value === 'authenticated'
+    cookieStore.has('nanomailer_access_token') ||
+    cookieStore.has('nanomailer_refresh_token') ||
+    cookieStore.get('nanomailer_session')?.value === 'authenticated'
 
   return (
     <InvitationAcceptPage

@@ -176,7 +176,7 @@ export function EmailEditor({
   // Quick Insertion Modals
   const [ctaModalOpen, setCtaModalOpen] = useState(false)
   const [ctaText, setCtaText] = useState('Explore What’s New')
-  const [ctaUrl, setCtaUrl] = useState('https://app.metrovps.com')
+  const [ctaUrl, setCtaUrl] = useState('https://app.nanomailer.com')
   const [ctaBgColor, setCtaBgColor] = useState('#1374f8')
   const [ctaTextColor, setCtaTextColor] = useState('#ffffff')
 
@@ -1196,7 +1196,7 @@ export function EmailEditor({
               </div>
               <div className="envelope-row">
                 <span className="envelope-label">From:</span>
-                <span className="envelope-from">MetroVPS Team &lt;hello@updates.metrovps.com&gt;</span>
+                <span className="envelope-from">NanoMailer Team &lt;hello@updates.nanomailer.com&gt;</span>
               </div>
               <div className="envelope-row">
                 <span className="envelope-label">Preheader:</span>
@@ -1300,7 +1300,7 @@ export function EmailEditor({
                     >
                       <div className={`card-banner-accent banner-${template.color}`}>
                         <div className="card-mock-header">
-                          <span className="card-mock-brand">MetroVPS</span>
+                          <span className="card-mock-brand">NanoMailer</span>
                           <span className="card-mock-tag">{template.tag}</span>
                         </div>
                         <h4 className="card-mock-title">{template.name}</h4>
@@ -1758,7 +1758,7 @@ export function EmailEditor({
                     type="url"
                     value={imageLink}
                     onChange={(e) => setImageLink(e.target.value)}
-                    placeholder="https://metrovps.art/store"
+                    placeholder="https://nanomailer.art/store"
                   />
                 </label>
               </div>

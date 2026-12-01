@@ -88,7 +88,7 @@ const BLOCK_CATALOG: {
     description: 'Logo banner or brand company name',
     icon: LayoutTemplate,
     defaultData: {
-      brandName: 'MetroVPS',
+      brandName: 'NanoMailer',
       tagline: 'High-Performance Email Infrastructure',
       logoUrl: '',
       logoHeight: 44,
@@ -143,7 +143,7 @@ const BLOCK_CATALOG: {
     icon: Quote,
     defaultData: {
       quote:
-        '“MetroVPS reduced our bounce rate by 84% in just 3 weeks. The inbox delivery rate is remarkable.”',
+        '“NanoMailer reduced our bounce rate by 84% in just 3 weeks. The inbox delivery rate is remarkable.”',
       author: 'Sarah Lind',
       role: 'VP Engineering at CloudFlow',
       avatar:
@@ -163,7 +163,7 @@ const BLOCK_CATALOG: {
     icon: MousePointerClick,
     defaultData: {
       text: 'Explore Platform Features →',
-      url: 'https://app.metrovps.art',
+      url: 'https://app.nanomailer.art',
       bgColor: '#1374f8',
       textColor: '#ffffff',
       fontSize: 15,
@@ -329,10 +329,10 @@ const BLOCK_CATALOG: {
     description: 'Physical address & unsubscribe merge tag',
     icon: ShieldCheck,
     defaultData: {
-      companyName: 'MetroVPS Inc.',
+      companyName: 'NanoMailer Inc.',
       address: '100 Tech Blvd, Suite 400, San Francisco, CA 94105',
       unsubscribeText: 'Unsubscribe from these emails: {{unsubscribe_link}}',
-      copyright: '© 2026 MetroVPS. All rights reserved.',
+      copyright: '© 2026 NanoMailer. All rights reserved.',
       color: '#94a3b8',
       bgColor: '#f8fafc',
       align: 'center',
@@ -368,7 +368,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'MetroVPS',
+          brandName: 'NanoMailer',
           tagline: "WHAT'S NEW IN V2.4",
           logoUrl: '',
           align: 'center',
@@ -439,7 +439,7 @@ export const STARTER_LAYOUTS: {
         type: 'button',
         data: {
           text: 'Explore New Features Now →',
-          url: 'https://app.metrovps.com/campaigns',
+          url: 'https://app.nanomailer.com/campaigns',
           bgColor: '#1374f8',
           textColor: '#ffffff',
           fontSize: 14,
@@ -453,7 +453,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'quote',
         data: {
-          quote: 'MetroVPS reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.',
+          quote: 'NanoMailer reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.',
           author: 'Sarah Lind',
           role: 'VP Engineering at CloudFlow',
           avatar: '',
@@ -467,10 +467,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Cloud Inc.',
+          companyName: 'NanoMailer Cloud Inc.',
           address: '100 Montgomery St, Suite 1200 · San Francisco, CA',
           unsubscribeText: 'Unsubscribe from product updates: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
+          copyright: '© 2026 NanoMailer Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -551,18 +551,18 @@ export const STARTER_LAYOUTS: {
           col1Title: 'GROWTH PLAN · $29/mo',
           col1Text: '50,000 emails/mo, Custom domain SPF/DKIM, Full analytics & export tools.',
           col1BtnText: 'Select Growth',
-          col1Link: 'https://app.metrovps.com/billing',
+          col1Link: 'https://app.nanomailer.com/billing',
           col2Title: 'SCALE PLAN · $119/mo (POPULAR)',
           col2Text: '250,000 emails/mo, Dedicated IP address, Priority 24/7 deliverability relay.',
           col2BtnText: 'Select Scale',
-          col2Link: 'https://app.metrovps.com/billing',
+          col2Link: 'https://app.nanomailer.com/billing',
         },
       },
       {
         type: 'button',
         data: {
           text: 'Claim Your 40% Off Today →',
-          url: 'https://app.metrovps.com/billing/plans',
+          url: 'https://app.nanomailer.com/billing/plans',
           bgColor: '#ea580c',
           textColor: '#ffffff',
           fontSize: 16,
@@ -576,7 +576,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Promotions',
+          companyName: 'NanoMailer Promotions',
           address: 'Offer valid on annual billing cycles only.',
           unsubscribeText: 'Unsubscribe from promotional offers: {{unsubscribe_link}}',
           copyright: '30-Day Money-Back Guarantee · Cancel Anytime',
@@ -654,7 +654,7 @@ export const STARTER_LAYOUTS: {
         type: 'callout',
         data: {
           title: 'Speaker: Sarah Jenkins',
-          text: 'Head of Deliverability · MetroVPS. Ex-SendGrid Principal Reliability Engineer.',
+          text: 'Head of Deliverability · NanoMailer. Ex-SendGrid Principal Reliability Engineer.',
           iconEmoji: '👩‍💼',
           bgColor: '#f8fafc',
           borderColor: '#7c3aed',
@@ -680,7 +680,7 @@ export const STARTER_LAYOUTS: {
         type: 'button',
         data: {
           text: 'Reserve Your Free Seat →',
-          url: 'https://app.metrovps.com/events',
+          url: 'https://app.nanomailer.com/events',
           bgColor: '#7c3aed',
           textColor: '#ffffff',
           fontSize: 15,
@@ -694,10 +694,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Events Team',
+          companyName: 'NanoMailer Events Team',
           address: "Can't attend live? Register anyway and we'll send you the full recording and slides!",
           unsubscribeText: 'Manage event notifications: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS. All rights reserved.',
+          copyright: '© 2026 NanoMailer. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -714,7 +714,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROVPS DIGEST',
+          brandName: 'NANOMAILER DIGEST',
           tagline: 'Issue #42 · October 2026',
           logoUrl: '',
           align: 'center',
@@ -744,7 +744,7 @@ export const STARTER_LAYOUTS: {
         data: {
           url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&auto=format&fit=crop&q=80',
           alt: 'Server Racks Edge Architecture',
-          link: 'https://app.metrovps.com/blog',
+          link: 'https://app.nanomailer.com/blog',
           borderRadius: 8,
           width: '100%',
           align: 'center',
@@ -756,7 +756,7 @@ export const STARTER_LAYOUTS: {
         type: 'text',
         data: {
           content:
-            'Welcome to this week’s issue of the MetroVPS Engineering digest. In this edition, we dive into how WebAssembly edge workers are transforming latency profiles, and benchmark Rust vs Go in high-throughput network relays.',
+            'Welcome to this week’s issue of the NanoMailer Engineering digest. In this edition, we dive into how WebAssembly edge workers are transforming latency profiles, and benchmark Rust vs Go in high-throughput network relays.',
           fontSize: 15,
           lineHeight: 1.6,
           color: '#475569',
@@ -799,7 +799,7 @@ export const STARTER_LAYOUTS: {
         type: 'button',
         data: {
           text: 'Read Full Digest on Engineering Blog →',
-          url: 'https://app.metrovps.com/blog',
+          url: 'https://app.nanomailer.com/blog',
           bgColor: '#0f172a',
           textColor: '#ffffff',
           fontSize: 14,
@@ -813,10 +813,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Engineering Digest',
-          address: 'Curated weekly by the MetroVPS Systems Architecture team.',
+          companyName: 'NanoMailer Engineering Digest',
+          address: 'Curated weekly by the NanoMailer Systems Architecture team.',
           unsubscribeText: 'Unsubscribe from weekly newsletter: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS Inc. All rights reserved.',
+          copyright: '© 2026 NanoMailer Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -833,7 +833,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROVPS CLOUD INC.',
+          brandName: 'NANOMAILER CLOUD INC.',
           tagline: '100 Montgomery Street, Suite 1200 · San Francisco, CA 94104',
           logoUrl: '',
           align: 'center',
@@ -846,7 +846,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'heading',
         data: {
-          text: 'Important Update Regarding Your MetroVPS Enterprise Services',
+          text: 'Important Update Regarding Your NanoMailer Enterprise Services',
           level: 'h2',
           fontSize: 22,
           fontWeight: 'bold',
@@ -888,7 +888,7 @@ export const STARTER_LAYOUTS: {
         type: 'text',
         data: {
           content:
-            'No action is required on your part. These upgrades will roll out transparently over the coming weekend during our standard maintenance window.\n\nWarm regards,\n\nAlex Morgan\nChief Executive Officer\nMetroVPS Cloud Inc.',
+            'No action is required on your part. These upgrades will roll out transparently over the coming weekend during our standard maintenance window.\n\nWarm regards,\n\nAlex Morgan\nChief Executive Officer\nNanoMailer Cloud Inc.',
           fontSize: 15,
           lineHeight: 1.7,
           color: '#334155',
@@ -900,10 +900,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Legal & Compliance Notice',
+          companyName: 'NanoMailer Legal & Compliance Notice',
           address: 'Confidentiality Note: This transmission is intended solely for the recipient named above.',
           unsubscribeText: 'Manage communication preferences: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
+          copyright: '© 2026 NanoMailer Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -920,7 +920,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROVPS',
+          brandName: 'NANOMAILER',
           tagline: 'High-Performance Delivery Infrastructure',
           logoUrl: '',
           align: 'center',
@@ -933,7 +933,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'heading',
         data: {
-          text: 'Welcome to MetroVPS, {{first_name}}!',
+          text: 'Welcome to NanoMailer, {{first_name}}!',
           level: 'h1',
           fontSize: 26,
           fontWeight: 'bold',
@@ -971,22 +971,22 @@ export const STARTER_LAYOUTS: {
           col1Title: '1. Verify Domain',
           col1Text: 'Publish your SPF and DKIM DNS records to authenticate your sender reputation.',
           col1BtnText: 'Verify Domain',
-          col1Link: 'https://app.metrovps.com/domains',
+          col1Link: 'https://app.nanomailer.com/domains',
           col2Title: '2. API Credentials',
           col2Text: 'Generate production SMTP credentials or high-speed REST API tokens.',
           col2BtnText: 'Get API Key',
-          col2Link: 'https://app.metrovps.com/api-keys',
+          col2Link: 'https://app.nanomailer.com/api-keys',
           col3Title: '3. Send First Email',
           col3Text: 'Use our Node.js, Python, or cURL code samples to send a test message.',
           col3BtnText: 'Send Test',
-          col3Link: 'https://app.metrovps.com/docs',
+          col3Link: 'https://app.nanomailer.com/docs',
         },
       },
       {
         type: 'button',
         data: {
           text: 'Open Developer Documentation →',
-          url: 'https://app.metrovps.com/docs',
+          url: 'https://app.nanomailer.com/docs',
           bgColor: '#16a34a',
           textColor: '#ffffff',
           fontSize: 15,
@@ -1013,10 +1013,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Customer Success Team',
+          companyName: 'NanoMailer Customer Success Team',
           address: '100 Montgomery St, Suite 1200 · San Francisco, CA',
           unsubscribeText: 'Manage onboarding communications: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
+          copyright: '© 2026 NanoMailer Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -1033,7 +1033,7 @@ export const STARTER_LAYOUTS: {
       {
         type: 'header',
         data: {
-          brandName: 'METROVPS BILLING',
+          brandName: 'NANOMAILER BILLING',
           tagline: 'Invoice #MM-INV-2026-9812 · PAID',
           logoUrl: '',
           align: 'center',
@@ -1076,7 +1076,7 @@ export const STARTER_LAYOUTS: {
         type: 'callout',
         data: {
           title: 'Itemized Charges',
-          text: '• MetroVPS Growth Plan (Monthly): $49.00\n• Dedicated Clean IP Address Add-on: $15.00\n-----------------------------------\nSubtotal: $64.00 | Tax (0%): $0.00 | Total Paid: $64.00',
+          text: '• NanoMailer Growth Plan (Monthly): $49.00\n• Dedicated Clean IP Address Add-on: $15.00\n-----------------------------------\nSubtotal: $64.00 | Tax (0%): $0.00 | Total Paid: $64.00',
           iconEmoji: '🧾',
           bgColor: '#f8fafc',
           borderColor: '#10b981',
@@ -1089,7 +1089,7 @@ export const STARTER_LAYOUTS: {
         type: 'button',
         data: {
           text: 'Download PDF Invoice Receipt →',
-          url: 'https://app.metrovps.com/billing/invoices',
+          url: 'https://app.nanomailer.com/billing/invoices',
           bgColor: '#0f172a',
           textColor: '#ffffff',
           fontSize: 14,
@@ -1103,10 +1103,10 @@ export const STARTER_LAYOUTS: {
       {
         type: 'footer',
         data: {
-          companyName: 'MetroVPS Billing & Financial Operations',
-          address: 'Questions about this charge? Contact billing@metrovps.com',
+          companyName: 'NanoMailer Billing & Financial Operations',
+          address: 'Questions about this charge? Contact billing@nanomailer.com',
           unsubscribeText: 'Manage receipt preferences: {{unsubscribe_link}}',
-          copyright: '© 2026 MetroVPS Cloud Inc. All rights reserved.',
+          copyright: '© 2026 NanoMailer Cloud Inc. All rights reserved.',
           color: '#94a3b8',
           bgColor: '#f8fafc',
           align: 'center',
@@ -1179,7 +1179,7 @@ export function convertHtmlToEmailBlocks(html: string): EmailBlock[] {
           id: newId(),
           type: 'header',
           data: {
-            brandName: brandH1?.textContent?.trim() || 'METROVPS',
+            brandName: brandH1?.textContent?.trim() || 'NANOMAILER',
             tagline: body.querySelector('header p, .email-header p')?.textContent?.trim() || '',
             logoUrl: brandLogo?.getAttribute('src') || '',
             logoHeight: 44,
@@ -1256,10 +1256,10 @@ export function convertHtmlToEmailBlocks(html: string): EmailBlock[] {
                 id: newId(),
                 type: 'footer',
                 data: {
-                  companyName: 'MetroVPS Inc.',
+                  companyName: 'NanoMailer Inc.',
                   address: text.split('\n')[0] || '100 Tech Blvd, Suite 400',
                   unsubscribeText: 'Unsubscribe from these emails: {{unsubscribe_link}}',
-                  copyright: '© 2026 MetroVPS. All rights reserved.',
+                  copyright: '© 2026 NanoMailer. All rights reserved.',
                   color: '#94a3b8',
                   bgColor: '#f8fafc',
                   align: 'center',
@@ -1407,7 +1407,7 @@ export function compileBlocksToHtml(blocks: EmailBlock[]): string {
                       };">
                         <tr>
                           <td style="background: linear-gradient(135deg,#1374f8,#075ce0); padding: 8px 18px; border-radius: 10px; font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #ffffff; text-align: center;">
-                            ${d.brandName || 'METROVPS'}
+                            ${d.brandName || 'NANOMAILER'}
                           </td>
                         </tr>
                       </table>`
@@ -1825,7 +1825,7 @@ export function compileBlocksToHtml(blocks: EmailBlock[]): string {
             d.bgColor || '#f8fafc'
           }; ${d.borderTop !== false ? 'border-top: 1px solid #f1f5f9;' : ''}">
                 <p style="margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: #475569;">${
-                  d.companyName || 'MetroVPS Inc.'
+                  d.companyName || 'NanoMailer Inc.'
                 }</p>
                 <p style="margin: 0 0 10px; font-size: 11.5px; color: ${
                   d.color || '#94a3b8'
@@ -2626,7 +2626,7 @@ function BlockRenderer({ block }: { block: EmailBlock }) {
                 boxShadow: '0 4px 12px rgba(19, 116, 248, 0.25)',
               }}
             >
-              {d.brandName || 'METROVPS'}
+              {d.brandName || 'NANOMAILER'}
             </div>
           )}
           {d.tagline && (
@@ -3324,7 +3324,7 @@ function BlockInspectorForm({
             type="text"
             value={d.brandName || ''}
             onChange={(e) => onUpdate('brandName', e.target.value)}
-            placeholder="e.g. METROVPS"
+            placeholder="e.g. NANOMAILER"
           />
 
           <label>Tagline / Subheader</label>
@@ -4499,7 +4499,7 @@ function BlockInspectorForm({
             type="text"
             value={d.companyName || ''}
             onChange={(e) => onUpdate('companyName', e.target.value)}
-            placeholder="e.g. MetroVPS Inc."
+            placeholder="e.g. NanoMailer Inc."
           />
 
           <label>Physical Mailing Address (CAN-SPAM compliance)</label>
@@ -4523,7 +4523,7 @@ function BlockInspectorForm({
             type="text"
             value={d.copyright || ''}
             onChange={(e) => onUpdate('copyright', e.target.value)}
-            placeholder="© 2026 MetroVPS. All rights reserved."
+            placeholder="© 2026 NanoMailer. All rights reserved."
           />
 
           <div className="inspector-section-label">Colors &amp; Styling</div>

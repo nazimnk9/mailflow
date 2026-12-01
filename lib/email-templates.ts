@@ -19,14 +19,14 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
     tag: 'Feature Release',
     color: 'blue',
     description: 'High-converting announcement template with gradient hero, feature highlight cards, and social proof.',
-    subject: 'Introducing MetroVPS v2.4: Smarter Delivery & AI Insights',
+    subject: 'Introducing NanoMailer v2.4: Smarter Delivery & AI Insights',
     preheader: 'See what is new in the latest update to boost your email performance.',
-    plainText: `METROVPS - PRODUCT UPDATE (v2.4)
+    plainText: `NANOMAILER - PRODUCT UPDATE (v2.4)
 =====================================
 
 Hey {{first_name}},
 
-We are thrilled to introduce MetroVPS v2.4 — our biggest update yet, engineered to keep your messages in the primary inbox.
+We are thrilled to introduce NanoMailer v2.4 — our biggest update yet, engineered to keep your messages in the primary inbox.
 
 WHAT'S NEW:
 * Smart Queueing: Intelligently balance send volume across Gmail, Outlook, and Yahoo.
@@ -34,17 +34,17 @@ WHAT'S NEW:
 * Sub-Second Webhooks: Instant event streaming to your application backend.
 
 Ready to explore what's new?
-Try the new features now: https://app.metrovps.com/campaigns
+Try the new features now: https://app.nanomailer.com/campaigns
 
-"MetroVPS reduced our bounce rate by 84% in just 3 weeks."
+"NanoMailer reduced our bounce rate by 84% in just 3 weeks."
 — Sarah Lind, VP Engineering at CloudFlow
 
 Best,
-The MetroVPS Team
+The NanoMailer Team
 
 --
 You received this email because you subscribed to product updates.
-Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/preferences`,
+Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.nanomailer.com/preferences`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +64,7 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="display:inline-block;padding:6px 12px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;font-size:14px;font-weight:700;border-radius:6px;letter-spacing:0.5px;">MetroVPS</span>
+                    <span style="display:inline-block;padding:6px 12px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;font-size:14px;font-weight:700;border-radius:6px;letter-spacing:0.5px;">NanoMailer</span>
                   </td>
                   <td align="right">
                     <span style="display:inline-block;padding:4px 10px;background:#eef2ff;color:#3654d8;font-size:11px;font-weight:600;border-radius:999px;">WHAT'S NEW IN V2.4</span>
@@ -118,14 +118,14 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:28px;">
                 <tr>
                   <td align="center">
-                    <a href="https://app.metrovps.com/campaigns" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;text-decoration:none;font-size:14px;font-weight:650;border-radius:8px;box-shadow:0 4px 12px rgba(19,116,248,0.25);">Explore New Features Now &rarr;</a>
+                    <a href="https://app.nanomailer.com/campaigns" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#1374f8,#075ce0);color:#ffffff;text-decoration:none;font-size:14px;font-weight:650;border-radius:8px;box-shadow:0 4px 12px rgba(19,116,248,0.25);">Explore New Features Now &rarr;</a>
                   </td>
                 </tr>
               </table>
 
               <!-- Quote / Social Proof -->
               <div style="margin-top:30px;padding:16px 20px;border-left:3px solid #1374f8;background:#f0f7ff;border-radius:0 8px 8px 0;">
-                <p style="margin:0;font-size:13px;font-style:italic;color:#1e3a8a;line-height:1.5;">“MetroVPS reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.”</p>
+                <p style="margin:0;font-size:13px;font-style:italic;color:#1e3a8a;line-height:1.5;">“NanoMailer reduced our bounce rate by 84% in just 3 weeks. The reliability is unmatched.”</p>
                 <span style="display:block;margin-top:6px;font-size:12px;font-weight:600;color:#2563eb;">— Sarah Lind, VP Engineering at CloudFlow</span>
               </div>
             </td>
@@ -133,11 +133,11 @@ Unsubscribe: {{unsubscribe_link}} | Preferences: https://app.metrovps.com/prefer
           <!-- Footer -->
           <tr>
             <td style="padding:24px 36px;background-color:#f8fafc;border-top:1px solid #edf2f7;text-align:center;">
-              <p style="margin:0 0 10px;font-size:12px;color:#94a3b8;line-height:1.5;">You received this email because you are subscribed to product updates.<br>MetroVPS Cloud Inc. · 100 Montgomery St, Suite 1200 · San Francisco, CA</p>
+              <p style="margin:0 0 10px;font-size:12px;color:#94a3b8;line-height:1.5;">You received this email because you are subscribed to product updates.<br>NanoMailer Cloud Inc. · 100 Montgomery St, Suite 1200 · San Francisco, CA</p>
               <p style="margin:0;font-size:12px;color:#64748b;">
                 <a href="{{unsubscribe_link}}" style="color:#64748b;text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; 
-                <a href="https://app.metrovps.com/preferences" style="color:#64748b;text-decoration:underline;">Preferences</a> &nbsp;&middot;&nbsp; 
-                <a href="https://app.metrovps.com/support" style="color:#64748b;text-decoration:underline;">Help Center</a>
+                <a href="https://app.nanomailer.com/preferences" style="color:#64748b;text-decoration:underline;">Preferences</a> &nbsp;&middot;&nbsp; 
+                <a href="https://app.nanomailer.com/support" style="color:#64748b;text-decoration:underline;">Help Center</a>
               </p>
             </td>
           </tr>
@@ -172,7 +172,7 @@ PLANS ON SALE:
 * Enterprise Plan: Normally $199/mo -> Now $119/mo (Billed annually)
 
 Claim your 40% discount here:
-https://app.metrovps.com/billing/plans?coupon=METRO40
+https://app.nanomailer.com/billing/plans?coupon=METRO40
 
 Every plan includes:
 - Dedicated sending IP option
@@ -183,7 +183,7 @@ Every plan includes:
 Offer expires in 48 hours. Don't miss out!
 
 Best,
-The MetroVPS Team`,
+The NanoMailer Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -242,7 +242,7 @@ The MetroVPS Team`,
               </table>
 
               <!-- Big Button -->
-              <a href="https://app.metrovps.com/billing/plans" style="display:inline-block;width:80%;padding:15px;background:linear-gradient(135deg,#ea580c,#c2410c);color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;border-radius:8px;box-shadow:0 4px 14px rgba(234,88,12,0.3);">Claim Your 40% Off Today &rarr;</a>
+              <a href="https://app.nanomailer.com/billing/plans" style="display:inline-block;width:80%;padding:15px;background:linear-gradient(135deg,#ea580c,#c2410c);color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;border-radius:8px;box-shadow:0 4px 14px rgba(234,88,12,0.3);">Claim Your 40% Off Today &rarr;</a>
               <p style="margin:12px 0 0;font-size:12px;color:#94a3b8;">30-Day Money-Back Guarantee &middot; Cancel Anytime</p>
             </td>
           </tr>
@@ -250,7 +250,7 @@ The MetroVPS Team`,
           <tr>
             <td style="padding:20px 36px;background-color:#fafaf9;border-top:1px solid #f5f5f4;text-align:center;font-size:12px;color:#a8a29e;">
               <p style="margin:0 0 6px;">Offer valid on annual billing cycles only. Cannot be combined with other offers.</p>
-              <a href="{{unsubscribe_link}}" style="color:#a8a29e;text-decoration:underline;">Unsubscribe</a> &nbsp;|&nbsp; <a href="https://app.metrovps.com" style="color:#a8a29e;text-decoration:underline;">View in browser</a>
+              <a href="{{unsubscribe_link}}" style="color:#a8a29e;text-decoration:underline;">Unsubscribe</a> &nbsp;|&nbsp; <a href="https://app.nanomailer.com" style="color:#a8a29e;text-decoration:underline;">View in browser</a>
             </td>
           </tr>
         </table>
@@ -278,7 +278,7 @@ Time: 2:00 PM EST / 11:00 AM PST
 Duration: 45 minutes + Live Q&A
 
 FEATURED SPEAKER:
-Sarah Jenkins — Head of Deliverability at MetroVPS
+Sarah Jenkins — Head of Deliverability at NanoMailer
 Former deliverability architect at Fortune 500 email networks.
 
 KEY TAKEAWAYS:
@@ -287,7 +287,7 @@ KEY TAKEAWAYS:
 * Live audit of 3 real campaign setups
 
 Reserve your free seat here:
-https://app.metrovps.com/events/scaling-deliverability
+https://app.nanomailer.com/events/scaling-deliverability
 
 Can't attend live? Register anyway and we'll send you the full recording and slides!`,
     html: `<!DOCTYPE html>
@@ -340,7 +340,7 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
                   </td>
                   <td style="padding-left:14px;vertical-align:middle;">
                     <strong style="display:block;font-size:14px;color:#0f172a;">Sarah Jenkins</strong>
-                    <span style="font-size:12px;color:#64748b;">Head of Deliverability &middot; MetroVPS</span>
+                    <span style="font-size:12px;color:#64748b;">Head of Deliverability &middot; NanoMailer</span>
                   </td>
                 </tr>
               </table>
@@ -357,7 +357,7 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="center">
-                    <a href="https://app.metrovps.com/events" style="display:inline-block;padding:14px 32px;background:#7c3aed;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;box-shadow:0 4px 12px rgba(124,58,237,0.3);">Reserve Your Free Seat &rarr;</a>
+                    <a href="https://app.nanomailer.com/events" style="display:inline-block;padding:14px 32px;background:#7c3aed;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;box-shadow:0 4px 12px rgba(124,58,237,0.3);">Reserve Your Free Seat &rarr;</a>
                   </td>
                 </tr>
               </table>
@@ -367,7 +367,7 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
           <!-- Footer -->
           <tr>
             <td style="padding:20px 36px;background-color:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;">
-              <p style="margin:0 0 4px;">MetroVPS Live Events &middot; Empowering developers to send better email.</p>
+              <p style="margin:0 0 4px;">NanoMailer Live Events &middot; Empowering developers to send better email.</p>
               <a href="{{unsubscribe_link}}" style="color:#94a3b8;text-decoration:underline;">Unsubscribe</a>
             </td>
           </tr>
@@ -385,9 +385,9 @@ Can't attend live? Register anyway and we'll send you the full recording and sli
     tag: 'Newsletter',
     color: 'cyan',
     description: 'Editorial digest format with issue numbering, featured story card, quick snippets, and feedback poll.',
-    subject: 'MetroVPS Dispatch #48: The Future of Email Deliverability',
+    subject: 'NanoMailer Dispatch #48: The Future of Email Deliverability',
     preheader: 'Your weekly breakdown of email infrastructure trends, tips, and tutorials.',
-    plainText: `METROVPS DISPATCH · ISSUE #48
+    plainText: `NANOMAILER DISPATCH · ISSUE #48
 ==============================
 
 Hey {{first_name}},
@@ -397,7 +397,7 @@ Welcome to this week's edition of the Dispatch.
 FEATURED STORY:
 The End of Open-Rate Tracking as We Know It (5 min read)
 How Apple Mail Privacy Protection and new Google policies are shifting metrics toward verified click-to-open rates.
-Read full story: https://app.metrovps.com/blog/open-rate-shifts
+Read full story: https://app.nanomailer.com/blog/open-rate-shifts
 
 QUICK HITS:
 * Node.js SDK v3 Released: Native TypeScript types and built-in connection pooling.
@@ -408,7 +408,7 @@ QUOTE OF THE WEEK:
 "Great email isn't about sending more messages. It's about sending messages your customers actually anticipate."
 
 Did you enjoy this issue?
-Reply directly to this email or let us know at feedback@metrovps.com
+Reply directly to this email or let us know at feedback@nanomailer.com
 
 --
 Unsubscribe: {{unsubscribe_link}}`,
@@ -449,7 +449,7 @@ Unsubscribe: {{unsubscribe_link}}`,
                 <span style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;font-size:10px;font-weight:700;border-radius:4px;letter-spacing:0.5px;">DEEP DIVE &middot; 5 MIN READ</span>
                 <h2 style="margin:10px 0 8px;font-size:18px;font-weight:750;color:#0f172a;">The End of Open-Rate Tracking as We Know It</h2>
                 <p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#475569;">With automatic prefetching across Apple Mail and Google Workspace, traditional tracking pixels are becoming obsolete. Here is how modern growth teams measure engagement now.</p>
-                <a href="https://app.metrovps.com/blog" style="color:#0284c7;font-weight:650;font-size:13px;text-decoration:none;">Read full analysis &rarr;</a>
+                <a href="https://app.nanomailer.com/blog" style="color:#0284c7;font-weight:650;font-size:13px;text-decoration:none;">Read full analysis &rarr;</a>
               </div>
 
               <!-- Quick Curated Hits -->
@@ -478,9 +478,9 @@ Unsubscribe: {{unsubscribe_link}}`,
           <!-- Footer -->
           <tr>
             <td style="padding:24px 36px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;font-size:12px;color:#94a3b8;">
-              <p style="margin:0 0 8px;">Curated by the MetroVPS Engineering &amp; Growth Team.</p>
+              <p style="margin:0 0 8px;">Curated by the NanoMailer Engineering &amp; Growth Team.</p>
               <a href="{{unsubscribe_link}}" style="color:#94a3b8;text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; 
-              <a href="https://app.metrovps.com/preferences" style="color:#94a3b8;text-decoration:underline;">Preferences</a>
+              <a href="https://app.nanomailer.com/preferences" style="color:#94a3b8;text-decoration:underline;">Preferences</a>
             </td>
           </tr>
         </table>
@@ -497,9 +497,9 @@ Unsubscribe: {{unsubscribe_link}}`,
     tag: 'Formal Letter',
     color: 'navy',
     description: 'Traditional corporate letterhead with clean typography, formal executive structure, and signature block.',
-    subject: 'Important Update Regarding Your MetroVPS Enterprise Services',
+    subject: 'Important Update Regarding Your NanoMailer Enterprise Services',
     preheader: 'A personal update from our CEO regarding network expansion and security upgrades.',
-    plainText: `METROVPS CLOUD INC.
+    plainText: `NANOMAILER CLOUD INC.
 100 Montgomery Street, Suite 1200
 San Francisco, CA 94104
 
@@ -526,8 +526,8 @@ Warm regards,
 
 Alex Morgan
 Chief Executive Officer
-MetroVPS Cloud Inc.
-alex@metrovps.com
+NanoMailer Cloud Inc.
+alex@nanomailer.com
 
 --
 Confidentiality Note: This transmission is intended solely for the recipient named above.
@@ -550,7 +550,7 @@ Manage preferences: {{unsubscribe_link}}`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;color:#0f172a;">METROVPS CLOUD INC.</span>
+                    <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;color:#0f172a;">NANOMAILER CLOUD INC.</span>
                   </td>
                   <td align="right" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">
                     November 16, 2026
@@ -584,15 +584,15 @@ Manage preferences: {{unsubscribe_link}}`,
                 <p style="margin:0 0 8px;font-size:15px;color:#1e293b;">Warm regards,</p>
                 <div style="font-family:'Brush Script MT',cursive,serif;font-size:26px;color:#0f172a;margin:10px 0 6px;">Alex Morgan</div>
                 <strong style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:#0f172a;">Alex Morgan</strong>
-                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">Chief Executive Officer &middot; MetroVPS Cloud Inc.</span>
-                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">alex@metrovps.com</span>
+                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">Chief Executive Officer &middot; NanoMailer Cloud Inc.</span>
+                <span style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;color:#64748b;">alex@nanomailer.com</span>
               </div>
             </td>
           </tr>
           <!-- Formal Legal Footer -->
           <tr>
             <td style="padding-top:40px;border-top:1px solid #e2e8f0;margin-top:30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:11px;color:#94a3b8;line-height:1.5;text-align:center;">
-              MetroVPS Cloud Inc. &middot; 100 Montgomery Street, Suite 1200 &middot; San Francisco, CA 94104<br>
+              NanoMailer Cloud Inc. &middot; 100 Montgomery Street, Suite 1200 &middot; San Francisco, CA 94104<br>
               This official notification was transmitted to {{email}}.<br>
               <a href="{{unsubscribe_link}}" style="color:#64748b;text-decoration:underline;">Communication Preferences</a>
             </td>
@@ -611,9 +611,9 @@ Manage preferences: {{unsubscribe_link}}`,
     tag: 'Onboarding',
     color: 'green',
     description: 'Friendly onboarding email with numbered 3-step checklist, documentation links, and primary getting-started CTA.',
-    subject: 'Welcome to MetroVPS! Here is how to get started in 5 minutes',
+    subject: 'Welcome to NanoMailer! Here is how to get started in 5 minutes',
     preheader: 'Follow these 3 quick steps to send your first message.',
-    plainText: `WELCOME TO METROVPS!
+    plainText: `WELCOME TO NANOMAILER!
 =====================
 
 Hey {{first_name}},
@@ -623,27 +623,27 @@ Welcome aboard! We are excited to help you send high-performing, reliable email.
 HERE ARE 3 QUICK STEPS TO GET STARTED:
 1. Verify Your Sending Domain
    Add your SPF and DKIM records so your messages land in the inbox.
-   Verify domain: https://app.metrovps.com/domains
+   Verify domain: https://app.nanomailer.com/domains
 
 2. Create an API Key or SMTP Credential
    Generate production credentials for your application.
-   Get credentials: https://app.metrovps.com/api-keys
+   Get credentials: https://app.nanomailer.com/api-keys
 
 3. Send Your First Message
    Use our Node.js, Python, or cURL examples to send a test email.
-   Quickstart docs: https://app.metrovps.com/api-keys/docs
+   Quickstart docs: https://app.nanomailer.com/api-keys/docs
 
 Need any help? Our team of deliverability engineers is here 24/7.
-Just reply to this email or visit our help center: https://app.metrovps.com/support
+Just reply to this email or visit our help center: https://app.nanomailer.com/support
 
 Best,
-The MetroVPS Team`,
+The NanoMailer Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to MetroVPS</title>
+  <title>Welcome to NanoMailer</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f0fdf4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;">
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#f0fdf4;padding:30px 15px;">
@@ -654,7 +654,7 @@ The MetroVPS Team`,
           <tr>
             <td style="padding:32px 36px 20px;text-align:center;background:linear-gradient(180deg,#dcfce7,#ffffff);">
               <div style="width:52px;height:52px;border-radius:12px;background:#16a34a;color:#ffffff;display:inline-block;text-align:center;line-height:52px;font-size:24px;box-shadow:0 4px 10px rgba(22,163,74,0.3);">✓</div>
-              <h1 style="margin:16px 0 6px;font-size:26px;font-weight:800;color:#0f172a;">Welcome to MetroVPS, {{first_name}}!</h1>
+              <h1 style="margin:16px 0 6px;font-size:26px;font-weight:800;color:#0f172a;">Welcome to NanoMailer, {{first_name}}!</h1>
               <p style="margin:0;font-size:15px;color:#475569;">We’re thrilled to have you. Here is your quickstart guide to sending your first email in under 5 minutes.</p>
             </td>
           </tr>
@@ -698,7 +698,7 @@ The MetroVPS Team`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:22px;">
                 <tr>
                   <td align="center">
-                    <a href="https://app.metrovps.com/overview" style="display:inline-block;padding:14px 28px;background:#16a34a;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;box-shadow:0 4px 12px rgba(22,163,74,0.25);">Open Your Dashboard &rarr;</a>
+                    <a href="https://app.nanomailer.com/overview" style="display:inline-block;padding:14px 28px;background:#16a34a;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;border-radius:8px;box-shadow:0 4px 12px rgba(22,163,74,0.25);">Open Your Dashboard &rarr;</a>
                   </td>
                 </tr>
               </table>
@@ -707,7 +707,7 @@ The MetroVPS Team`,
           <!-- Footer -->
           <tr>
             <td style="padding:20px 36px;background-color:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;">
-              <p style="margin:0;">Need assistance? Reply directly to this email or visit our <a href="https://app.metrovps.com/support" style="color:#16a34a;text-decoration:underline;">Support Center</a>.</p>
+              <p style="margin:0;">Need assistance? Reply directly to this email or visit our <a href="https://app.nanomailer.com/support" style="color:#16a34a;text-decoration:underline;">Support Center</a>.</p>
             </td>
           </tr>
         </table>
@@ -724,9 +724,9 @@ The MetroVPS Team`,
     tag: 'Receipt',
     color: 'emerald',
     description: 'Clean transactional invoice with payment confirmation badge, itemized billing summary, and download button.',
-    subject: 'Your MetroVPS Receipt for Invoice #MM-INV-2026-9812',
+    subject: 'Your NanoMailer Receipt for Invoice #MM-INV-2026-9812',
     preheader: 'Thank you for your payment of $64.00. Here is your official invoice receipt.',
-    plainText: `PAYMENT RECEIPT - METROVPS
+    plainText: `PAYMENT RECEIPT - NANOMAILER
 ===========================
 
 Invoice Number: #MM-INV-2026-9812
@@ -735,7 +735,7 @@ Date: November 16, 2026
 Billed To: {{first_name}} ({{company}})
 
 ITEMIZED CHARGES:
-* MetroVPS Growth Plan (Monthly): $49.00
+* NanoMailer Growth Plan (Monthly): $49.00
 * Dedicated IP Address Add-on: $15.00
 -----------------------------------
 Subtotal: $64.00
@@ -745,10 +745,10 @@ TOTAL PAID: $64.00
 Payment Method: Visa ending in 4242
 
 You can download a PDF copy of this receipt at:
-https://app.metrovps.com/billing/invoices
+https://app.nanomailer.com/billing/invoices
 
 Thank you for your business!
-The MetroVPS Billing Team`,
+The NanoMailer Billing Team`,
     html: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -767,7 +767,7 @@ The MetroVPS Billing Team`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-size:18px;font-weight:800;color:#0f172a;">MetroVPS</span>
+                    <span style="font-size:18px;font-weight:800;color:#0f172a;">NanoMailer</span>
                     <span style="display:block;font-size:12px;color:#64748b;margin-top:2px;">Invoice #MM-INV-2026-9812</span>
                   </td>
                   <td align="right">
@@ -806,7 +806,7 @@ The MetroVPS Billing Team`,
                 </thead>
                 <tbody>
                   <tr style="border-bottom:1px solid #f1f5f9;">
-                    <td style="padding:10px 0;font-size:13px;color:#0f172a;">MetroVPS Growth Plan (Monthly)</td>
+                    <td style="padding:10px 0;font-size:13px;color:#0f172a;">NanoMailer Growth Plan (Monthly)</td>
                     <td align="right" style="padding:10px 0;font-size:13px;color:#0f172a;">$49.00</td>
                   </tr>
                   <tr style="border-bottom:1px solid #f1f5f9;">
@@ -824,7 +824,7 @@ The MetroVPS Billing Team`,
               <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:20px;">
                 <tr>
                   <td align="center">
-                    <a href="https://app.metrovps.com/billing" style="display:inline-block;padding:12px 24px;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px;">Download PDF Invoice &rarr;</a>
+                    <a href="https://app.nanomailer.com/billing" style="display:inline-block;padding:12px 24px;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;border-radius:6px;">Download PDF Invoice &rarr;</a>
                   </td>
                 </tr>
               </table>
@@ -833,7 +833,7 @@ The MetroVPS Billing Team`,
           <!-- Footer -->
           <tr>
             <td style="padding:18px 36px;background-color:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:11px;color:#94a3b8;">
-              Questions about this charge? Contact billing@metrovps.com.
+              Questions about this charge? Contact billing@nanomailer.com.
             </td>
           </tr>
         </table>

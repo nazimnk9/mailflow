@@ -77,7 +77,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
   // Form states
   const [fromUser, setFromUser] = useState('support')
   const [selectedDomain, setSelectedDomain] = useState<string>('')
-  const [customDomain, setCustomDomain] = useState<string>('metrovps.art')
+  const [customDomain, setCustomDomain] = useState<string>('nanomailer.art')
   const [isCustomDomain, setIsCustomDomain] = useState<boolean>(false)
   const [fromName, setFromName] = useState('')
   const [recipient, setRecipient] = useState('')
@@ -245,7 +245,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
     } else if (!domainsLoading) {
       setIsCustomDomain(true)
       if (!customDomain) {
-        setCustomDomain('metrovps.art')
+        setCustomDomain('nanomailer.art')
       }
     }
   }, [selectableDomains, domainsLoading, selectedDomain, customDomain])
@@ -259,7 +259,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
       selectedDomain.trim() ||
       selectableDomains[0]?.name ||
       customDomain.trim() ||
-      'metrovps.art'
+      'nanomailer.art'
     ).toLowerCase()
   }, [isCustomDomain, selectableDomains, customDomain, selectedDomain])
 
@@ -281,7 +281,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
     }
 
     if (!effectiveDomain) {
-      setApiError('Please enter or select a sending domain (e.g. metrovps.art or yourdomain.com).')
+      setApiError('Please enter or select a sending domain (e.g. nanomailer.art or yourdomain.com).')
       errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
@@ -605,7 +605,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
                   type="text"
                   value={fromName}
                   onChange={(e) => setFromName(e.target.value)}
-                  placeholder="e.g. MetroVPS Support"
+                  placeholder="e.g. NanoMailer Support"
                   className="form-input"
                 />
               </label>
@@ -673,7 +673,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
                           setCustomDomain(e.target.value.toLowerCase().replace(/[^a-z0-9.-]/g, ''))
                           setApiError(null)
                         }}
-                        placeholder="metrovps.art"
+                        placeholder="nanomailer.art"
                         className="from-split-domain-input"
                         aria-label="Sending domain"
                         required
@@ -706,7 +706,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
                   </p>
                 ) : (
                   <p className="field-helper">
-                    Sending as: <code>{fromEmail || 'support@metrovps.art'}</code>
+                    Sending as: <code>{fromEmail || 'support@nanomailer.art'}</code>
                   </p>
                 )}
               </div>

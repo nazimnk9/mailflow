@@ -931,7 +931,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       <div className="page-heading-row">
         <div>
           <div className="page-eyebrow">
-            METROVPS WORKSPACE <span>/</span> CONTACTS
+            NANOMAILER WORKSPACE <span>/</span> CONTACTS
           </div>
           <h1>Contacts</h1>
           <p>

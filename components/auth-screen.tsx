@@ -46,10 +46,10 @@ const descriptions: Record<string, { eyebrow: string; title: string; note: strin
   login: { eyebrow: 'WELCOME BACK', title: 'Your next send starts here.', note: 'Sign in to your workspace and pick up where you left off.' },
   signup: { eyebrow: 'START SOMETHING GOOD', title: 'A better email day starts now.', note: 'Create a workspace to bring marketing and product email together.' },
   'forgot-password': { eyebrow: 'ACCOUNT RECOVERY', title: 'Let’s get you back in.', note: 'Enter your email and we’ll show a confirmation for the reset flow.' },
-  'reset-password': { eyebrow: 'SECURITY', title: 'Choose a new password.', note: 'Create a strong password for your MetroVPS workspace.' },
+  'reset-password': { eyebrow: 'SECURITY', title: 'Choose a new password.', note: 'Create a strong password for your NanoMailer workspace.' },
   'verify-email': { eyebrow: 'VERIFY YOUR EMAIL', title: 'Check your inbox for OTP.', note: 'Enter the verification code sent to your email address.' },
   'two-factor': { eyebrow: 'SECURITY CHECK', title: 'Enter your verification code.', note: 'Use the six-digit code from your authenticator app.' },
-  invite: { eyebrow: 'TEAM INVITATION', title: 'You’ve been invited.', note: 'Accept this invitation to join the MetroVPS workspace.' },
+  invite: { eyebrow: 'TEAM INVITATION', title: 'You’ve been invited.', note: 'Accept this invitation to join the NanoMailer workspace.' },
 }
 
 type AuthMode = 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'verify-email' | 'two-factor' | 'invite'
@@ -388,7 +388,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
         <div className="auth-panel-foot">
           <span>Secure workspace access</span>
           <span>
-            <ShieldCheck size={14} /> MetroVPS
+            <ShieldCheck size={14} /> NanoMailer
           </span>
         </div>
       </section>
@@ -397,7 +397,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
         <div className="auth-form-wrap">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '26px' }}>
             <Link className="auth-back" href="/" style={{ marginBottom: 0 }}>
-              <ArrowLeft size={14} /> Back to MetroVPS
+              <ArrowLeft size={14} /> Back to NanoMailer
             </Link>
             <ThemeToggle variant="icon" />
           </div>
@@ -617,7 +617,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
 
             {mode === 'invite' && (
               <div className="invite-note">
-                <ShieldCheck size={17} /> Invitation to join <b>MetroVPS</b> as a <b>Member</b>
+                <ShieldCheck size={17} /> Invitation to join <b>NanoMailer</b> as a <b>Member</b>
               </div>
             )}
 
@@ -679,7 +679,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
           <div className="auth-switch">
             {mode === 'login' ? (
               <>
-                New to MetroVPS?{' '}
+                New to NanoMailer?{' '}
                 <Link href={nextUrl ? `/signup?next=${encodeURIComponent(nextUrl)}` : '/signup'}>
                   Create an account <ArrowRight size={13} />
                 </Link>

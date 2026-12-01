@@ -252,7 +252,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
       <div className="page-heading-row">
         <div>
           <div className="page-eyebrow">
-            METROVPS WORKSPACE <span>/</span> CAMPAIGNS
+            NANOMAILER WORKSPACE <span>/</span> CAMPAIGNS
           </div>
           <h1>Email Campaigns</h1>
           <p>Create, broadcast, and analyze email campaigns to your audience.</p>
@@ -1625,7 +1625,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                     required
                     value={fromEmail}
                     onChange={(e) => setFromEmail(e.target.value)}
-                    placeholder="support@metrovps.com"
+                    placeholder="support@nanomailer.com"
                   />
                 )}
               </label>

@@ -67,9 +67,9 @@ const steps = [
   ['07', 'Learn and improve', 'Monitor delivery, opens, clicks, bounces, and engagement as it happens.'],
 ]
 const faqs = [
-  ['Can I use MetroVPS for both marketing and transactional email?', 'Yes. Keep campaigns, customer journeys, and product-triggered email together, with separate sending domains and clear reporting.'],
+  ['Can I use NanoMailer for both marketing and transactional email?', 'Yes. Keep campaigns, customer journeys, and product-triggered email together, with separate sending domains and clear reporting.'],
   ['Do I need to be a developer to create campaigns?', 'No. The campaign workspace is designed for marketers, while the REST API and SMTP relay are ready when your team needs them.'],
-  ['How does domain authentication work?', 'MetroVPS provides the SPF, DKIM, and DMARC records for your sending domain and guides you through verifying them with your DNS provider.'],
+  ['How does domain authentication work?', 'NanoMailer provides the SPF, DKIM, and DMARC records for your sending domain and guides you through verifying them with your DNS provider.'],
   ['Can I connect the platform to my existing tools?', 'The integrations area is designed for CRM, commerce, automation, and developer tools. The initial catalog is sample data until backend connections are added.'],
 ]
 
@@ -137,7 +137,7 @@ const testimonials: TestimonialItem[] = [
   },
   {
     id: 'marcus',
-    quote: 'Our inbox placement shot up to 99.8% within two weeks of authenticating our domains with MetroVPS.',
+    quote: 'Our inbox placement shot up to 99.8% within two weeks of authenticating our domains with NanoMailer.',
     name: 'Marcus Vance',
     role: 'Deliverability & Growth Lead',
     company: 'Beacon Media Labs',
@@ -174,7 +174,7 @@ const pageInfo: Record<string, { eyebrow: string; title: string; description: st
   integrations: { eyebrow: 'Integrations', title: 'Make email part of your stack.', description: 'Connect customer data, commerce, and automation tools to the messages you send.', bullets: ['CRM and commerce categories', 'Automation and developer tools', 'API-first connection patterns'] },
   pricing: { eyebrow: 'Pricing', title: 'A plan that grows with your sending.', description: 'Start with the essentials and find a plan that fits your audience and product.', bullets: ['Free tier for getting started', 'Predictable volume-based plans', 'Upgrade as your sending grows'] },
   documentation: { eyebrow: 'Documentation', title: 'Everything you need to get started.', description: 'Find quickstarts, sending guides, and API references for your team.', bullets: ['Account and domain setup', 'First campaign walkthrough', 'API and SMTP quickstarts'] },
-  'about-us': { eyebrow: 'About MetroVPS', title: 'Thoughtful infrastructure for better communication.', description: 'MetroVPS brings the human side of marketing and the reliability of developer email into one product.', bullets: ['Designed for modern teams', 'A focus on transparency and control', 'Built to grow with your business'] },
+  'about-us': { eyebrow: 'About NanoMailer', title: 'Thoughtful infrastructure for better communication.', description: 'NanoMailer brings the human side of marketing and the reliability of developer email into one product.', bullets: ['Designed for modern teams', 'A focus on transparency and control', 'Built to grow with your business'] },
   'contact-us': { eyebrow: 'Contact', title: 'Let’s talk about what you’re building.', description: 'Tell us about your email program and we’ll help you find a good place to start.', bullets: ['Product and plan questions', 'Migration and deliverability guidance', 'Technical conversations'] },
   faq: { eyebrow: 'Frequently asked questions', title: 'A few helpful answers to start.', description: 'Learn how campaigns, sending domains, and developer tools fit together.', bullets: ['Marketing and transactional email', 'Domain verification', 'Integration options'] },
   'privacy-policy': { eyebrow: 'Privacy', title: 'Privacy is part of the product.', description: 'This sample privacy page is a frontend scaffold. Add your company’s reviewed policy before launch.', bullets: ['Data handling overview', 'Customer controls', 'Contact information'] },
@@ -277,6 +277,7 @@ const platformServices = [
     link: '/app/inbox-placement',
     ctaText: 'Inspect Placement Suite',
   },
+  /*
   {
     id: 'sms-whatsapp',
     category: 'omnichannel',
@@ -334,6 +335,7 @@ const platformServices = [
     link: '/app/inbound-routes',
     ctaText: 'Configure Inbound Routes',
   },
+  */
 ]
 
 export function MarketingSite({ page = 'home' }: { page?: string }) {
@@ -650,11 +652,11 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             </div>
             <div className="hero-note"><span className="avatar-stack"><i>M</i><i>A</i><i>J</i></span><span>Made for the people behind every message</span></div>
           </div>
-          <motion.div className="hero-product" aria-label="Illustrative MetroVPS email performance dashboard" initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.55, ease: 'easeOut', delay: 0.1 }}>
+          <motion.div className="hero-product" aria-label="Illustrative NanoMailer email performance dashboard" initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.55, ease: 'easeOut', delay: 0.1 }}>
             <div className="product-window">
               <div className="window-top"><div className="window-dots"><i /><i /><i /></div><span>Workspace overview</span><div className="window-avatar">M</div></div>
-              <div className="window-body"><div className="preview-sidebar"><div className="preview-logo"><span className="preview-logo-mark">m</span><span>metro<span>mail</span></span></div>{['Overview', 'Campaigns', 'Contacts', 'Automations', 'Transactional'].map((item, index) => <div className={`preview-nav ${index === 0 ? 'selected' : ''}`} key={item}><span className="preview-dot" />{item}</div>)}</div>
-                <div className="preview-main"><div className="preview-title"><div><small>MONDAY, NOVEMBER 16, 2026</small><h3>Good morning, Alex</h3></div><span className="preview-range">Last 7 days <ChevronDown size={12} /></span></div><div className="preview-metrics"><div><small>Emails sent</small><b>248,532</b><em>↑ 12.8%</em></div><div><small>Delivery rate</small><b>99.2%</b><em>↑ 0.6%</em></div><div><small>Open rate</small><b>42.8%</b><em>↑ 3.4%</em></div></div><div className="preview-chart"><div className="chart-head"><span>Email performance</span><small>Delivered · Opens</small></div><div className="chart-bars">{[36, 52, 45, 69, 58, 83, 72, 92, 66, 78, 55, 72].map((height, index) => <div className="bar-pair" key={index}><i style={{ height: `${height}%` }} /><i style={{ height: `${Math.max(24, height - 20)}%` }} /></div>)}</div><div className="chart-labels"><span>Nov 10</span><span>Nov 13</span><span>Nov 16</span></div></div><div className="preview-lower"><div><small>Recent campaigns</small><p><span className="status-dot blue-dot" /> November product notes <b>42.8%</b></p><p><span className="status-dot green-dot" /> Welcome to MetroVPS <b>38.2%</b></p></div><div className="health-score"><small>Domain health</small><strong>Excellent</strong><div><i /></div><span>All records verified</span></div></div></div>
+              <div className="window-body"><div className="preview-sidebar"><div className="preview-logo"><svg width="24" height="20" viewBox="0 0 40 34" fill="none" style={{ flexShrink: 0 }} aria-hidden="true"><defs><linearGradient id="nmPreviewCloud" x1="2" y1="6" x2="38" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stopColor="#0ea5e9" /><stop offset="55%" stopColor="#1374f8" /><stop offset="100%" stopColor="#2563eb" /></linearGradient></defs><path d="M31.5 14.5C30.8 8.6 25.8 4 19.7 4C14.8 4 10.6 7 8.9 11.3C4.5 11.8 1 15.5 1 20C1 24.9 5 28.8 9.9 28.8H30.5C34.9 28.8 38.5 25.2 38.5 20.8C38.5 16.8 35.4 13.6 31.5 14.5Z" fill="url(#nmPreviewCloud)" /><path d="M12.5 15.5L19.8 20.8L27.1 15.5" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><rect x="11.5" y="14" width="16.6" height="11" rx="2.2" stroke="#ffffff" strokeWidth="1.8" /></svg><span>Nano<span>Mailer</span></span></div>{['Overview', 'Campaigns', 'Contacts', 'Automations', 'Transactional'].map((item, index) => <div className={`preview-nav ${index === 0 ? 'selected' : ''}`} key={item}><span className="preview-dot" />{item}</div>)}</div>
+                <div className="preview-main"><div className="preview-title"><div><small>MONDAY, NOVEMBER 16, 2026</small><h3>Good morning, Alex</h3></div><span className="preview-range">Last 7 days <ChevronDown size={12} /></span></div><div className="preview-metrics"><div><small>Emails sent</small><b>248,532</b><em>↑ 12.8%</em></div><div><small>Delivery rate</small><b>99.2%</b><em>↑ 0.6%</em></div><div><small>Open rate</small><b>42.8%</b><em>↑ 3.4%</em></div></div><div className="preview-chart"><div className="chart-head"><span>Email performance</span><small>Delivered · Opens</small></div><div className="chart-bars">{[36, 52, 45, 69, 58, 83, 72, 92, 66, 78, 55, 72].map((height, index) => <div className="bar-pair" key={index}><i style={{ height: `${height}%` }} /><i style={{ height: `${Math.max(24, height - 20)}%` }} /></div>)}</div><div className="chart-labels"><span>Nov 10</span><span>Nov 13</span><span>Nov 16</span></div></div><div className="preview-lower"><div><small>Recent campaigns</small><p><span className="status-dot blue-dot" /> November product notes <b>42.8%</b></p><p><span className="status-dot green-dot" /> Welcome to NanoMailer <b>38.2%</b></p></div><div className="health-score"><small>Domain health</small><strong>Excellent</strong><div><i /></div><span>All records verified</span></div></div></div>
               </div>
             </div>
             <div className="floating-card floating-delivery"><span className="floating-icon"><Check size={15} /></span><div><b>Delivered</b><small>99.2% this month</small></div><span className="floating-up">+0.6%</span></div>
@@ -704,10 +706,10 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
               <div className="code-window">
                 {playgroundLang === 'Node.js' && (
                   <>
-                    <div className="code-line"><i>1</i><span><b>import</b> MetroVPS <b>from</b> <em>&quot;metromail&quot;</em>;</span></div>
-                    <div className="code-line"><i>2</i><span><b>const</b> client = <b>new</b> MetroVPS(process.env.API_KEY);</span></div>
+                    <div className="code-line"><i>1</i><span><b>import</b> NanoMailer <b>from</b> <em>&quot;nanomailer&quot;</em>;</span></div>
+                    <div className="code-line"><i>2</i><span><b>const</b> client = <b>new</b> NanoMailer(process.env.API_KEY);</span></div>
                     <div className="code-line"><i>3</i><span><b>await</b> client.messages.send({'{'}</span></div>
-                    <div className="code-line"><i>4</i><span>&nbsp; from: <em>&quot;hello@updates.metrovps.com&quot;</em>,</span></div>
+                    <div className="code-line"><i>4</i><span>&nbsp; from: <em>&quot;hello@updates.nanomailer.com&quot;</em>,</span></div>
                     <div className="code-line"><i>5</i><span>&nbsp; to: <em>&quot;customer@example.com&quot;</em>,</span></div>
                     <div className="code-line"><i>6</i><span>&nbsp; template: <em>&quot;order-shipped&quot;</em>,</span></div>
                     <div className="code-line"><i>7</i><span>&nbsp; data: {'{'} orderId: <em>&quot;#9821&quot;</em> {'}'}</span></div>
@@ -716,10 +718,10 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 )}
                 {playgroundLang === 'Python' && (
                   <>
-                    <div className="code-line"><i>1</i><span><b>from</b> metromail <b>import</b> Client</span></div>
+                    <div className="code-line"><i>1</i><span><b>from</b> nanomailer <b>import</b> Client</span></div>
                     <div className="code-line"><i>2</i><span>client = Client(api_key=os.environ[<em>&quot;API_KEY&quot;</em>])</span></div>
                     <div className="code-line"><i>3</i><span>client.messages.send(</span></div>
-                    <div className="code-line"><i>4</i><span>&nbsp; from_=<em>&quot;hello@updates.metrovps.com&quot;</em>,</span></div>
+                    <div className="code-line"><i>4</i><span>&nbsp; from_=<em>&quot;hello@updates.nanomailer.com&quot;</em>,</span></div>
                     <div className="code-line"><i>5</i><span>&nbsp; to=<em>&quot;customer@example.com&quot;</em>,</span></div>
                     <div className="code-line"><i>6</i><span>&nbsp; template=<em>&quot;order-shipped&quot;</em></span></div>
                     <div className="code-line"><i>7</i><span>)</span></div>
@@ -727,7 +729,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 )}
                 {playgroundLang === 'cURL' && (
                   <>
-                    <div className="code-line"><i>1</i><span>curl -X POST https://api.metromail.email/v1/messages \</span></div>
+                    <div className="code-line"><i>1</i><span>curl -X POST https://api.nanomailer.com/v1/messages \</span></div>
                     <div className="code-line"><i>2</i><span>&nbsp; -H <em>&quot;Authorization: Bearer $API_KEY&quot;</em> \</span></div>
                     <div className="code-line"><i>3</i><span>&nbsp; -H <em>&quot;Content-Type: application/json&quot;</em> \</span></div>
                     <div className="code-line"><i>4</i><span>&nbsp; -d <em>&apos;{`{"to":"customer@example.com","template":"order"}`}&apos;</em></span></div>
@@ -735,7 +737,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 )}
                 {playgroundLang === 'PHP' && (
                   <>
-                    <div className="code-line"><i>1</i><span>$client = <b>new</b> MetroVPSClient(getenv(<em>&quot;API_KEY&quot;</em>));</span></div>
+                    <div className="code-line"><i>1</i><span>$client = <b>new</b> NanoMailerClient(getenv(<em>&quot;API_KEY&quot;</em>));</span></div>
                     <div className="code-line"><i>2</i><span>$client-&gt;messages()-&gt;send([</span></div>
                     <div className="code-line"><i>3</i><span>&nbsp; <em>&quot;to&quot;</em> =&gt; <em>&quot;customer@example.com&quot;</em>,</span></div>
                     <div className="code-line"><i>4</i><span>&nbsp; <em>&quot;template&quot;</em> =&gt; <em>&quot;order-shipped&quot;</em></span></div>
@@ -890,15 +892,16 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
               className={`service-filter-pill ${serviceCategory === 'developer' ? 'active' : ''}`}
               onClick={() => setServiceCategory('developer')}
             >
-              Developer Infrastructure <span className="pill-count">2</span>
+              Developer Infrastructure <span className="pill-count">{platformServices.filter((s) => s.category === 'developer').length}</span>
             </button>
             <button
               type="button"
               className={`service-filter-pill ${serviceCategory === 'deliverability' ? 'active' : ''}`}
               onClick={() => setServiceCategory('deliverability')}
             >
-              Deliverability & Hygiene <span className="pill-count">2</span>
+              Deliverability & Hygiene <span className="pill-count">{platformServices.filter((s) => s.category === 'deliverability').length}</span>
             </button>
+            {/*
             <button
               type="button"
               className={`service-filter-pill ${serviceCategory === 'omnichannel' ? 'active' : ''}`}
@@ -906,6 +909,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             >
               Omnichannel & CRM <span className="pill-count">2</span>
             </button>
+            */}
           </div>
 
           {/* Services Cards Grid */}
@@ -986,6 +990,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             </div>
           </div>
         </section>
+        {/* Customer Stories Section (commented out)
         <section
           className="testimonial-section-enhanced"
           role="region"
@@ -999,14 +1004,14 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
           }}
         >
           <div className="testimonial-container">
-            {/* Section Heading */}
+            Section Heading
             <div className="section-heading text-center">
               <div className="eyebrow"><Sparkles size={13} /> CUSTOMER STORIES & EXPERIENCES</div>
               <h2>Loved by teams scaling their sending.</h2>
-              <p>From high-velocity marketing campaigns to critical API notifications, see why fast-growing companies trust MetroVPS.</p>
+              <p>From high-velocity marketing campaigns to critical API notifications, see why fast-growing companies trust NanoMailer.</p>
             </div>
 
-            {/* Interactive Category Filter Pills */}
+            Interactive Category Filter Pills
             <div className="testimonial-category-tabs" role="tablist" aria-label="Filter stories by category">
               {testimonialCategories.map((category) => (
                 <button
@@ -1028,9 +1033,9 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
               ))}
             </div>
 
-            {/* Main Interactive Showcase Grid */}
+            Main Interactive Showcase Grid
             <div className="testimonial-interactive-layout">
-              {/* Left / Featured Spotlight Card */}
+              Left / Featured Spotlight Card
               <div className="spotlight-card-wrapper">
                 <motion.div
                   key={activeTestimonial.id}
@@ -1039,7 +1044,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.3, ease: 'easeOut' }}
                 >
-                  {/* Spotlight Top Bar */}
+                  Spotlight Top Bar
                   <div className="spotlight-card-head">
                     <div className="spotlight-rating-wrap">
                       <div className="stars-row" aria-label="5 out of 5 stars">
@@ -1058,7 +1063,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                     </div>
                   </div>
 
-                  {/* Quote Body */}
+                  Quote Body
                   <div className="spotlight-quote-body">
                     <Quote className="quote-watermark" size={48} aria-hidden="true" />
                     <blockquote className="spotlight-quote">
@@ -1066,7 +1071,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                     </blockquote>
                   </div>
 
-                  {/* Impact Metric Banner */}
+                  Impact Metric Banner
                   <div className="spotlight-metric-banner">
                     <div className="metric-icon-wrap">
                       <TrendingUp size={20} />
@@ -1080,7 +1085,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                     </div>
                   </div>
 
-                  {/* Key Features Tags */}
+                  Key Features Tags
                   <div className="spotlight-tags-row">
                     <span className="tags-label">Key features used:</span>
                     <div className="tags-pills-wrap">
@@ -1090,7 +1095,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                     </div>
                   </div>
 
-                  {/* Spotlight Footer */}
+                  Spotlight Footer
                   <div className="spotlight-card-footer">
                     <div className="spotlight-author-info">
                       <div
@@ -1130,7 +1135,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 </motion.div>
               </div>
 
-              {/* Right / Interactive Stories List */}
+              Right / Interactive Stories List
               <div className="story-selector-column">
                 <div className="story-selector-header">
                   <span className="selector-title">Customer Stories</span>
@@ -1175,7 +1180,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                   })}
                 </div>
 
-                {/* Carousel Controls Bar */}
+                Carousel Controls Bar
                 <div className="testimonial-controls-bar">
                   <div className="nav-buttons-group">
                     <button
@@ -1220,7 +1225,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
               </div>
             </div>
 
-            {/* Bottom Trust & Reliability Ribbon */}
+            Bottom Trust & Reliability Ribbon
             <div className="testimonial-trust-ribbon">
               <div className="trust-stat-box">
                 <strong>99.98%</strong>
@@ -1244,10 +1249,11 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             </div>
           </div>
         </section>
+        */}
         <section className="faq-section"><div className="faq-intro"><div className="eyebrow">GOOD QUESTIONS</div><h2>Curious? Start here.</h2><p>Still have questions? Our team can help you find the right setup.</p><Link href="/contact-us" className="text-link">Talk to us <ArrowRight size={15} /></Link></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<ArrowDown size={16} /></summary><p>{answer}</p></details>)}</div></section>
         <section className="final-cta"><div className="cta-glow" /><div className="eyebrow">YOUR NEXT GREAT SEND STARTS HERE</div><h2>Make your next email<br />a little more meaningful.</h2><p>Bring campaigns and product email together in one workspace built around your team.</p><form className="cta-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}><label className="sr-only" htmlFor="cta-email">Work email</label><input id="cta-email" type="email" placeholder="Enter your work email" value={email} onChange={(event) => setEmail(event.target.value)} required /><button className="button button-white" type="submit">{submitted ? 'You’re on the list' : 'Get started'} <ArrowRight size={15} /></button></form><small>No credit card required · Frontend demo only</small></section>
-      </> : <section className="secondary-page"><div className="secondary-hero"><div className="secondary-copy"><div className="eyebrow">{info.eyebrow.toUpperCase()}</div><h1>{info.title}</h1><p>{info.description}</p><div className="hero-actions"><Link href="/signup" className="button button-primary button-large">Get started <ArrowRight size={15} /></Link><Link href="/app/overview" className="button button-secondary button-large">Open demo workspace <ArrowUpRight size={15} /></Link></div></div><div className="secondary-preview"><div className="secondary-preview-icon"><Mail size={26} /></div><h3>One place for every send.</h3><p>Campaigns, automation, API, SMTP, and delivery insights work better together.</p><div className="secondary-preview-stats"><span><b>99.2%</b><small>delivery rate</small></span><span><b>42.8%</b><small>open rate</small></span><span><b>24/7</b><small>visibility</small></span></div></div></div><div className="secondary-content"><div className="secondary-feature-grid">{info.bullets.map((bullet, index) => <article key={bullet}><span className="feature-icon"><Check size={18} /></span><h3>{bullet}</h3><p>Keep your team moving with a clear, connected workflow designed to make email easier to manage.</p><Link href={index === 0 ? '/app/campaigns' : index === 1 ? '/app/domains' : '/app/analytics'}>Explore in workspace <ArrowRight size={14} /></Link></article>)}</div><section className="secondary-how"><div className="eyebrow">HOW IT WORKS</div><h2>A clear path from setup to insight.</h2><div className="secondary-step-row">{steps.slice(0, 4).map(([number, title]) => <div key={number}><span>{number}</span><b>{title}</b></div>)}</div></section>{page === 'pricing' && <div className="secondary-pricing"><h2>Plans made for your next stage</h2><div className="pricing-grid">{['Starter · Free', 'Growth · $49 / month', 'Scale · Let’s talk'].map((plan) => <article className="price-card" key={plan}><small>METROVPS</small><h3>{plan}</h3><p>Illustrative plan details for the frontend demo.</p><Link href="/signup" className="button button-primary full-button">Get started</Link></article>)}</div></div>}</div><div className="secondary-cta"><div><div className="eyebrow">READY WHEN YOU ARE</div><h2>Let’s make email work better.</h2></div><Link href="/signup" className="button button-primary">Create your workspace <ArrowRight size={15} /></Link></div></section>}
-      <footer className="marketing-footer"><div className="footer-main"><div className="footer-brand"><BrandMark productLabel="Email Cloud" /><p>Better customer communication, from the first campaign to the latest API event.</p><span className="footer-sample">A MetroVPS product concept</span></div><div className="footer-column"><b>Product</b>{products.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/pricing">Pricing</Link></div><div className="footer-column"><b>Resources</b>{resources.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/faq">FAQ</Link></div><div className="footer-column"><b>Company</b><Link href="/about-us">About us</Link><Link href="/contact-us">Contact</Link><Link href="/privacy-policy">Privacy</Link><Link href="/terms-conditions">Terms</Link></div></div><div className="footer-bottom"><span>© 2026 MetroVPS. MetroVPS is a frontend product concept.</span><span><ShieldCheck size={14} /> Built for thoughtful sending</span></div></footer>
+      </> : <section className="secondary-page"><div className="secondary-hero"><div className="secondary-copy"><div className="eyebrow">{info.eyebrow.toUpperCase()}</div><h1>{info.title}</h1><p>{info.description}</p><div className="hero-actions"><Link href="/signup" className="button button-primary button-large">Get started <ArrowRight size={15} /></Link><Link href="/app/overview" className="button button-secondary button-large">Open demo workspace <ArrowUpRight size={15} /></Link></div></div><div className="secondary-preview"><div className="secondary-preview-icon"><Mail size={26} /></div><h3>One place for every send.</h3><p>Campaigns, automation, API, SMTP, and delivery insights work better together.</p><div className="secondary-preview-stats"><span><b>99.2%</b><small>delivery rate</small></span><span><b>42.8%</b><small>open rate</small></span><span><b>24/7</b><small>visibility</small></span></div></div></div><div className="secondary-content"><div className="secondary-feature-grid">{info.bullets.map((bullet, index) => <article key={bullet}><span className="feature-icon"><Check size={18} /></span><h3>{bullet}</h3><p>Keep your team moving with a clear, connected workflow designed to make email easier to manage.</p><Link href={index === 0 ? '/app/campaigns' : index === 1 ? '/app/domains' : '/app/analytics'}>Explore in workspace <ArrowRight size={14} /></Link></article>)}</div><section className="secondary-how"><div className="eyebrow">HOW IT WORKS</div><h2>A clear path from setup to insight.</h2><div className="secondary-step-row">{steps.slice(0, 4).map(([number, title]) => <div key={number}><span>{number}</span><b>{title}</b></div>)}</div></section>{page === 'pricing' && <div className="secondary-pricing"><h2>Plans made for your next stage</h2><div className="pricing-grid">{['Starter · Free', 'Growth · $49 / month', 'Scale · Let’s talk'].map((plan) => <article className="price-card" key={plan}><small>NANOMAILER</small><h3>{plan}</h3><p>Illustrative plan details for the frontend demo.</p><Link href="/signup" className="button button-primary full-button">Get started</Link></article>)}</div></div>}</div><div className="secondary-cta"><div><div className="eyebrow">READY WHEN YOU ARE</div><h2>Let’s make email work better.</h2></div><Link href="/signup" className="button button-primary">Create your workspace <ArrowRight size={15} /></Link></div></section>}
+      <footer className="marketing-footer"><div className="footer-main"><div className="footer-brand"><BrandMark productLabel="Email Cloud" /><p>Better customer communication, from the first campaign to the latest API event.</p><span className="footer-sample">A NanoMailer product concept</span></div><div className="footer-column"><b>Product</b>{products.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/pricing">Pricing</Link></div><div className="footer-column"><b>Resources</b>{resources.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/faq">FAQ</Link></div><div className="footer-column"><b>Company</b><Link href="/about-us">About us</Link><Link href="/contact-us">Contact</Link><Link href="/privacy-policy">Privacy</Link><Link href="/terms-conditions">Terms</Link></div></div><div className="footer-bottom"><span>© 2026 NanoMailer. NanoMailer is a frontend product concept.</span><span><ShieldCheck size={14} /> Built for thoughtful sending</span></div></footer>
     </main>
   )
 }

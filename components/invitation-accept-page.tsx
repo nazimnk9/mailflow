@@ -192,7 +192,7 @@ export function InvitationAcceptPage({
           {!isAuthenticated ? (
             <>
               <p style={{ margin: '0 0 20px', fontSize: '14px', lineHeight: 1.65, color: '#64748b' }}>
-                You’ve been invited to collaborate in a MetroVPS workspace. Sign in with the
+                You’ve been invited to collaborate in a NanoMailer workspace. Sign in with the
                 invited email address or create a new account to accept and enter the workspace.
               </p>
 
@@ -371,7 +371,7 @@ export function InvitationAcceptPage({
           color: '#64748b',
         }}
       >
-        <span>© 2026 MetroVPS</span>
+        <span>© 2026 NanoMailer</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
           <ShieldCheck size={14} /> Secure workspace invitation
         </span>

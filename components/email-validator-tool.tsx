@@ -36,14 +36,14 @@ type ValidationResult = {
 
 export function EmailValidatorTool({ onAction = () => {} }: { onAction?: (message: string) => void }) {
   const [activeTab, setActiveTab] = useState<'single' | 'bulk'>('single')
-  const [inputEmail, setInputEmail] = useState('alex.morgan@metrovps.com')
+  const [inputEmail, setInputEmail] = useState('alex.morgan@nanomailer.com')
   const [isVerifying, setIsVerifying] = useState(false)
   const [currentResult, setCurrentResult] = useState<ValidationResult | null>({
-    email: 'alex.morgan@metrovps.com',
+    email: 'alex.morgan@nanomailer.com',
     status: 'deliverable',
     score: 98,
     syntax: true,
-    domain: 'metrovps.com',
+    domain: 'nanomailer.com',
     mxRecords: true,
     mxHost: 'aspmx.l.google.com (Priority 1)',
     disposable: false,
