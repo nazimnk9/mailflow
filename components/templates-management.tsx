@@ -35,7 +35,7 @@ import {
   Trash2,
   Wand2,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { CardsGridSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 import {
   type TemplateItem,

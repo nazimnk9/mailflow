@@ -15,7 +15,7 @@ import {
   RefreshCw,
   ShieldCheck,
   UserPlus,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { BrandMark } from '@/components/brand-mark'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { StatusBadge } from '@/components/status-badge'

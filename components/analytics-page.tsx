@@ -28,7 +28,7 @@ import {
   Send,
   TrendingUp,
   XCircle,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { DataExportMenu } from '@/components/data-export-menu'
 import { CardsGridSkeleton, MetricsRowSkeleton, Skeleton } from '@/components/skeleton-loader'
 import { StatusBadge } from '@/components/status-badge'

@@ -17,7 +17,7 @@ import {
   Sparkles,
   HelpCircle,
   Sliders,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 type ValidationResult = {
   email: string

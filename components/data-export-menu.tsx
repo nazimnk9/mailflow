@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type MouseEvent } from 'react'
-import { ArrowDownToLine, FileSpreadsheet, FileText, LoaderCircle } from 'lucide-react'
+import { ArrowDownToLine, FileSpreadsheet, FileText, LoaderCircle } from '@/components/solar-icons'
 import { exportTableData, type ExportFormat, type ExportRow } from '@/lib/exports'
 
 type DataExportMenuProps = {

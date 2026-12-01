@@ -21,7 +21,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { BrandMark } from '@/components/brand-mark'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { authToken } from '@/lib/auth-token'

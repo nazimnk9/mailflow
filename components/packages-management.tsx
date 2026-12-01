@@ -18,7 +18,7 @@ import {
   Sparkles,
   X,
   XCircle,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
 import { CardsGridSkeleton, Skeleton, TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'

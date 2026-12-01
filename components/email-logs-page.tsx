@@ -17,7 +17,7 @@ import {
   AlertCircle,
   Loader2,
   Paperclip,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { FloatingRowActionMenu, RowActionMenuItem, RowActionDivider } from '@/components/floating-row-action-menu'
 import { StatusBadge } from '@/components/status-badge'
 import { TableSkeleton } from '@/components/skeleton-loader'

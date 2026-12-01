@@ -17,7 +17,7 @@ import {
   ChevronDown,
   Upload,
   Globe2,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
 import { TablePagination } from '@/components/table-pagination'
 import { useDomainsQuery } from '@/lib/hooks/use-domains-query'

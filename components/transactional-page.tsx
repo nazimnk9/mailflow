@@ -27,7 +27,7 @@ import {
   FileImage,
   X,
   Eye,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
 import { TableSkeleton } from '@/components/skeleton-loader'
 import { EmailEditor } from '@/components/email-editor'

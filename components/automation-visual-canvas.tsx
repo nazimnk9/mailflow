@@ -20,7 +20,7 @@ import {
   Webhook,
   UserCheck,
   Zap,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 type StepType = 'trigger' | 'delay' | 'email' | 'sms' | 'condition' | 'attribute'
 

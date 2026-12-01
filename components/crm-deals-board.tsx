@@ -18,7 +18,7 @@ import {
   TrendingUp,
   Tag,
   Briefcase,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 export type DealStage = 'lead' | 'qualified' | 'demo' | 'negotiation' | 'won'
 

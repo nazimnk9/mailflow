@@ -15,7 +15,7 @@ import {
   Check,
   ShieldCheck,
   Users,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 type ChannelType = 'sms' | 'whatsapp'
 

@@ -15,7 +15,7 @@ import {
   RefreshCw,
   Search,
   Check,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 export function InboxPlacementSuite({ onAction = () => {} }: { onAction?: (message: string) => void }) {
   const [activeTab, setActiveTab] = useState<'placement' | 'preview' | 'blocklists'>('placement')

@@ -53,7 +53,7 @@ import {
   Image as ImageIcon,
   Upload,
   Loader2,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { uploadMediaImage } from '@/lib/api/media'
 import { EMAIL_TEMPLATES, type EmailTemplate } from '@/lib/email-templates'
 

@@ -28,7 +28,7 @@ import {
   Terminal,
   Trash2,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import {
   useApiKeysQuery,
   useCreateApiKeyMutation,

@@ -35,7 +35,7 @@ import {
   Users,
   Workflow,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { CardsGridSkeleton, DetailPageSkeleton, TableSkeleton } from '@/components/skeleton-loader'
 import {
   useCampaignsQuery,

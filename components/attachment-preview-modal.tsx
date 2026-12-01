@@ -21,7 +21,7 @@ import {
   Paperclip,
   Maximize2,
   ExternalLink,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 export interface PreviewableAttachment {
   id?: string

@@ -22,7 +22,7 @@ import {
   UserMinus,
   Users,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
 import { Skeleton, TableSkeleton } from '@/components/skeleton-loader'
 import { formatApiErrorMessage } from '@/lib/api-client'

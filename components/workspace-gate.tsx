@@ -11,7 +11,7 @@ import {
   MailCheck,
   RefreshCw,
   ShieldCheck,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { BrandMark } from '@/components/brand-mark'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { formatApiErrorMessage } from '@/lib/api-client'

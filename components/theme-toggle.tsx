@@ -1,6 +1,6 @@
 'use client'
 
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Monitor, Moon, Sun } from '@/components/solar-icons'
 import { useTheme, type ThemeMode } from '@/components/providers/theme-provider'
 
 type ThemeToggleProps = {

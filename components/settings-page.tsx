@@ -14,7 +14,7 @@ import {
   Trash2,
   Upload,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
 import { ProfileSettingsSkeleton } from '@/components/skeleton-loader'
 import { WorkspaceSettingsPanel } from '@/components/workspace-settings-panel'

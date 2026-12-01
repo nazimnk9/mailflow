@@ -40,7 +40,7 @@ import {
   UserPlus,
   Users,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 interface ContactsManagementProps {
   route?: string

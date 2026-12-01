@@ -15,7 +15,7 @@ import {
   Settings,
   X,
   Sparkles,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 type InboundRule = {
   id: string

@@ -18,7 +18,7 @@ import {
   Layers,
   Palette,
   ShieldCheck,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 
 type FormType = 'embedded' | 'popup' | 'floating'
 

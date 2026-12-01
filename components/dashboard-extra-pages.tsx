@@ -5,7 +5,7 @@ import { DataExportMenu } from '@/components/data-export-menu'
 import { TablePagination } from '@/components/table-pagination'
 import { isWithinDateRange } from '@/lib/table-utils'
 import Link from 'next/link'
-import { ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Code2, CreditCard, Mail, MoreHorizontal, Plus, Search, ShieldCheck, Users, Webhook } from 'lucide-react'
+import { ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Code2, CreditCard, Mail, MoreHorizontal, Plus, Search, ShieldCheck, Users, Webhook } from '@/components/solar-icons'
 
 type ExtraPageProps = { route: string; search: string; setSearch: (value: string) => void; onAction: (message: string) => void; onOpenTicket: () => void }
 

@@ -14,7 +14,7 @@ import {
   Trash2,
   Upload,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { formatApiErrorMessage } from '@/lib/api-client'
 import { workspacesApi } from '@/lib/api/workspaces'
 import { authToken } from '@/lib/auth-token'

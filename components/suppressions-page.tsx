@@ -17,7 +17,7 @@ import {
   Trash2,
   UserX,
   X,
-} from 'lucide-react'
+} from '@/components/solar-icons'
 import { DataExportMenu } from '@/components/data-export-menu'
 import {
   FloatingRowActionMenu,
