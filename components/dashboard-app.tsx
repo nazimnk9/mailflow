@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -73,6 +73,7 @@ export function DashboardApp({ route }: { route: string }) {
       [label]: !prev[label],
     }))
   }
+  const sidebarScrollRef = useRef<HTMLDivElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
   const mobileCloseRef = useRef<HTMLButtonElement>(null)
@@ -284,6 +285,22 @@ export function DashboardApp({ route }: { route: string }) {
     refetch: refetchWorkspaces,
   } = useWorkspacesQuery()
   const acceptInvitationMutation = useAcceptInvitationMutation()
+
+  useLayoutEffect(() => {
+    const el = sidebarScrollRef.current
+    if (!el) return
+    try {
+      const savedTop = window.sessionStorage.getItem('metromail-sidebar-scroll')
+      if (savedTop !== null) {
+        const parsedTop = Number(savedTop)
+        if (!Number.isNaN(parsedTop) && parsedTop > 0) {
+          el.scrollTop = parsedTop
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [route, workspacesLoading])
 
   const workspaces = useMemo(
     () => workspacesRes?.data?.workspaces ?? [],
@@ -503,7 +520,18 @@ export function DashboardApp({ route }: { route: string }) {
           </div>
         )}
       </div>
-      <div className="sidebar-scroll">
+      <div
+        ref={sidebarScrollRef}
+        className="sidebar-scroll"
+        onScroll={(e) => {
+          const top = e.currentTarget.scrollTop
+          try {
+            window.sessionStorage.setItem('metromail-sidebar-scroll', String(top))
+          } catch {
+            // ignore storage errors
+          }
+        }}
+      >
         {dashboardNav.map((group) => {
           const isGroupCollapsed = Boolean(collapsedGroups[group.label])
           const GroupIcon = group.icon ? (iconMap[group.icon] ?? Send) : null
@@ -547,7 +575,19 @@ export function DashboardApp({ route }: { route: string }) {
                           aria-label={collapsed ? item.label : undefined}
                           aria-current={active ? 'page' : undefined}
                           tabIndex={!isGroupCollapsed || collapsed ? 0 : -1}
-                          onClick={() => setMobileOpen(false)}
+                          onClick={() => {
+                            if (sidebarScrollRef.current) {
+                              try {
+                                window.sessionStorage.setItem(
+                                  'metromail-sidebar-scroll',
+                                  String(sidebarScrollRef.current.scrollTop)
+                                )
+                              } catch {
+                                // ignore storage errors
+                              }
+                            }
+                            setMobileOpen(false)
+                          }}
                         >
                           <Icon size={17} strokeWidth={active ? 2.2 : 1.8} />
                           <span>{item.label}</span>
