@@ -686,10 +686,8 @@ html.dark .extra-table-empty { color: #94a3b8; }
 html.dark .testimonial-section { background: #111827; }
 html.dark .testimonial-controls button { background-color: #111827; color: #cbd5e1; border-color: #1e293b; }
 html.dark .testimonial-controls button:hover { background-color: #0f172a; }
-html.dark .step-card:nth-child(4) .step-line i { background-color: #0f172a; }
 html.dark .mobile-nav-panel { background-color: #111827; border-bottom-color: #1e293b; }
 html.dark .mobile-nav-panel > a:not(.button) { color: #cbd5e1; }
-html.dark .step-card:nth-child(even) .step-line i { background-color: #0f172a; }
 html.dark .mobile-menu-button { color: #94a3b8; }
 html.dark .global-search:focus-within { background-color: #111827; border-color: #1e293b; }
 html.dark .mobile-data-card { background-color: #111827; border-color: #1e293b; }
@@ -1733,8 +1731,8 @@ html.dark .chart-bars { background: repeating-linear-gradient(to bottom, transpa
 html.dark .journey-delay { background-color: rgba(217, 119, 6, 0.16) !important; color: #fbbf24 !important; }
 html.dark .preview-nav.selected { background-color: rgba(37, 99, 235, 0.18); color: #60a5fa; }
 html.dark .preview-dot { border-color: #475569; }
-html.dark .step-line { background-color: #1e293b; }
-html.dark .step-line i { background-color: #1d4ed8; }
+html.dark .step-line { background-color: #334155; }
+html.dark .step-line i { background-color: #3b82f6; }
 html.dark .health-score > div { background-color: #1e293b; }
 html.dark .price-featured { border-color: #3b82f6; box-shadow: 0 12px 36px rgba(37, 99, 235, 0.18); }
 html.dark .marketing-footer { background-color: #0f172a; border-top: 1px solid #1e293b; }
