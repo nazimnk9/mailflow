@@ -1,6 +1,16 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect } from 'react'
+import { useEditor, EditorContent } from '@tiptap/react'
+import StarterKit from '@tiptap/starter-kit'
+import TiptapUnderline from '@tiptap/extension-underline'
+import TiptapLink from '@tiptap/extension-link'
+import TextAlign from '@tiptap/extension-text-align'
+import { TextStyle } from '@tiptap/extension-text-style'
+import { Color } from '@tiptap/extension-color'
+import Highlight from '@tiptap/extension-highlight'
+import TiptapImage from '@tiptap/extension-image'
+import Placeholder from '@tiptap/extension-placeholder'
 import {
   Code2,
   Eye,
@@ -140,9 +150,6 @@ export function EmailEditor({
         setCurrentTemplateId(match.id)
       }
       lastEmittedRef.current = { html: initialHtml, text: plainTextContent }
-      if (visualEditorRef.current) {
-        visualEditorRef.current.innerHTML = initialHtml
-      }
     }
   }, [initialHtml, plainTextContent])
 
@@ -213,35 +220,67 @@ export function EmailEditor({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isFullScreen, onAction])
 
-  // Visual contentEditable ref & HTML textarea ref
-  const visualEditorRef = useRef<HTMLDivElement>(null)
+  // Tiptap visual editor & HTML textarea ref
   const htmlTextareaRef = useRef<HTMLTextAreaElement>(null)
+  const isSyncingFromEditorRef = useRef(false)
 
-  // Keep visual editor in sync when switching back to visual mode or when html changes externally
+  const tiptapEditor = useEditor({
+    immediatelyRender: false,
+    extensions: [
+      StarterKit.configure({
+        heading: { levels: [1, 2, 3] },
+      }),
+      TiptapUnderline,
+      TiptapLink.configure({
+        openOnClick: false,
+        autolink: true,
+        HTMLAttributes: {
+          style: 'color:#1374f8;text-decoration:underline;',
+        },
+      }),
+      TextAlign.configure({
+        types: ['heading', 'paragraph'],
+      }),
+      TextStyle,
+      Color,
+      Highlight.configure({
+        multicolor: true,
+      }),
+      TiptapImage.configure({
+        inline: false,
+        allowBase64: true,
+      }),
+      Placeholder.configure({
+        placeholder: 'Click here and start typing your email content, or pick a template above...',
+      }),
+    ],
+    content: htmlContent || '',
+    editorProps: {
+      attributes: {
+        class: 'tiptap-prose-canvas',
+        'aria-label': 'Email Template Visual Editor',
+      },
+    },
+    onUpdate: ({ editor }) => {
+      isSyncingFromEditorRef.current = true
+      setHtmlContent(editor.getHTML())
+    },
+  })
+
+  // Keep Tiptap editor in sync when switching back to visual mode or when html changes externally
   useEffect(() => {
-    if (visualEditorRef.current && editorMode === 'visual') {
-      if (visualEditorRef.current.innerHTML !== htmlContent) {
-        visualEditorRef.current.innerHTML = htmlContent
-      }
+    if (!tiptapEditor || editorMode !== 'visual') return
+    if (isSyncingFromEditorRef.current) {
+      isSyncingFromEditorRef.current = false
+      return
     }
-  }, [editorMode, htmlContent])
-
-  // Handle changes in visual editable area
-  const handleVisualInput = useCallback(() => {
-    if (visualEditorRef.current) {
-      setHtmlContent(visualEditorRef.current.innerHTML)
+    const currentEditorHtml = tiptapEditor.getHTML()
+    if (currentEditorHtml !== htmlContent) {
+      tiptapEditor.commands.setContent(htmlContent || '', { emitUpdate: false })
     }
-  }, [])
+  }, [tiptapEditor, editorMode, htmlContent])
 
-  // Execute standard formatting commands
-  const execFormat = (command: string, value: string | undefined = undefined) => {
-    if (editorMode !== 'visual') return
-    visualEditorRef.current?.focus()
-    document.execCommand(command, false, value)
-    handleVisualInput()
-  }
-
-  // Insert HTML into contentEditable or HTML textarea
+  // Insert HTML into Tiptap visual editor or HTML textarea
   const insertHtmlAtCursor = (htmlSnippet: string) => {
     if (editorMode !== 'visual') {
       // In HTML mode, insert snippet at cursor if textarea is focused, otherwise append
@@ -261,9 +300,7 @@ export function EmailEditor({
       }
       return
     }
-    visualEditorRef.current?.focus()
-    document.execCommand('insertHTML', false, htmlSnippet)
-    handleVisualInput()
+    tiptapEditor?.chain().focus().insertContent(htmlSnippet).run()
   }
 
   // Upload image file from computer
@@ -314,18 +351,13 @@ export function EmailEditor({
     const radius = Number(imageBorderRadius) || 0
 
     if (editorMode === 'visual') {
-      const imageSnippet = `
-        <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:16px 0;text-align:${imageAlign};">
-          <tr>
-            <td align="${imageAlign}">
-              ${link ? `<a href="${link}" target="_blank" style="text-decoration:none;display:inline-block;">` : ''}
-              <img src="${imageUrl}" alt="${alt}" style="max-width:100%;width:${widthStyle};height:auto;border-radius:${radius}px;display:inline-block;border:0;outline:none;" />
-              ${link ? `</a>` : ''}
-            </td>
-          </tr>
-        </table>
-      `
-      insertHtmlAtCursor(imageSnippet)
+      if (link) {
+        insertHtmlAtCursor(
+          `<p style="text-align:${imageAlign};"><a href="${link}" target="_blank" style="text-decoration:none;display:inline-block;"><img src="${imageUrl}" alt="${alt}" /></a></p>`
+        )
+      } else {
+        tiptapEditor?.chain().focus().setImage({ src: imageUrl, alt }).run()
+      }
       onAction('Image inserted into visual editor.')
     } else {
       // In HTML mode, insert standard responsive email markup
@@ -359,16 +391,7 @@ export function EmailEditor({
     if (file && file.type.startsWith('image/')) {
       handleUploadImageFile(file).then((url) => {
         if (url) {
-          const imgSnippet = `
-            <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:16px 0;text-align:center;">
-              <tr>
-                <td align="center">
-                  <img src="${url}" alt="Dropped Image" style="max-width:100%;height:auto;border-radius:8px;display:inline-block;border:0;" />
-                </td>
-              </tr>
-            </table>
-          `
-          insertHtmlAtCursor(imgSnippet)
+          tiptapEditor?.chain().focus().setImage({ src: url, alt: 'Dropped Image' }).run()
         }
       })
     }
@@ -398,8 +421,10 @@ export function EmailEditor({
     if (linkText) {
       const linkHtml = `<a href="${linkUrl}" style="color:#1374f8;text-decoration:underline;" target="_blank">${linkText}</a>`
       insertHtmlAtCursor(linkHtml)
+    } else if (editorMode === 'visual') {
+      tiptapEditor?.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run()
     } else {
-      execFormat('createLink', linkUrl)
+      insertHtmlAtCursor(`<a href="${linkUrl}" target="_blank">${linkUrl}</a>`)
     }
     setLinkModalOpen(false)
     setLinkText('')
@@ -409,7 +434,11 @@ export function EmailEditor({
 
   // Insert Divider
   const handleInsertDivider = () => {
-    insertHtmlAtCursor('<hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0;" />')
+    if (editorMode === 'visual') {
+      tiptapEditor?.chain().focus().setHorizontalRule().run()
+    } else {
+      insertHtmlAtCursor('<hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0;" />')
+    }
     onAction('Divider added.')
   }
 
@@ -450,9 +479,6 @@ export function EmailEditor({
     setCurrentTemplateId(template.id)
     setHtmlContent(template.html)
     setPlainTextContent(template.plainText)
-    if (visualEditorRef.current) {
-      visualEditorRef.current.innerHTML = template.html
-    }
     setTemplateModalOpen(false)
     setPreviewModalTemplate(null)
     onSelectTemplate?.(template)
@@ -641,15 +667,25 @@ export function EmailEditor({
           <div className="toolbar-group">
             <select
               className="toolbar-select font-medium"
+              value={
+                tiptapEditor?.isActive('heading', { level: 1 })
+                  ? 'h1'
+                  : tiptapEditor?.isActive('heading', { level: 2 })
+                    ? 'h2'
+                    : tiptapEditor?.isActive('heading', { level: 3 })
+                      ? 'h3'
+                      : tiptapEditor?.isActive('blockquote')
+                        ? 'blockquote'
+                        : 'p'
+              }
               onChange={(e) => {
                 const val = e.target.value
-                if (val === 'p') execFormat('formatBlock', '<p>')
-                else if (val === 'h1') execFormat('formatBlock', '<h1>')
-                else if (val === 'h2') execFormat('formatBlock', '<h2>')
-                else if (val === 'h3') execFormat('formatBlock', '<h3>')
-                else if (val === 'blockquote') execFormat('formatBlock', '<blockquote>')
+                if (val === 'p') tiptapEditor?.chain().focus().setParagraph().run()
+                else if (val === 'h1') tiptapEditor?.chain().focus().toggleHeading({ level: 1 }).run()
+                else if (val === 'h2') tiptapEditor?.chain().focus().toggleHeading({ level: 2 }).run()
+                else if (val === 'h3') tiptapEditor?.chain().focus().toggleHeading({ level: 3 }).run()
+                else if (val === 'blockquote') tiptapEditor?.chain().focus().toggleBlockquote().run()
               }}
-              defaultValue="p"
               aria-label="Text Style"
             >
               <option value="p">Paragraph</option>
@@ -657,31 +693,6 @@ export function EmailEditor({
               <option value="h2">Heading 2</option>
               <option value="h3">Heading 3</option>
               <option value="blockquote">Quote Block</option>
-            </select>
-
-            <select
-              className="toolbar-select"
-              onChange={(e) => execFormat('fontName', e.target.value)}
-              defaultValue="Inter, sans-serif"
-              aria-label="Font Family"
-            >
-              <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Modern Sans-Serif</option>
-              <option value="Georgia, Cambria, 'Times New Roman', serif">Classic Serif</option>
-              <option value="ui-monospace, SFMono-Regular, Menlo, monospace">Code Monospace</option>
-            </select>
-
-            <select
-              className="toolbar-select w-16"
-              onChange={(e) => execFormat('fontSize', e.target.value)}
-              defaultValue="3"
-              aria-label="Font Size"
-            >
-              <option value="1">12px</option>
-              <option value="2">13px</option>
-              <option value="3">15px</option>
-              <option value="4">18px</option>
-              <option value="5">22px</option>
-              <option value="6">28px</option>
             </select>
           </div>
 
@@ -691,8 +702,8 @@ export function EmailEditor({
           <div className="toolbar-group">
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('bold')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('bold') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleBold().run()}
               title="Bold (Ctrl+B)"
               aria-label="Bold"
             >
@@ -700,8 +711,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('italic')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('italic') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleItalic().run()}
               title="Italic (Ctrl+I)"
               aria-label="Italic"
             >
@@ -709,8 +720,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('underline')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('underline') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleUnderline().run()}
               title="Underline (Ctrl+U)"
               aria-label="Underline"
             >
@@ -718,8 +729,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('strikeThrough')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('strike') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleStrike().run()}
               title="Strikethrough"
               aria-label="Strikethrough"
             >
@@ -757,7 +768,7 @@ export function EmailEditor({
                       title={swatch.name}
                       onClick={() => {
                         setCustomTextColor(swatch.color)
-                        execFormat('foreColor', swatch.color)
+                        tiptapEditor?.chain().focus().setColor(swatch.color).run()
                         setTextColorOpen(false)
                       }}
                     />
@@ -769,7 +780,7 @@ export function EmailEditor({
                     value={customTextColor}
                     onChange={(e) => {
                       setCustomTextColor(e.target.value)
-                      execFormat('foreColor', e.target.value)
+                      tiptapEditor?.chain().focus().setColor(e.target.value).run()
                     }}
                   />
                   <span>Custom Hex</span>
@@ -803,7 +814,11 @@ export function EmailEditor({
                       title={swatch.name}
                       onClick={() => {
                         setCustomBgColor(swatch.color)
-                        execFormat('hiliteColor', swatch.color)
+                        if (swatch.color === 'transparent') {
+                          tiptapEditor?.chain().focus().unsetHighlight().run()
+                        } else {
+                          tiptapEditor?.chain().focus().toggleHighlight({ color: swatch.color }).run()
+                        }
                         setBgColorOpen(false)
                       }}
                     />
@@ -815,7 +830,7 @@ export function EmailEditor({
                     value={customBgColor === 'transparent' ? '#ffffff' : customBgColor}
                     onChange={(e) => {
                       setCustomBgColor(e.target.value)
-                      execFormat('hiliteColor', e.target.value)
+                      tiptapEditor?.chain().focus().toggleHighlight({ color: e.target.value }).run()
                     }}
                   />
                   <span>Custom Highlight</span>
@@ -830,8 +845,8 @@ export function EmailEditor({
           <div className="toolbar-group">
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('justifyLeft')}
+              className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'left' }) ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().setTextAlign('left').run()}
               title="Align Left"
               aria-label="Align Left"
             >
@@ -839,8 +854,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('justifyCenter')}
+              className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'center' }) ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().setTextAlign('center').run()}
               title="Align Center"
               aria-label="Align Center"
             >
@@ -848,8 +863,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('justifyRight')}
+              className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'right' }) ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().setTextAlign('right').run()}
               title="Align Right"
               aria-label="Align Right"
             >
@@ -857,8 +872,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('justifyFull')}
+              className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'justify' }) ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().setTextAlign('justify').run()}
               title="Justify"
               aria-label="Justify"
             >
@@ -872,8 +887,8 @@ export function EmailEditor({
           <div className="toolbar-group">
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('insertUnorderedList')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('bulletList') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleBulletList().run()}
               title="Bullet List"
               aria-label="Bullet List"
             >
@@ -881,8 +896,8 @@ export function EmailEditor({
             </button>
             <button
               type="button"
-              className="toolbar-btn"
-              onClick={() => execFormat('insertOrderedList')}
+              className={`toolbar-btn ${tiptapEditor?.isActive('orderedList') ? 'active' : ''}`}
+              onClick={() => tiptapEditor?.chain().focus().toggleOrderedList().run()}
               title="Numbered List"
               aria-label="Numbered List"
             >
@@ -977,7 +992,8 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              onClick={() => execFormat('undo')}
+              disabled={!tiptapEditor?.can().undo()}
+              onClick={() => tiptapEditor?.chain().focus().undo().run()}
               title="Undo (Ctrl+Z)"
               aria-label="Undo"
             >
@@ -986,7 +1002,8 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              onClick={() => execFormat('redo')}
+              disabled={!tiptapEditor?.can().redo()}
+              onClick={() => tiptapEditor?.chain().focus().redo().run()}
               title="Redo (Ctrl+Y)"
               aria-label="Redo"
             >
@@ -995,7 +1012,7 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              onClick={() => execFormat('removeFormat')}
+              onClick={() => tiptapEditor?.chain().focus().unsetAllMarks().clearNodes().run()}
               title="Clear Formatting"
               aria-label="Clear Formatting"
             >
@@ -1078,24 +1095,20 @@ export function EmailEditor({
       <div className={`email-builder-workspace ${splitView ? 'is-split' : ''}`}>
         {/* Editor Pane */}
         <div className="editor-pane">
-          {/* Visual Rich Text Mode */}
+          {/* Visual Rich Text Mode (Tiptap Editor) */}
           {editorMode === 'visual' && (
-            <div className="visual-editor-container">
-              <div
-                ref={visualEditorRef}
-                className={`visual-editable-canvas ${canvasDragOver ? 'canvas-drag-active' : ''}`}
-                contentEditable
-                suppressContentEditableWarning
-                onInput={handleVisualInput}
-                onDragOver={(e) => {
-                  e.preventDefault()
-                  setCanvasDragOver(true)
-                }}
-                onDragLeave={() => setCanvasDragOver(false)}
-                onDrop={handleCanvasDrop}
-                data-placeholder="Click here and start typing your email content, or pick a template above..."
-                aria-label="Email Template Visual Editor"
-              />
+            <div
+              className="visual-editor-container"
+              onDragOver={(e) => {
+                e.preventDefault()
+                setCanvasDragOver(true)
+              }}
+              onDragLeave={() => setCanvasDragOver(false)}
+              onDrop={handleCanvasDrop}
+            >
+              <div className={`visual-editable-canvas ${canvasDragOver ? 'canvas-drag-active' : ''}`}>
+                <EditorContent editor={tiptapEditor} />
+              </div>
             </div>
           )}
 
