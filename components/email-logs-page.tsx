@@ -374,7 +374,7 @@ export function EmailLogsPage({
 
           <div className="table-filter-controls">
             <label className="table-filter-control">
-              <span>Status</span>
+              {/* <span>Status</span> */}
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
@@ -390,7 +390,7 @@ export function EmailLogsPage({
             </label>
 
             <label className="table-filter-control">
-              <span>Node</span>
+              {/* <span>Node</span> */}
               <select
                 value={selectedNode}
                 onChange={(e) => setSelectedNode(e.target.value)}

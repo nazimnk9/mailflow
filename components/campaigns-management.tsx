@@ -334,7 +334,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
           </label>
           <div className="table-filter-controls">
             <label className="table-filter-control">
-              <span>Status</span>
+              {/* <span>Status</span> */}
               <select
                 aria-label="Filter by status"
                 value={selectedStatus}

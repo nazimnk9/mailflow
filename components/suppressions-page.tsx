@@ -395,7 +395,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
           <div className="table-filter-controls">
             <label className="table-filter-control">
-              <span>Reason</span>
+              {/* <span>Reason</span> */}
               <select
                 aria-label="Filter by reason"
                 value={reasonFilter}

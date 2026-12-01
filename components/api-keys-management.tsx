@@ -588,7 +588,7 @@ requests.post(
               </label>
               <div className="table-filter-controls">
                 <label className="table-filter-control">
-                  <span>Access</span>
+                  {/* <span>Access</span> */}
                   <select
                     aria-label="Filter by access level"
                     value={accessFilter}
