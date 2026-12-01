@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description: 'Bring email marketing, customer automation, transactional delivery, and developer infrastructure together in one NanoMailer workspace.',
   applicationName: 'NanoMailer',
   generator: 'Next.js',
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }], shortcut: '/icon.svg', apple: '/icon.svg' },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
