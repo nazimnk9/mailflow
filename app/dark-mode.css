@@ -347,8 +347,24 @@ html.dark .checklist-item b { color: #cbd5e1; }
 html.dark .checklist-done b { color: #94a3b8; }
 html.dark .checklist-arrow:hover { color: #93c5fd; }
 html.dark .checklist-help { color: #93c5fd; }
-html.dark .recent-campaign-list > div, html.dark .recent-campaign-list > a, html.dark .recent-campaign-row-link { border-bottom-color: #1e293b; }
-html.dark .recent-campaign-row-link:hover { background-color: #0f172a; }
+html.dark .recent-campaign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html.dark .recent-campaign-list > div,
+html.dark .recent-campaign-list > a,
+html.dark .recent-campaign-row-link {
+  border: 1px solid #475569 !important;
+  border-radius: 10px !important;
+  background-color: #0f172a !important;
+  padding: 12px 14px !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+html.dark .recent-campaign-row-link:hover {
+  background-color: #1a2332 !important;
+  border-color: #64748b !important;
+}
 html.dark .recent-campaign-row-link:hover .campaign-action { color: #93c5fd; }
 html.dark .campaign-type-cyan { background-color: #0f172a; color: #93c5fd; }
 html.dark .campaign-type-purple { background-color: #0f172a; color: #c4b5fd; }
@@ -1998,8 +2014,6 @@ html.dark .domain-detail-card:hover {
 
 /* Additional Dashboard Card & Box Borders (Dark Mode Only) */
 html.dark .domain-health-item,
-html.dark .recent-campaign-row-link,
-html.dark .recent-campaign-list > div,
 html.dark .extra-detail-grid > div,
 html.dark .extra-callout,
 html.dark .extra-preference-aside,
