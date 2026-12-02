@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { QueryProvider } from '@/components/providers/query-provider'
 import { ThemeProvider } from '@/components/providers/theme-provider'
+import { LiquidButtonEnhancer } from '@/components/ui/liquid-button'
 import './globals.css'
 
 const inter = Inter({
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
           <QueryProvider>
+            <LiquidButtonEnhancer />
             {children}
           </QueryProvider>
         </ThemeProvider>

@@ -3480,6 +3480,200 @@ samp,
   }
 }
 
+/* ============================================================================
+   THREE.JS + GSAP WATER-LIQUID BUTTON SYSTEM (Light & Dark Mode)
+   Replaces all flat designer buttons project-wide
+   ============================================================================ */
+.button,
+.liquid-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  border-radius: 11px !important;
+  transform-origin: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.button > :not(.liquid-btn-canvas),
+.liquid-btn > :not(.liquid-btn-canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+.liquid-btn-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  position: relative;
+  z-index: 2;
+}
+
+canvas.liquid-btn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.95;
+}
+
+/* Light Mode Water-Liquid Variants */
+.button-primary,
+.liquid-btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #1374f8 52%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(7, 25, 66, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 6px rgba(10, 45, 115, 0.25),
+    0 6px 18px -4px rgba(19, 116, 248, 0.42) !important;
+}
+.button-primary:hover,
+.liquid-btn-primary:hover {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 8px rgba(10, 45, 115, 0.28),
+    0 10px 26px -4px rgba(14, 165, 233, 0.5) !important;
+}
+
+.button-secondary,
+.liquid-btn-secondary,
+.liquid-btn-outline {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(232, 244, 255, 0.88) 100%) !important;
+  color: #0f2942 !important;
+  border: 1px solid rgba(148, 197, 245, 0.65) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(59, 130, 246, 0.08),
+    0 3px 10px -2px rgba(15, 23, 42, 0.07) !important;
+}
+.button-secondary:hover,
+.liquid-btn-secondary:hover,
+.liquid-btn-outline:hover {
+  border-color: rgba(14, 165, 233, 0.78) !important;
+  color: #08203e !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 8px 22px -4px rgba(14, 165, 233, 0.34),
+    0 3px 10px -2px rgba(99, 102, 241, 0.2) !important;
+}
+
+.button-danger,
+.liquid-btn-danger {
+  background: linear-gradient(135deg, #f43f5e 0%, #dc2626 55%, #b91c1c 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(69, 10, 10, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 6px rgba(127, 29, 29, 0.35),
+    0 6px 18px -4px rgba(220, 38, 38, 0.42) !important;
+}
+.button-danger:hover,
+.liquid-btn-danger:hover {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 10px 24px -4px rgba(239, 68, 68, 0.5) !important;
+}
+
+.button-white,
+.liquid-btn-white {
+  background: linear-gradient(165deg, #ffffff 0%, #e0f2fe 100%) !important;
+  color: #0f3a75 !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow:
+    inset 0 1.5px 0 #ffffff,
+    0 8px 22px -4px rgba(15, 23, 42, 0.16) !important;
+}
+
+.button-danger-icon {
+  background: linear-gradient(165deg, #fff5f5 0%, #fee2e2 100%) !important;
+  color: #dc2626 !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Dark Mode Water-Liquid Variants */
+html.dark .button-primary,
+html.dark .liquid-btn-primary {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(7, 23, 61, 0.4);
+  border: 1px solid rgba(125, 211, 252, 0.35) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(186, 230, 253, 0.38),
+    inset 0 -2px 8px rgba(7, 23, 61, 0.55),
+    0 6px 20px -4px rgba(37, 99, 235, 0.52) !important;
+}
+html.dark .button-primary:hover,
+html.dark .liquid-btn-primary:hover {
+  border-color: rgba(125, 211, 252, 0.6) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(224, 242, 254, 0.5),
+    0 10px 28px -4px rgba(56, 189, 248, 0.45) !important;
+}
+
+html.dark .button-secondary,
+html.dark .liquid-btn-secondary,
+html.dark .liquid-btn-outline,
+html.dark .domain-item-actions .button-secondary {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(96, 165, 250, 0.32) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(148, 163, 184, 0.2),
+    inset 0 -2px 6px rgba(2, 6, 23, 0.5),
+    0 4px 12px -2px rgba(0, 0, 0, 0.4) !important;
+}
+html.dark .button-secondary:hover,
+html.dark .liquid-btn-secondary:hover,
+html.dark .liquid-btn-outline:hover,
+html.dark .domain-item-actions .button-secondary:hover {
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(186, 230, 253, 0.3),
+    0 8px 20px -4px rgba(59, 130, 246, 0.32) !important;
+}
+
+html.dark .button-danger,
+html.dark .liquid-btn-danger {
+  background: linear-gradient(135deg, #e11d48 0%, #dc2626 55%, #991b1b 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(252, 165, 165, 0.35) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(254, 202, 202, 0.35),
+    0 6px 20px -4px rgba(220, 38, 38, 0.5) !important;
+}
+
+html.dark .button-white,
+html.dark .liquid-btn-white {
+  background: linear-gradient(165deg, rgba(30, 58, 138, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+  color: #e0f2fe !important;
+  border: 1px solid rgba(96, 165, 250, 0.45) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(147, 197, 253, 0.3),
+    0 8px 22px -4px rgba(37, 99, 235, 0.35) !important;
+}
+
+html.dark .button-danger-icon {
+  background: linear-gradient(165deg, rgba(127, 29, 29, 0.4) 0%, rgba(69, 10, 10, 0.65) 100%) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(248, 113, 113, 0.4) !important;
+  box-shadow: inset 0 1px 0 rgba(254, 202, 202, 0.2) !important;
+}
+
+.button:disabled,
+.liquid-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
 @media (max-width: 720px) {
   .domain-item-actions {
     width: 100%;
