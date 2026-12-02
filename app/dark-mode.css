@@ -11727,24 +11727,24 @@ html:not(.dark) .section-heading h2 span {
   color: #0284c7;
 }
 
-html:not(.dark) .section-heading > p,
-html:not(.dark) .split-copy > p,
+html:not(.dark) .section-heading>p,
+html:not(.dark) .split-copy>p,
 html:not(.dark) .step-card p,
 html:not(.dark) .usecase-grid article p,
-html:not(.dark) .integration-strip > div > p,
-html:not(.dark) .faq-intro > p,
+html:not(.dark) .integration-strip>div>p,
+html:not(.dark) .faq-intro>p,
 html:not(.dark) .faq-list details p,
 html:not(.dark) .pricing-note,
-html:not(.dark) .footer-brand > p,
+html:not(.dark) .footer-brand>p,
 html:not(.dark) .footer-sample,
 html:not(.dark) .footer-column a,
 html:not(.dark) .footer-bottom,
-html:not(.dark) .footer-bottom > span:last-child,
+html:not(.dark) .footer-bottom>span:last-child,
 html:not(.dark) .secondary-feature-grid p,
-html:not(.dark) .secondary-copy > p,
-html:not(.dark) .hero-copy > p,
+html:not(.dark) .secondary-copy>p,
+html:not(.dark) .hero-copy>p,
 html:not(.dark) .hero-note,
-html:not(.dark) .cpaas-arch-copy > p {
+html:not(.dark) .cpaas-arch-copy>p {
   color: #1e293b !important;
 }
 
@@ -11828,8 +11828,8 @@ html:not(.dark) .final-cta h2 {
   color: #071426 !important;
 }
 
-html:not(.dark) .final-cta > p,
-html:not(.dark) .final-cta > small {
+html:not(.dark) .final-cta>p,
+html:not(.dark) .final-cta>small {
   color: #1e293b !important;
 }
 
@@ -11847,7 +11847,20 @@ html.dark .final-cta .eyebrow {
   color: #7dd3fc !important;
 }
 
-html.dark .final-cta > p,
-html.dark .final-cta > small {
+html.dark .final-cta>p,
+html.dark .final-cta>small {
   color: #cbd5e1 !important;
+}
+
+/* Ensure Auth (Login / Registration / OTP / Reset) renders cleanly above 3D background */
+.auth-layout,
+html.dark .auth-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-form-panel,
+.auth-brand-panel {
+  position: relative;
+  z-index: 2;
 }
