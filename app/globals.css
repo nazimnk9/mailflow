@@ -140,7 +140,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .marketing-nav-wrap { display: flex; align-items: center; justify-content: space-between; width: min(1220px, calc(100% - 56px)); height: 100%; margin: 0 auto; }
 .marketing-nav, .marketing-actions { display: flex; align-items: center; gap: 30px; }
-.marketing-nav { margin-left: 40px; margin-right: auto; }
+.marketing-nav { height: 100%; margin-left: 40px; margin-right: auto; }
 .nav-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 0; border: 0; color: #47556a; background: transparent; cursor: pointer; font-size: 14px; font-weight: 550; transition: color 0.15s ease; }
 .nav-link:hover, .nav-link.is-open { color: #146ef5; }
 .nav-login { color: #34445b; font-size: 14px; font-weight: 600; }

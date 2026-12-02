@@ -42,6 +42,16 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { authToken } from '@/lib/auth-token'
 import type { UserProfile } from '@/lib/api/auth'
 import { useLogoutMutation } from '@/lib/hooks/use-auth-mutations'
+import { useMarketingGsapScroll } from '@/components/marketing/gsap-scroll-stage'
+import { HeroOrbital3DScene, SectionAccent3DScene } from '@/components/marketing/three-scenes'
+import {
+  CpaasCodeExplorer,
+  CpaasWorkflowDocs,
+  SecondaryCodeSpotlight,
+} from '@/components/marketing/cpaas-code-docs'
+import { Services3DScrollShowcase } from '@/components/marketing/services-scroll-showcase'
+import { NavMegaMenu } from '@/components/marketing/nav-mega-menu'
+import { ResourcesCpaasPage } from '@/components/marketing/resources-cpaas-pages'
 
 const products = [
   ['Email marketing', '/email-marketing', 'Campaigns, audiences, and automation'],
@@ -343,7 +353,6 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const [serviceCategory, setServiceCategory] = useState<'all' | 'marketing' | 'developer' | 'deliverability' | 'omnichannel'>('all')
   const [testimonialIndex, setTestimonialIndex] = useState(0)
   const [selectedCategory, setSelectedCategory] = useState<string>('All Stories')
   const [storyLikes, setStoryLikes] = useState<Record<string, { count: number; liked: boolean }>>({
@@ -364,7 +373,9 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const logoutMutation = useLogoutMutation()
   const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const shellRef = useRef<HTMLElement | null>(null)
   const prefersReducedMotion = useReducedMotion()
+  useMarketingGsapScroll(shellRef, page)
   const activeTestimonial = testimonials[testimonialIndex] || testimonials[0]
 
   useEffect(() => {
@@ -434,7 +445,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
     }
     menuTimeoutRef.current = setTimeout(() => {
       setMenu(null)
-    }, 180)
+    }, 260)
   }
 
   useEffect(() => {
@@ -443,10 +454,112 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
     return () => window.clearInterval(interval)
   }, [carouselFocused, carouselHovered, carouselPaused, prefersReducedMotion, testimonialIndex])
   const isHome = page === 'home'
+  const isResourcePage =
+    page === 'documentation' ||
+    page === 'integrations' ||
+    page === 'email-templates' ||
+    page === 'faq'
   const info = pageInfo[page] ?? pageInfo.features
 
+  const pricingShowcaseSection = (
+    <section className="pricing-section" id="pricing" data-gsap="reveal">
+      <div className="section-heading">
+        <div className="eyebrow">SIMPLE, PREDICTABLE PRICING</div>
+        <h2>Calculate pricing for your sending volume.</h2>
+        <p>Slide to estimate monthly cost based on how many emails you send.</p>
+      </div>
+
+      {/* Interactive Volume Slider */}
+      <div className="pricing-calculator-card">
+        <div className="calc-top-row">
+          <div>
+            <small className="calc-label">MONTHLY SENDING VOLUME</small>
+            <div className="calc-volume-display">
+              <b>{monthlyVolume.toLocaleString()}</b>
+              <span>emails / month</span>
+            </div>
+          </div>
+          <div className="calc-price-display">
+            <small className="calc-label">ESTIMATED PRICE</small>
+            <div className="calc-price-number">
+              <b>${monthlyVolume <= 10000 ? '0' : monthlyVolume <= 50000 ? '49' : monthlyVolume <= 100000 ? '89' : monthlyVolume <= 250000 ? '199' : monthlyVolume <= 500000 ? '349' : '649'}</b>
+              <span>/ month</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="calc-slider-wrap">
+          <input
+            type="range"
+            min="5000"
+            max="1000000"
+            step="5000"
+            value={monthlyVolume}
+            onChange={(e) => setMonthlyVolume(parseInt(e.target.value))}
+            className="volume-range-input"
+          />
+          <div className="slider-ticks-row">
+            <span>10k (Free)</span>
+            <span>50k ($49)</span>
+            <span>100k ($89)</span>
+            <span>250k ($199)</span>
+            <span>500k ($349)</span>
+            <span>1M+ (Scale)</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="pricing-grid">
+        <article className={`price-card ${monthlyVolume <= 10000 ? 'price-featured' : ''}`}>
+          <small>STARTER</small>
+          <h3>For getting going</h3>
+          <p>Try the essentials and ship your first transactional &amp; campaign emails.</p>
+          <div className="price-value"><b>Free</b><span>forever</span></div>
+          <ul>
+            <li><Check /> Up to 10,000 emails / mo</li>
+            <li><Check /> 1 verified sending domain (SPF/DKIM/DMARC)</li>
+            <li><Check /> REST API, SMTP Relay &amp; Reusable Templates</li>
+            <li><Check /> Real-time delivery logs &amp; stats</li>
+          </ul>
+          <Link href="/signup" className="button button-secondary full-button">Start free</Link>
+        </article>
+
+        <article className={`price-card ${monthlyVolume > 10000 && monthlyVolume <= 100000 ? 'price-featured' : ''}`}>
+          <div className="popular-label">RECOMMENDED</div>
+          <small>GROWTH</small>
+          <h3>For teams in motion</h3>
+          <p>Higher sending volume, multi-domain DNS, and team workspaces.</p>
+          <div className="price-value"><b>${monthlyVolume <= 50000 ? '49' : '89'}</b><span>/ month</span></div>
+          <ul>
+            <li><Check /> Up to {monthlyVolume <= 50000 ? '50,000' : '100,000'} emails / mo</li>
+            <li><Check /> Up to 10 verified sending domains</li>
+            <li><Check /> Scoped API keys &amp; suppression guard</li>
+            <li><Check /> Campaign audiences, segments &amp; analytics</li>
+          </ul>
+          <Link href="/signup" className="button button-primary full-button">Choose Growth</Link>
+        </article>
+
+        <article className={`price-card ${monthlyVolume > 100000 ? 'price-featured' : ''}`}>
+          <small>ENTERPRISE SCALE</small>
+          <h3>For high-volume sending</h3>
+          <p>Unlimited domains, dedicated deliverability, and workspace roles.</p>
+          <div className="price-value"><b>${monthlyVolume <= 250000 ? '199' : monthlyVolume <= 500000 ? '349' : '649'}</b><span>/ month</span></div>
+          <ul>
+            <li><Check /> {monthlyVolume.toLocaleString()}+ emails / mo</li>
+            <li><Check /> Unlimited domains &amp; multi-workspace teams</li>
+            <li><Check /> Dedicated IP &amp; priority DNS onboarding</li>
+            <li><Check /> 99.98% delivery SLA &amp; priority support</li>
+          </ul>
+          <Link href="/contact-us" className="button button-secondary full-button">Talk to our team</Link>
+        </article>
+      </div>
+      <p className="pricing-note">Transparent volume tiers aligned with NanoMailer workspace packages.</p>
+    </section>
+  )
+
   return (
-    <main className="marketing-shell">
+    <main ref={shellRef} className="marketing-shell">
+      <div className="gsap-scroll-progress" data-gsap="scroll-progress" aria-hidden="true" />
       <header className={`marketing-header ${isScrolled ? 'is-scrolled' : ''}`}>
         <div className="marketing-nav-wrap">
           <BrandMark productLabel="Email Cloud" />
@@ -472,18 +585,11 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 />
               </button>
               {menu === 'products' && (
-                <div
-                  className="nav-dropdown product-dropdown"
+                <NavMegaMenu
+                  kind="products"
                   onMouseEnter={() => handleMenuEnter('products')}
-                  onMouseLeave={handleMenuLeave}
-                >
-                  {products.map(([title, href, description]) => (
-                    <Link key={href} href={href} onClick={() => setMenu(null)}>
-                      <span>{title}</span>
-                      <small>{description}</small>
-                    </Link>
-                  ))}
-                </div>
+                  onSelect={() => setMenu(null)}
+                />
               )}
             </div>
 
@@ -512,18 +618,11 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 />
               </button>
               {menu === 'resources' && (
-                <div
-                  className="nav-dropdown"
+                <NavMegaMenu
+                  kind="resources"
                   onMouseEnter={() => handleMenuEnter('resources')}
-                  onMouseLeave={handleMenuLeave}
-                >
-                  {resources.map(([title, href]) => (
-                    <Link key={href} href={href} onClick={() => setMenu(null)}>
-                      {title}
-                      <ArrowUpRight size={14} />
-                    </Link>
-                  ))}
-                </div>
+                  onSelect={() => setMenu(null)}
+                />
               )}
             </div>
           </nav>
@@ -633,10 +732,16 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
       {isHome ? <>
         <section className="hero-section">
           <div className="hero-copy">
-            <div className="eyebrow-pill"><Sparkles size={13} /> ONE PLATFORM. EVERY SEND.</div>
-            <h1>Email that moves your business <span>forward.</span></h1>
-            <p>Build lasting customer relationships and send critical product email from one dependable, developer-friendly platform.</p>
-            <div className="hero-actions">
+            <div className="eyebrow-pill" data-gsap="hero"><Sparkles size={13} /> CODE-FIRST EMAIL CLOUD &amp; API</div>
+            <h1 data-gsap="hero">Developer-grade email <span>built to scale.</span></h1>
+            <p data-gsap="hero">Send transactional OTPs, product alerts, and segmented campaigns via one unified REST API, encrypted SMTP relay, and verified DNS workspace.</p>
+            <div className="hero-protocol-pills" data-gsap="hero">
+              <span>POST /v1/mails/send-mail</span>
+              <span>SMTP :587 TLS</span>
+              <span>SPF · DKIM · DMARC</span>
+              <span>Real-time Logs</span>
+            </div>
+            <div className="hero-actions" data-gsap="hero">
               <Link
                 href={isLoggedIn ? '/app/overview' : '/signup'}
                 className="button button-primary button-large"
@@ -644,29 +749,56 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 {isLoggedIn ? 'Go to Dashboard' : 'Start sending for free'} <ArrowRight size={16} />
               </Link>
               <Link
-                href={isLoggedIn ? '/app/analytics' : '/app/overview'}
+                href="/documentation"
                 className="button button-secondary button-large"
               >
-                {isLoggedIn ? 'View Analytics' : 'Explore the workspace'} <ArrowUpRight size={16} />
+                Read API Docs <ArrowUpRight size={16} />
               </Link>
             </div>
-            <div className="hero-note"><span className="avatar-stack"><i>M</i><i>A</i><i>J</i></span><span>Made for the people behind every message</span></div>
+            <div className="hero-note" data-gsap="hero"><span className="avatar-stack"><i>N</i><i>M</i><i>A</i></span><span>Trusted for transactional APIs, templates, domains &amp; campaign analytics</span></div>
           </div>
-          <motion.div className="hero-product" aria-label="Illustrative NanoMailer email performance dashboard" initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.55, ease: 'easeOut', delay: 0.1 }}>
-            <div className="product-window">
-              <div className="window-top"><div className="window-dots"><i /><i /><i /></div><span>Workspace overview</span><div className="window-avatar">M</div></div>
-              <div className="window-body"><div className="preview-sidebar"><div className="preview-logo"><img src="/icon.svg" alt="" width={22} height={22} style={{ flexShrink: 0 }} /><span>Nano<span>Mailer</span></span></div>{['Overview', 'Campaigns', 'Contacts', 'Automations', 'Transactional'].map((item, index) => <div className={`preview-nav ${index === 0 ? 'selected' : ''}`} key={item}><span className="preview-dot" />{item}</div>)}</div>
-                <div className="preview-main"><div className="preview-title"><div><small>MONDAY, NOVEMBER 16, 2026</small><h3>Good morning, Alex</h3></div><span className="preview-range">Last 7 days <ChevronDown size={12} /></span></div><div className="preview-metrics"><div><small>Emails sent</small><b>248,532</b><em>↑ 12.8%</em></div><div><small>Delivery rate</small><b>99.2%</b><em>↑ 0.6%</em></div><div><small>Open rate</small><b>42.8%</b><em>↑ 3.4%</em></div></div><div className="preview-chart"><div className="chart-head"><span>Email performance</span><small>Delivered · Opens</small></div><div className="chart-bars">{[36, 52, 45, 69, 58, 83, 72, 92, 66, 78, 55, 72].map((height, index) => <div className="bar-pair" key={index}><i style={{ height: `${height}%` }} /><i style={{ height: `${Math.max(24, height - 20)}%` }} /></div>)}</div><div className="chart-labels"><span>Nov 10</span><span>Nov 13</span><span>Nov 16</span></div></div><div className="preview-lower"><div><small>Recent campaigns</small><p><span className="status-dot blue-dot" /> November product notes <b>42.8%</b></p><p><span className="status-dot green-dot" /> Welcome to NanoMailer <b>38.2%</b></p></div><div className="health-score"><small>Domain health</small><strong>Excellent</strong><div><i /></div><span>All records verified</span></div></div></div>
-              </div>
-            </div>
-            <div className="floating-card floating-delivery"><span className="floating-icon"><Check size={15} /></span><div><b>Delivered</b><small>99.2% this month</small></div><span className="floating-up">+0.6%</span></div>
-            <div className="floating-card floating-send"><span className="send-ring"><Send size={15} /></span><div><b>Campaign sent</b><small>2m ago · 8,420 contacts</small></div></div>
-            <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
-          </motion.div>
+          <div className="hero-product hero-3d-showcase" data-gsap="hero" aria-label="Interactive 3D NanoMailer Cloud">
+            <HeroOrbital3DScene />
+            <div className="floating-card floating-delivery" data-gsap="parallax"><span className="floating-icon"><Check size={15} /></span><div><b>202 Accepted</b><small>99.4% inbox delivery</small></div><span className="floating-up">14ms</span></div>
+            <div className="floating-card floating-send" data-gsap="parallax"><span className="send-ring"><Code2 size={15} /></span><div><b>DKIM &amp; SPF Verified</b><small>Multi-domain ready</small></div></div>
+          </div>
         </section>
-        <section className="trust-section"><p>BUILT FOR THE TEAMS BUILDING WHAT’S NEXT</p><div className="trust-brands"><span>northstar<span className="trust-mark">/</span></span><span className="trust-serif">juniper</span><span className="trust-mono">mono<span>®</span></span><span className="trust-bold">COASTLINE</span><span className="trust-serif trust-italic">Acme Studio</span></div><small>Illustrative brand names for demonstration only</small></section>
-        <section className="section-block features-overview"><div className="section-heading"><div className="eyebrow">THE COMPLETE EMAIL WORKSPACE</div><h2>Everything your email program needs.<br /><span>Nothing it doesn’t.</span></h2><p>From your first newsletter to millions of product notifications, keep the important parts connected.</p></div><div className="feature-card-grid">{featureCards.map(({ icon: Icon, title, text }, index) => <article className="feature-card" key={title}><span className={`feature-icon feature-icon-${index}`}><Icon size={19} /></span><h3>{title}</h3><p>{text}</p><Link href={['/email-marketing', '/automation', '/email-api', '/analytics'][index]}>Explore {['campaigns', 'automation', 'the API', 'analytics'][index]} <ArrowRight size={14} /></Link></article>)}</div></section>
-        <section className="split-feature marketing-tint"><div className="split-copy"><div className="eyebrow">MARKETING THAT FEELS HUMAN</div><h2>Good email starts with knowing your audience.</h2><p>Bring contacts and customer data together. Build thoughtful segments, design campaigns that sound like you, and let automation take care of the follow-through.</p><ul><li><Check /> Flexible lists, tags, and segments</li><li><Check /> Reusable templates and campaign drafts</li><li><Check /> Clear performance reporting</li></ul><Link className="text-link" href="/email-marketing">Explore email marketing <ArrowRight size={15} /></Link></div><div className="audience-card"><div className="audience-card-head"><div><small>AUDIENCE OVERVIEW</small><h3>Your audience, in focus.</h3></div><span className="audience-icon"><Layers3 size={17} /></span></div><div className="audience-number"><strong>24,806</strong><span>active contacts</span><em>↑ 8.4%</em></div><div className="segment-list"><div><span className="segment-color segment-blue" /> Engaged customers <b>8,204</b></div><div><span className="segment-color segment-cyan" /> Product updates <b>6,890</b></div><div><span className="segment-color segment-violet" /> New subscribers <b>4,420</b></div><div><span className="segment-color segment-pale" /> Other contacts <b>5,292</b></div></div><div className="audience-foot"><span>Updated moments ago</span><span><ArrowUpRight size={13} /> View segments</span></div></div></section>
+        <section className="trust-section">
+          <p className="trust-eyebrow">BUILT FOR ENGINEERING &amp; GROWTH TEAMS</p>
+          <div className="trust-brands">
+            <div className="trust-brand-pill">
+              <span className="trust-brand-name">northstar<span className="trust-mark">/</span></span>
+              <small>Transactional OTPs</small>
+            </div>
+            <div className="trust-brand-pill">
+              <span className="trust-brand-name trust-serif">juniper</span>
+              <small>Lifecycle Campaigns</small>
+            </div>
+            <div className="trust-brand-pill is-featured-pill">
+              <span className="trust-brand-name trust-mono">mono<span>®</span></span>
+              <small>REST API &amp; SMTP</small>
+            </div>
+            <div className="trust-brand-pill">
+              <span className="trust-brand-name trust-bold">COASTLINE</span>
+              <small>Verified Domains</small>
+            </div>
+            <div className="trust-brand-pill">
+              <span className="trust-brand-name trust-serif trust-italic">Acme Studio</span>
+              <small>Delivery Analytics</small>
+            </div>
+          </div>
+          <div className="trust-protocol-row">
+            <span>REST API v1</span>
+            <span>SMTP :587 TLS</span>
+            <span>SPF · DKIM · DMARC</span>
+            <span>Templates</span>
+            <span>Real-time Logs</span>
+          </div>
+        </section>
+        <CpaasCodeExplorer />
+        <CpaasWorkflowDocs />
+        <section className="section-block features-overview" data-gsap="reveal"><div className="section-heading"><div className="eyebrow">THE COMPLETE EMAIL WORKSPACE</div><h2>Everything your email program needs.<br /><span>Nothing it doesn’t.</span></h2><p>From your first newsletter to millions of product notifications, keep the important parts connected.</p></div><div className="feature-card-grid" data-gsap="stagger-group">{featureCards.map(({ icon: Icon, title, text }, index) => <article className="feature-card" data-gsap="stagger-item" key={title}><span className={`feature-icon feature-icon-${index}`}><Icon size={19} /></span><h3>{title}</h3><p>{text}</p><Link href={['/email-marketing', '/automation', '/email-api', '/analytics'][index]}>Explore {['campaigns', 'automation', 'the API', 'analytics'][index]} <ArrowRight size={14} /></Link></article>)}</div></section>
+        <section className="split-feature marketing-tint" data-gsap="reveal"><div className="split-copy"><div className="eyebrow">MARKETING THAT FEELS HUMAN</div><h2>Good email starts with knowing your audience.</h2><p>Bring contacts and customer data together. Build thoughtful segments, design campaigns that sound like you, and let automation take care of the follow-through.</p><ul><li><Check /> Flexible lists, tags, and segments</li><li><Check /> Reusable templates and campaign drafts</li><li><Check /> Clear performance reporting</li></ul><Link className="text-link" href="/email-marketing">Explore email marketing <ArrowRight size={15} /></Link></div><div className="audience-card"><div className="audience-card-head"><div><small>AUDIENCE OVERVIEW</small><h3>Your audience, in focus.</h3></div><span className="audience-icon"><Layers3 size={17} /></span></div><div className="audience-number"><strong>24,806</strong><span>active contacts</span><em>↑ 8.4%</em></div><div className="segment-list"><div><span className="segment-color segment-blue" /> Engaged customers <b>8,204</b></div><div><span className="segment-color segment-cyan" /> Product updates <b>6,890</b></div><div><span className="segment-color segment-violet" /> New subscribers <b>4,420</b></div><div><span className="segment-color segment-pale" /> Other contacts <b>5,292</b></div></div><div className="audience-foot"><span>Updated moments ago</span><span><ArrowUpRight size={13} /> View segments</span></div></div></section>
         <section className="split-feature infra-feature">
           <div className="infra-visual">
             <div className="infra-card">
@@ -766,230 +898,14 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
             <Link className="text-link" href="/email-api">Explore developer tools <ArrowRight size={15} /></Link>
           </div>
         </section>
-        <section className="automation-section"><div className="section-heading"><div className="eyebrow">A BETTER CUSTOMER JOURNEY</div><h2>From first hello to lifelong customer.</h2><p>Give every customer the right message at the right moment, without adding more busywork.</p></div><div className="journey-flow"><div className="journey-node journey-trigger"><span><Zap size={17} /></span><small>TRIGGER</small><b>New subscriber</b></div><div className="journey-connector"><i /></div><div className="journey-node"><span><Mail size={17} /></span><small>INSTANTLY</small><b>Welcome email</b></div><div className="journey-connector"><i /></div><div className="journey-node"><span className="journey-delay"><ArrowDown size={17} /></span><small>AFTER 2 DAYS</small><b>Share a guide</b></div><div className="journey-connector"><i /></div><div className="journey-node journey-outcome"><span><BarChart3 size={17} /></span><small>IF ENGAGED</small><b>Invite to explore</b></div></div><Link className="text-link journey-link" href="/automation">Explore email automation <ArrowRight size={15} /></Link></section>
-        <section className="how-section"><div className="section-heading"><div className="eyebrow">GET STARTED IN A FEW STEPS</div><h2>From setup to a smarter send.</h2><p>Everything you need to go from a new account to useful, measurable email.</p></div><div className="steps-grid">{steps.map(([number, title, description], index) => <article className="step-card" key={number}><span className="step-number">{number}</span><div className="step-line"><i className={index < steps.length - 1 ? 'line-active' : ''} /></div><h3>{title}</h3><p>{description}</p></article>)}</div><div className="steps-cta"><Link href="/signup" className="button button-primary">Set up your workspace <ArrowRight size={15} /></Link><Link href="/documentation" className="text-link">Read the getting started guide</Link></div></section>
-        <section className="usecases-section"><div className="usecase-head"><div><div className="eyebrow">A PLATFORM THAT FITS YOUR TEAM</div><h2>Made for the messages that matter.</h2></div><Link href="/features" className="text-link">See all features <ArrowRight size={15} /></Link></div><div className="usecase-grid"><article><span className="usecase-icon"><Sparkles /></span><h3>Growing startups</h3><p>Move quickly with a simple platform that grows with your product.</p></article><article><span className="usecase-icon"><Globe2 /></span><h3>SaaS products</h3><p>Send reliable account, billing, and lifecycle messages as you scale.</p></article><article><span className="usecase-icon"><Layers3 /></span><h3>Commerce teams</h3><p>Connect campaigns, order notifications, and customer data.</p></article><article><span className="usecase-icon"><Code2 /></span><h3>Developers</h3><p>Integrate sending with a clean API and observability built in.</p></article></div></section>
-        <section className="integration-strip"><div><div className="eyebrow">FITS YOUR EXISTING STACK</div><h2>Works with the tools you already use.</h2><p>Explore CRM, commerce, automation, and developer integrations.</p></div><div className="integration-icons"><span>H</span><span>S</span><span>z</span><span>∑</span><span>+</span></div><Link href="/integrations" className="button button-secondary">Explore integrations <ArrowRight size={14} /></Link></section>
-        <section className="pricing-section">
-          <div className="section-heading">
-            <div className="eyebrow">SIMPLE, PREDICTABLE PRICING</div>
-            <h2>Calculate pricing for your sending volume.</h2>
-            <p>Slide to estimate monthly cost based on how many emails you send.</p>
-          </div>
+        <section className="automation-section" data-gsap="reveal"><div className="section-heading"><div className="eyebrow">A BETTER CUSTOMER JOURNEY</div><h2>From first hello to lifelong customer.</h2><p>Give every customer the right message at the right moment, without adding more busywork.</p></div><div className="journey-flow" data-gsap="stagger-group"><div className="journey-node journey-trigger" data-gsap="stagger-item"><span><Zap size={17} /></span><small>TRIGGER</small><b>New subscriber</b></div><div className="journey-connector"><i /></div><div className="journey-node" data-gsap="stagger-item"><span><Mail size={17} /></span><small>INSTANTLY</small><b>Welcome email</b></div><div className="journey-connector"><i /></div><div className="journey-node" data-gsap="stagger-item"><span className="journey-delay"><ArrowDown size={17} /></span><small>AFTER 2 DAYS</small><b>Share a guide</b></div><div className="journey-connector"><i /></div><div className="journey-node journey-outcome" data-gsap="stagger-item"><span><BarChart3 size={17} /></span><small>IF ENGAGED</small><b>Invite to explore</b></div></div><Link className="text-link journey-link" href="/automation">Explore email automation <ArrowRight size={15} /></Link></section>
+        <section className="how-section" data-gsap="reveal"><div className="section-heading"><div className="eyebrow">GET STARTED IN A FEW STEPS</div><h2>From setup to a smarter send.</h2><p>Everything you need to go from a new account to useful, measurable email.</p></div><div className="steps-grid" data-gsap="stagger-group">{steps.map(([number, title, description], index) => <article className="step-card" data-gsap="stagger-item" key={number}><span className="step-number">{number}</span><div className="step-line"><i className={index < steps.length - 1 ? 'line-active' : ''} /></div><h3>{title}</h3><p>{description}</p></article>)}</div><div className="steps-cta"><Link href="/signup" className="button button-primary">Set up your workspace <ArrowRight size={15} /></Link><Link href="/documentation" className="text-link">Read the getting started guide</Link></div></section>
+        <section className="usecases-section" data-gsap="reveal"><div className="usecase-head"><div><div className="eyebrow">A PLATFORM THAT FITS YOUR TEAM</div><h2>Made for the messages that matter.</h2></div><Link href="/features" className="text-link">See all features <ArrowRight size={15} /></Link></div><div className="usecase-grid" data-gsap="stagger-group"><article data-gsap="stagger-item"><span className="usecase-icon"><Sparkles /></span><h3>Growing startups</h3><p>Move quickly with a simple platform that grows with your product.</p></article><article data-gsap="stagger-item"><span className="usecase-icon"><Globe2 /></span><h3>SaaS products</h3><p>Send reliable account, billing, and lifecycle messages as you scale.</p></article><article data-gsap="stagger-item"><span className="usecase-icon"><Layers3 /></span><h3>Commerce teams</h3><p>Connect campaigns, order notifications, and customer data.</p></article><article data-gsap="stagger-item"><span className="usecase-icon"><Code2 /></span><h3>Developers</h3><p>Integrate sending with a clean API and observability built in.</p></article></div></section>
+        <section className="integration-strip" data-gsap="reveal"><div><div className="eyebrow">FITS YOUR EXISTING STACK</div><h2>Works with the tools you already use.</h2><p>Explore REST API, SMTP relay, templates, and developer integrations.</p></div><div className="integration-icons"><span>H</span><span>S</span><span>z</span><span>∑</span><span>+</span></div><Link href="/integrations" className="button button-secondary">Explore integrations <ArrowRight size={14} /></Link></section>
+        {pricingShowcaseSection}
 
-          {/* Interactive Volume Slider */}
-          <div className="pricing-calculator-card">
-            <div className="calc-top-row">
-              <div>
-                <small className="calc-label">MONTHLY SENDING VOLUME</small>
-                <div className="calc-volume-display">
-                  <b>{monthlyVolume.toLocaleString()}</b>
-                  <span>emails / month</span>
-                </div>
-              </div>
-              <div className="calc-price-display">
-                <small className="calc-label">ESTIMATED PRICE</small>
-                <div className="calc-price-number">
-                  <b>${monthlyVolume <= 10000 ? '0' : monthlyVolume <= 50000 ? '49' : monthlyVolume <= 100000 ? '89' : monthlyVolume <= 250000 ? '199' : monthlyVolume <= 500000 ? '349' : '649'}</b>
-                  <span>/ month</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="calc-slider-wrap">
-              <input
-                type="range"
-                min="5000"
-                max="1000000"
-                step="5000"
-                value={monthlyVolume}
-                onChange={(e) => setMonthlyVolume(parseInt(e.target.value))}
-                className="volume-range-input"
-              />
-              <div className="slider-ticks-row">
-                <span>10k (Free)</span>
-                <span>50k ($49)</span>
-                <span>100k ($89)</span>
-                <span>250k ($199)</span>
-                <span>500k ($349)</span>
-                <span>1M+ (Scale)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="pricing-grid">
-            <article className={`price-card ${monthlyVolume <= 10000 ? 'price-featured' : ''}`}>
-              <small>STARTER</small>
-              <h3>For getting going</h3>
-              <p>Try the essentials and find your rhythm.</p>
-              <div className="price-value"><b>Free</b><span>forever</span></div>
-              <ul>
-                <li><Check /> Up to 10,000 emails / mo</li>
-                <li><Check /> Visual & HTML campaign editors</li>
-                <li><Check /> REST API, Webhooks & SMTP</li>
-              </ul>
-              <Link href="/signup" className="button button-secondary full-button">Start free</Link>
-            </article>
-
-            <article className={`price-card ${monthlyVolume > 10000 && monthlyVolume <= 100000 ? 'price-featured' : ''}`}>
-              <div className="popular-label">RECOMMENDED</div>
-              <small>GROWTH</small>
-              <h3>For teams in motion</h3>
-              <p>Higher volume, visual automations, and CRM deals.</p>
-              <div className="price-value"><b>${monthlyVolume <= 50000 ? '49' : '89'}</b><span>/ month</span></div>
-              <ul>
-                <li><Check /> Up to {monthlyVolume <= 50000 ? '50,000' : '100,000'} emails / mo</li>
-                <li><Check /> Visual Automation Flowcharts</li>
-                <li><Check /> Multi-channel SMS & WhatsApp</li>
-                <li><Check /> Email Validation & Hygiene</li>
-              </ul>
-              <Link href="/signup" className="button button-primary full-button">Choose Growth</Link>
-            </article>
-
-            <article className={`price-card ${monthlyVolume > 100000 ? 'price-featured' : ''}`}>
-              <small>ENTERPRISE SCALE</small>
-              <h3>For high-volume sending</h3>
-              <p>Dedicated deliverability suite and SLA guarantee.</p>
-              <div className="price-value"><b>${monthlyVolume <= 250000 ? '199' : monthlyVolume <= 500000 ? '349' : '649'}</b><span>/ month</span></div>
-              <ul>
-                <li><Check /> {monthlyVolume.toLocaleString()}+ emails / mo</li>
-                <li><Check /> Dedicated IP & Automated Warmup</li>
-                <li><Check /> Seed List Inbox Placement Suite</li>
-                <li><Check /> 24/7 Priority deliverability engineer</li>
-              </ul>
-              <Link href="/contact-us" className="button button-secondary full-button">Talk to our team</Link>
-            </article>
-          </div>
-          <p className="pricing-note">Illustrative volume calculator for this frontend demo. Plans and limits are not active billing offers.</p>
-        </section>
-
-        {/* Platform Services & Capabilities Showcase */}
-        <section className="section-block services-showcase-section" id="platform-services">
-          <div className="section-heading text-center">
-            <div className="eyebrow"><Sparkles size={13} /> OUR SERVICES & CAPABILITIES</div>
-            <h2>Everything you need to send, automate, and scale.</h2>
-            <p>From visual campaign design and developer APIs to real-time verification, omnichannel SMS, and deliverability tools — explore our complete platform services.</p>
-          </div>
-
-          {/* Interactive Category Filter Pills */}
-          <div className="services-filter-bar">
-            <button
-              type="button"
-              className={`service-filter-pill ${serviceCategory === 'all' ? 'active' : ''}`}
-              onClick={() => setServiceCategory('all')}
-            >
-              All Services <span className="pill-count">{platformServices.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`service-filter-pill ${serviceCategory === 'marketing' ? 'active' : ''}`}
-              onClick={() => setServiceCategory('marketing')}
-            >
-              Campaigns & Marketing <span className="pill-count">2</span>
-            </button>
-            <button
-              type="button"
-              className={`service-filter-pill ${serviceCategory === 'developer' ? 'active' : ''}`}
-              onClick={() => setServiceCategory('developer')}
-            >
-              Developer Infrastructure <span className="pill-count">{platformServices.filter((s) => s.category === 'developer').length}</span>
-            </button>
-            <button
-              type="button"
-              className={`service-filter-pill ${serviceCategory === 'deliverability' ? 'active' : ''}`}
-              onClick={() => setServiceCategory('deliverability')}
-            >
-              Deliverability & Hygiene <span className="pill-count">{platformServices.filter((s) => s.category === 'deliverability').length}</span>
-            </button>
-            {/*
-            <button
-              type="button"
-              className={`service-filter-pill ${serviceCategory === 'omnichannel' ? 'active' : ''}`}
-              onClick={() => setServiceCategory('omnichannel')}
-            >
-              Omnichannel & CRM <span className="pill-count">2</span>
-            </button>
-            */}
-          </div>
-
-          {/* Services Cards Grid */}
-          <div className="services-cards-grid">
-            {platformServices
-              .filter((item) => serviceCategory === 'all' || item.category === serviceCategory)
-              .map((service) => {
-                const IconComponent = service.icon
-                return (
-                  <article key={service.id} className="service-showcase-card">
-                    <div className="service-card-header">
-                      <div className="service-icon-wrapper" style={{ backgroundColor: `${service.color}15`, color: service.color }}>
-                        <IconComponent size={24} />
-                      </div>
-                      <div className="service-badges">
-                        <span className="service-badge-category">{service.categoryLabel}</span>
-                        <span className="service-badge-sub">{service.badge}</span>
-                      </div>
-                    </div>
-
-                    <div className="service-card-body">
-                      <h3 className="service-card-title">{service.title}</h3>
-                      <p className="service-card-desc">{service.description}</p>
-
-                      <div className="service-features-list">
-                        {service.features.map((feat, idx) => (
-                          <div key={idx} className="service-feature-item">
-                            <CheckCircle2 size={16} className="feature-check-icon" style={{ color: service.color }} />
-                            <span>{feat}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="service-card-footer">
-                      <div className="service-metric-chip">
-                        <span>{service.metric}</span>
-                      </div>
-                      <Link href={service.link} className="service-action-link">
-                        <span>{service.ctaText}</span>
-                        <ArrowRight size={14} />
-                      </Link>
-                    </div>
-                  </article>
-                )
-              })}
-          </div>
-
-          {/* Enterprise Trust & Infrastructure Ribbon */}
-          <div className="services-infrastructure-ribbon">
-            <div className="ribbon-item">
-              <div className="ribbon-icon">⚡</div>
-              <div>
-                <strong>99.99% Uptime SLA</strong>
-                <p>Enterprise sending reliability</p>
-              </div>
-            </div>
-            <div className="ribbon-item">
-              <div className="ribbon-icon">🛡️</div>
-              <div>
-                <strong>Automated IP Warmup</strong>
-                <p>Safeguards sender reputation</p>
-              </div>
-            </div>
-            <div className="ribbon-item">
-              <div className="ribbon-icon">🔒</div>
-              <div>
-                <strong>GDPR & ISO Compliant</strong>
-                <p>Zero data leakage guarantee</p>
-              </div>
-            </div>
-            <div className="ribbon-item">
-              <div className="ribbon-icon">🎧</div>
-              <div>
-                <strong>24/7 Deliverability Postmasters</strong>
-                <p>Dedicated engineer support</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Platform Services & Capabilities Sticky 3D + Sequential Scroll Showcase */}
+        <Services3DScrollShowcase services={platformServices} />
         {/* Customer Stories Section (commented out)
         <section
           className="testimonial-section-enhanced"
@@ -1250,9 +1166,75 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
           </div>
         </section>
         */}
-        <section className="faq-section"><div className="faq-intro"><div className="eyebrow">GOOD QUESTIONS</div><h2>Curious? Start here.</h2><p>Still have questions? Our team can help you find the right setup.</p><Link href="/contact-us" className="text-link">Talk to us <ArrowRight size={15} /></Link></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<ArrowDown size={16} /></summary><p>{answer}</p></details>)}</div></section>
-        <section className="final-cta"><div className="cta-glow" /><div className="eyebrow">YOUR NEXT GREAT SEND STARTS HERE</div><h2>Make your next email<br />a little more meaningful.</h2><p>Bring campaigns and product email together in one workspace built around your team.</p><form className="cta-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}><label className="sr-only" htmlFor="cta-email">Work email</label><input id="cta-email" type="email" placeholder="Enter your work email" value={email} onChange={(event) => setEmail(event.target.value)} required /><button className="button button-white" type="submit">{submitted ? 'You’re on the list' : 'Get started'} <ArrowRight size={15} /></button></form><small>No credit card required · Frontend demo only</small></section>
-      </> : <section className="secondary-page"><div className="secondary-hero"><div className="secondary-copy"><div className="eyebrow">{info.eyebrow.toUpperCase()}</div><h1>{info.title}</h1><p>{info.description}</p><div className="hero-actions"><Link href="/signup" className="button button-primary button-large">Get started <ArrowRight size={15} /></Link><Link href="/app/overview" className="button button-secondary button-large">Open demo workspace <ArrowUpRight size={15} /></Link></div></div><div className="secondary-preview"><div className="secondary-preview-icon"><Mail size={26} /></div><h3>One place for every send.</h3><p>Campaigns, automation, API, SMTP, and delivery insights work better together.</p><div className="secondary-preview-stats"><span><b>99.2%</b><small>delivery rate</small></span><span><b>42.8%</b><small>open rate</small></span><span><b>24/7</b><small>visibility</small></span></div></div></div><div className="secondary-content"><div className="secondary-feature-grid">{info.bullets.map((bullet, index) => <article key={bullet}><span className="feature-icon"><Check size={18} /></span><h3>{bullet}</h3><p>Keep your team moving with a clear, connected workflow designed to make email easier to manage.</p><Link href={index === 0 ? '/app/campaigns' : index === 1 ? '/app/domains' : '/app/analytics'}>Explore in workspace <ArrowRight size={14} /></Link></article>)}</div><section className="secondary-how"><div className="eyebrow">HOW IT WORKS</div><h2>A clear path from setup to insight.</h2><div className="secondary-step-row">{steps.slice(0, 4).map(([number, title]) => <div key={number}><span>{number}</span><b>{title}</b></div>)}</div></section>{page === 'pricing' && <div className="secondary-pricing"><h2>Plans made for your next stage</h2><div className="pricing-grid">{['Starter · Free', 'Growth · $49 / month', 'Scale · Let’s talk'].map((plan) => <article className="price-card" key={plan}><small>NANOMAILER</small><h3>{plan}</h3><p>Illustrative plan details for the frontend demo.</p><Link href="/signup" className="button button-primary full-button">Get started</Link></article>)}</div></div>}</div><div className="secondary-cta"><div><div className="eyebrow">READY WHEN YOU ARE</div><h2>Let’s make email work better.</h2></div><Link href="/signup" className="button button-primary">Create your workspace <ArrowRight size={15} /></Link></div></section>}
+        <section className="faq-section" data-gsap="reveal"><div className="faq-intro"><div className="eyebrow">GOOD QUESTIONS</div><h2>Curious? Start here.</h2><p>Still have questions? Our team can help you find the right setup.</p><Link href="/contact-us" className="text-link">Talk to us <ArrowRight size={15} /></Link></div><div className="faq-list" data-gsap="stagger-group">{faqs.map(([question, answer]) => <details data-gsap="stagger-item" key={question}><summary>{question}<ArrowDown size={16} /></summary><p>{answer}</p></details>)}</div></section>
+        <section className="final-cta" data-gsap="reveal"><div className="cta-glow" /><div className="eyebrow">YOUR NEXT GREAT SEND STARTS HERE</div><h2>Make your next email<br />a little more meaningful.</h2><p>Bring campaigns and product email together in one workspace built around your team.</p><form className="cta-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}><label className="sr-only" htmlFor="cta-email">Work email</label><input id="cta-email" type="email" placeholder="Enter your work email" value={email} onChange={(event) => setEmail(event.target.value)} required /><button className="button button-white" type="submit">{submitted ? 'You’re on the list' : 'Get started'} <ArrowRight size={15} /></button></form><small>No credit card required · Start sending in minutes</small></section>
+      </> : isResourcePage ? <ResourcesCpaasPage page={page} /> : <section className="secondary-page">
+        <div className="secondary-hero">
+          <div className="secondary-copy">
+            <div className="eyebrow" data-gsap="hero">{info.eyebrow.toUpperCase()}</div>
+            <h1 data-gsap="hero">{info.title}</h1>
+            <p data-gsap="hero">{info.description}</p>
+            <div className="hero-actions" data-gsap="hero">
+              <Link href="/signup" className="button button-primary button-large">Get started <ArrowRight size={15} /></Link>
+              <Link href="/app/overview" className="button button-secondary button-large">Open workspace <ArrowUpRight size={15} /></Link>
+            </div>
+          </div>
+          <div className="secondary-preview secondary-3d-preview" data-gsap="hero">
+            <SectionAccent3DScene
+              variant={
+                page === 'email-deliverability' || page === 'faq' || page === 'privacy-policy'
+                  ? 'shield'
+                  : page === 'email-api' || page === 'smtp-service' || page === 'documentation'
+                    ? 'cube'
+                    : 'network'
+              }
+            />
+            <h3>One place for every send.</h3>
+            <p>Campaigns, API, SMTP relay, domain auth, and delivery logs working together.</p>
+            <div className="secondary-preview-stats">
+              <span><b>99.4%</b><small>delivery rate</small></span>
+              <span><b>14ms</b><small>API latency</small></span>
+              <span><b>24/7</b><small>visibility</small></span>
+            </div>
+          </div>
+        </div>
+        <div className="secondary-content">
+          <div className="secondary-feature-grid" data-gsap="stagger-group">
+            {info.bullets.map((bullet, index) => (
+              <article data-gsap="stagger-item" key={bullet}>
+                <span className="feature-icon"><Check size={18} /></span>
+                <h3>{bullet}</h3>
+                <p>Built into NanoMailer&apos;s unified workspace and developer API for reliable delivery.</p>
+                <Link href={index === 0 ? '/app/campaigns' : index === 1 ? '/app/domains' : '/app/analytics'}>
+                  Explore in workspace <ArrowRight size={14} />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <SecondaryCodeSpotlight page={page} />
+          <section className="secondary-how" data-gsap="reveal">
+            <div className="eyebrow">HOW IT WORKS</div>
+            <h2>A clear path from setup to insight.</h2>
+            <div className="secondary-step-row" data-gsap="stagger-group">
+              {steps.slice(0, 4).map(([number, title]) => (
+                <div data-gsap="stagger-item" key={number}><span>{number}</span><b>{title}</b></div>
+              ))}
+            </div>
+          </section>
+          {page === 'pricing' && (
+            <div className="secondary-pricing">
+              {pricingShowcaseSection}
+            </div>
+          )}
+        </div>
+        <div className="secondary-cta" data-gsap="reveal">
+          <div>
+            <div className="eyebrow">READY WHEN YOU ARE</div>
+            <h2>Let’s make email work better.</h2>
+          </div>
+          <Link href="/signup" className="button button-primary">Create your workspace <ArrowRight size={15} /></Link>
+        </div>
+      </section>}
       <footer className="marketing-footer"><div className="footer-main"><div className="footer-brand"><BrandMark productLabel="Email Cloud" /><p>Better customer communication, from the first campaign to the latest API event.</p><span className="footer-sample">A NanoMailer product concept</span></div><div className="footer-column"><b>Product</b>{products.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/pricing">Pricing</Link></div><div className="footer-column"><b>Resources</b>{resources.map(([title, href]) => <Link href={href} key={href}>{title}</Link>)}<Link href="/faq">FAQ</Link></div><div className="footer-column"><b>Company</b><Link href="/about-us">About us</Link><Link href="/contact-us">Contact</Link><Link href="/privacy-policy">Privacy</Link><Link href="/terms-conditions">Terms</Link></div></div><div className="footer-bottom"><span>© 2026 NanoMailer.</span><span><ShieldCheck size={14} /> Built for thoughtful sending</span></div></footer>
     </main>
   )
