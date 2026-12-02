@@ -461,7 +461,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
         </Link>
       </div>
 
-      <section className="transactional-metrics">
+      {/* <section className="transactional-metrics">
         {[
           ['Delivered this month', '182,408', '+8.6%'],
           ['Delivery rate', '99.98%', '+0.3%'],
@@ -476,7 +476,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
             </span>
           </article>
         ))}
-      </section>
+      </section> */}
 
       {/* Developer API & Dedicated Sending Nodes Banner */}
       {/* <div className="transactional-developer-banner">
