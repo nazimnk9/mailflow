@@ -99,7 +99,7 @@ export function LiquidButton(props: LiquidButtonProps) {
 function findLiquidTarget(node: EventTarget | null): HTMLElement | null {
   if (!(node instanceof Element)) return null
   return node.closest<HTMLElement>(
-    '.button, .liquid-btn, .settings-edit-icon-btn, .row-action-icon, .icon-action-btn, .icon-btn-danger'
+    '.button, .liquid-btn, .settings-edit-icon-btn, .row-action-icon, .icon-action-btn, .icon-btn-danger, .profile-popover-item, .theme-segmented-btn, .workspace-menu > button'
   )
 }
 

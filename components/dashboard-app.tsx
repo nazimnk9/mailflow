@@ -10,6 +10,7 @@ import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, Check, CheckCheck,
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
 import { DashboardTabEnhancer } from '@/components/dashboard/dashboard-tab-enhancer'
+import { DashboardSidebarEnhancer } from '@/components/dashboard/dashboard-sidebar-enhancer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { WorkspaceGate } from '@/components/workspace-gate'
 import { CreateWorkspaceModal } from '@/components/create-workspace-modal'
@@ -416,6 +417,7 @@ export function DashboardApp({ route }: { route: string }) {
     <DashboardTabEnhancer route={route} />
     {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
     <aside className={`dashboard-sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'sidebar-mobile-open' : ''}`} aria-label="Workspace navigation">
+      <DashboardSidebarEnhancer route={route} />
       <div className="sidebar-brand-row">
         <div className="sidebar-brand-lockup-wrap" aria-hidden={collapsed}>
           <BrandMark compact />

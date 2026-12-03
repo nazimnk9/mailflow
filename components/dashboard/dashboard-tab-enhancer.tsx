@@ -10,7 +10,7 @@ import {
 } from '@/lib/liquid-button-engine'
 
 const TAB_SELECTOR =
-  '.section-tabs > a, .section-tabs > button, .settings-nav > button, .code-example-head > div > button'
+  '.section-tabs > a, .section-tabs > button, .settings-nav > button, .code-example-head > div > button, .theme-segmented-btn'
 
 function findTabTarget(node: EventTarget | null): HTMLElement | null {
   if (!(node instanceof Element)) return null
@@ -21,7 +21,9 @@ function syncDashboardTabs() {
   const tabItems = document.querySelectorAll<HTMLElement>(TAB_SELECTOR)
   tabItems.forEach((tab) => {
     const isActive =
-      tab.classList.contains('active') || tab.classList.contains('code-tab-active')
+      tab.classList.contains('active') ||
+      tab.classList.contains('is-active') ||
+      tab.classList.contains('code-tab-active')
     const nextVariant = isActive ? 'primary' : 'secondary'
     if (tab.getAttribute('data-liquid-variant') !== nextVariant) {
       tab.setAttribute('data-liquid-variant', nextVariant)

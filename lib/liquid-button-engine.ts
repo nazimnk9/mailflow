@@ -278,12 +278,16 @@ export function detectLiquidVariant(el: HTMLElement): LiquidVariant {
     cls.includes('button-danger-icon') ||
     cls.includes('icon-btn-danger') ||
     cls.includes('row-action-icon-danger') ||
+    cls.includes('profile-signout-item') ||
     (cls.includes('icon-action-btn') && cls.includes('danger'))
   ) {
     return 'danger-icon'
   }
   if (cls.includes('button-danger') || cls.includes('bg-destructive')) return 'danger'
   if (cls.includes('button-white')) return 'white'
+  if (cls.includes('is-active') && cls.includes('theme-segmented-btn')) {
+    return 'primary'
+  }
   if (
     cls.includes('button-secondary') ||
     cls.includes('border-border') ||
