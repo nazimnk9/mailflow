@@ -1,6 +1,6 @@
 'use client'
 
-import { useTheme } from '@/components/providers/theme-provider'
+import Link from 'next/link'
 
 type BrandMarkProps = {
   compact?: boolean
@@ -12,14 +12,27 @@ type BrandMarkProps = {
 const logoSource = '/brand/logo-light.svg'
 const darkLogoSource = '/brand/logo-dark.svg'
 
-export function BrandMark({ compact = false, productLabel = 'Email Cloud', className = '', variant = 'default' }: BrandMarkProps) {
-  const { resolvedTheme, mounted } = useTheme()
-  const useDarkLogo = variant === 'dark' || (mounted && resolvedTheme === 'dark')
-  const src = useDarkLogo ? darkLogoSource : logoSource
+export function BrandMark({
+  compact = false,
+  productLabel = 'Email Cloud',
+  className = '',
+  variant = 'default',
+}: BrandMarkProps) {
   return (
-    <a className={`brand-lockup ${compact ? 'brand-lockup-compact' : ''} ${className}`} href="/" aria-label="NanoMailer Email Cloud home">
-      <img src={src} alt="NanoMailer" />
+    <Link
+      className={`brand-lockup ${compact ? 'brand-lockup-compact' : ''} ${className}`}
+      href="/"
+      aria-label="NanoMailer Email Cloud home"
+    >
+      {variant === 'dark' ? (
+        <img src={darkLogoSource} alt="NanoMailer" />
+      ) : (
+        <>
+          <img src={logoSource} alt="NanoMailer" className="brand-logo-light" />
+          <img src={darkLogoSource} alt="NanoMailer" className="brand-logo-dark" />
+        </>
+      )}
       {!compact && <span className="brand-product-label">{productLabel}</span>}
-    </a>
+    </Link>
   )
 }
