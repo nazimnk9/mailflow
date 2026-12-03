@@ -12194,3 +12194,63 @@ html.dark .theme-segmented-btn:not(.is-active):hover {
   border-color: rgba(96, 165, 250, 0.65) !important;
   color: #ffffff !important;
 }
+
+/* High-contrast custom cursor in Light Mode so pointer is always visible on white surfaces */
+html:not(.dark) body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L19.5 11.5L12.2 13.4L9.2 20.5L4 2.5Z' fill='%230f172a' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+html:not(.dark) a,
+html:not(.dark) button:not(:disabled),
+html:not(.dark) [role='button'],
+html:not(.dark) summary,
+html:not(.dark) select,
+html:not(.dark) label[for],
+html:not(.dark) input[type='checkbox'],
+html:not(.dark) input[type='radio'],
+html:not(.dark) input[type='range'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L19.5 11.5L12.2 13.4L9.2 20.5L4 2.5Z' fill='%230284c7' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer !important;
+}
+
+html:not(.dark) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='submit']):not([type='button']),
+html:not(.dark) textarea,
+html:not(.dark) [contenteditable='true'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%230f172a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text !important;
+  caret-color: #0284c7;
+}
+
+/* Matching crisp white custom cursor in Dark Mode */
+html.dark body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L19.5 11.5L12.2 13.4L9.2 20.5L4 2.5Z' fill='%23ffffff' stroke='%230f172a' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+html.dark a,
+html.dark button:not(:disabled),
+html.dark [role='button'],
+html.dark summary,
+html.dark select,
+html.dark label[for],
+html.dark input[type='checkbox'],
+html.dark input[type='radio'],
+html.dark input[type='range'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L19.5 11.5L12.2 13.4L9.2 20.5L4 2.5Z' fill='%23ffffff' stroke='%230284c7' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer !important;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='submit']):not([type='button']),
+html.dark textarea,
+html.dark [contenteditable='true'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%230f172a' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M9 4h6M9 20h6M12 4v16' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text !important;
+  caret-color: #38bdf8;
+}
+
+/* Liquid animation layering for Overview "Manage sending domains" button */
+.domain-health-link {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+
+.domain-health-link > :not(.liquid-btn-canvas) {
+  position: relative;
+  z-index: 2;
+}

@@ -293,7 +293,8 @@ export function detectLiquidVariant(el: HTMLElement): LiquidVariant {
     cls.includes('border-border') ||
     cls.includes('settings-edit-icon-btn') ||
     cls.includes('row-action-icon') ||
-    cls.includes('icon-action-btn')
+    cls.includes('icon-action-btn') ||
+    cls.includes('domain-health-link')
   ) {
     return 'secondary'
   }
