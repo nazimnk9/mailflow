@@ -12386,3 +12386,15 @@ html.dark .services-infrastructure-ribbon .ribbon-icon-sky {
     line-height: 1.45;
   }
 }
+
+/* Let 3D animated background show cleanly through Login & Registration in Dark Mode */
+.auth-form-panel,
+html.dark .auth-form-panel {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.dark .auth-brand-panel {
+  background: linear-gradient(150deg, rgba(7, 26, 55, 0.78) 5%, rgba(13, 52, 113, 0.62) 61%, rgba(14, 101, 214, 0.48)) !important;
+  backdrop-filter: blur(8px);
+}
