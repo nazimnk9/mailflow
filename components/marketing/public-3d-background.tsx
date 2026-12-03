@@ -191,45 +191,10 @@ export function Public3DBackground() {
     const bgQuadGeo = new THREE.PlaneGeometry(2, 2)
     bgScene.add(new THREE.Mesh(bgQuadGeo, bgMat))
 
-    // Layer 2: Sculptural 3D Torus-Knot + Interactive 3D Constellation Network
+    // Layer 2: Subtle Interactive 3D Constellation Network (without heavy 3D shapes)
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 80)
     camera.position.set(0, 0, 13)
-
-    const ambient = new THREE.AmbientLight(0xffffff, 1.2)
-    const keyLight = new THREE.PointLight(0x38bdf8, 8, 35)
-    keyLight.position.set(6, 5, 8)
-    const rimLight = new THREE.PointLight(0x818cf8, 7, 35)
-    rimLight.position.set(-7, -4, 6)
-    scene.add(ambient, keyLight, rimLight)
-
-    // Sculptural 3D Knot & Outer Geodesic Halo
-    const sculptureGroup = new THREE.Group()
-    sculptureGroup.position.set(3.4, 0.3, -4.5)
-    scene.add(sculptureGroup)
-
-    const knotGeo = new THREE.TorusKnotGeometry(2.3, 0.56, 128, 24)
-    const knotMat = new THREE.MeshPhysicalMaterial({
-      color: palette.knotColor,
-      emissive: palette.knotEmissive,
-      emissiveIntensity: 0.35,
-      roughness: 0.15,
-      metalness: 0.25,
-      transparent: true,
-      opacity: palette.knotOpacity,
-    })
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat)
-    sculptureGroup.add(knotMesh)
-
-    const haloGeo = new THREE.IcosahedronGeometry(3.8, 1)
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: palette.wireColor,
-      wireframe: true,
-      transparent: true,
-      opacity: palette.wireOpacity,
-    })
-    const haloMesh = new THREE.Mesh(haloGeo, haloMat)
-    sculptureGroup.add(haloMesh)
 
     // Interactive 3D Constellation Network (Nodes + Dynamic LineSegments)
     const nodeCount = 52
@@ -320,11 +285,6 @@ export function Public3DBackground() {
       bgMat.uniforms.uRibbon2.value.set(...palette.ribbon2)
       bgMat.uniforms.uRibbon3.value.set(...palette.ribbon3)
       bgMat.uniforms.uIntensity.value = palette.intensity
-      knotMat.color.setHex(palette.knotColor)
-      knotMat.emissive.setHex(palette.knotEmissive)
-      knotMat.opacity = palette.knotOpacity
-      haloMat.color.setHex(palette.wireColor)
-      haloMat.opacity = palette.wireOpacity
       nodeMat.color.setHex(palette.nodeColor)
       nodeMat.opacity = palette.nodeOpacity
       lineMat.color.setHex(palette.lineColor)
@@ -347,14 +307,6 @@ export function Public3DBackground() {
       bgMat.uniforms.uTime.value = t
       bgMat.uniforms.uMouse.value.set(motionState.mouseX, motionState.mouseY)
       bgMat.uniforms.uScroll.value = motionState.scrollProgress
-
-      // Sculptural 3D knot + halo scroll & pointer choreography
-      knotMesh.rotation.x = t * 0.22 + motionState.scrollProgress * 2.1
-      knotMesh.rotation.y = t * 0.28 + motionState.mouseX * 0.45
-      haloMesh.rotation.y = -t * 0.14
-      haloMesh.rotation.z = t * 0.1
-      sculptureGroup.position.x = 3.4 - motionState.scrollProgress * 6.8 + motionState.mouseX * 0.45
-      sculptureGroup.position.y = Math.sin(t * 0.55) * 0.5 - motionState.mouseY * 0.35
 
       // Update 3D constellation nodes + interactive cursor attraction
       if (!prefersReduced) {
@@ -429,10 +381,6 @@ export function Public3DBackground() {
       gsap.killTweensOf(motionState)
       bgQuadGeo.dispose()
       bgMat.dispose()
-      knotGeo.dispose()
-      knotMat.dispose()
-      haloGeo.dispose()
-      haloMat.dispose()
       nodeGeo.dispose()
       nodeMat.dispose()
       nodeTex?.dispose()
