@@ -9,6 +9,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, Check, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, Loader2, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from '@/components/solar-icons'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
+import { DashboardTabEnhancer } from '@/components/dashboard/dashboard-tab-enhancer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { WorkspaceGate } from '@/components/workspace-gate'
 import { CreateWorkspaceModal } from '@/components/create-workspace-modal'
@@ -412,6 +413,7 @@ export function DashboardApp({ route }: { route: string }) {
   }
 
   return <div className="dashboard-layout">
+    <DashboardTabEnhancer route={route} />
     {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
     <aside className={`dashboard-sidebar ${collapsed ? 'sidebar-collapsed' : ''} ${mobileOpen ? 'sidebar-mobile-open' : ''}`} aria-label="Workspace navigation">
       <div className="sidebar-brand-row">

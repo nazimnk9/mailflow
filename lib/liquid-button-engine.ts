@@ -3,7 +3,14 @@
 import * as THREE from 'three'
 import gsap from 'gsap'
 
-export type LiquidVariant = 'primary' | 'secondary' | 'danger' | 'white' | 'outline' | 'ghost'
+export type LiquidVariant =
+  | 'primary'
+  | 'secondary'
+  | 'danger'
+  | 'danger-icon'
+  | 'white'
+  | 'outline'
+  | 'ghost'
 
 interface LiquidPalette {
   c1: [number, number, number]
@@ -15,6 +22,22 @@ interface LiquidPalette {
 
 function getPalette(variant: LiquidVariant, isDark: boolean): LiquidPalette {
   switch (variant) {
+    case 'danger-icon':
+      return isDark
+        ? {
+            c1: [0.24, 0.06, 0.09],
+            c2: [0.5, 0.12, 0.18],
+            accent: [0.72, 0.18, 0.26],
+            glow: [0.98, 0.48, 0.54],
+            alpha: 0.84,
+          }
+        : {
+            c1: [1.0, 0.94, 0.95],
+            c2: [0.99, 0.8, 0.84],
+            accent: [0.98, 0.62, 0.7],
+            glow: [1.0, 0.9, 0.92],
+            alpha: 0.84,
+          }
     case 'danger':
       return isDark
         ? {
@@ -234,6 +257,7 @@ function getSharedEngine(): SharedEngine | null {
 
 interface ButtonState {
   isHovered: boolean
+  isPinned: boolean
   hover: number
   clickWave: number
   mouseX: number
@@ -250,9 +274,25 @@ export function detectLiquidVariant(el: HTMLElement): LiquidVariant {
   const dataVariant = el.getAttribute('data-liquid-variant') as LiquidVariant | null
   if (dataVariant) return dataVariant
   const cls = el.className || ''
+  if (
+    cls.includes('button-danger-icon') ||
+    cls.includes('icon-btn-danger') ||
+    cls.includes('row-action-icon-danger') ||
+    (cls.includes('icon-action-btn') && cls.includes('danger'))
+  ) {
+    return 'danger-icon'
+  }
   if (cls.includes('button-danger') || cls.includes('bg-destructive')) return 'danger'
   if (cls.includes('button-white')) return 'white'
-  if (cls.includes('button-secondary') || cls.includes('border-border')) return 'secondary'
+  if (
+    cls.includes('button-secondary') ||
+    cls.includes('border-border') ||
+    cls.includes('settings-edit-icon-btn') ||
+    cls.includes('row-action-icon') ||
+    cls.includes('icon-action-btn')
+  ) {
+    return 'secondary'
+  }
   if (cls.includes('button-primary') || cls.includes('bg-primary')) return 'primary'
   return 'secondary'
 }
@@ -274,23 +314,51 @@ function prefersReducedMotion(): boolean {
 }
 
 function startRenderLoop(el: HTMLElement, state: ButtonState) {
-  if (state.rafId !== null || prefersReducedMotion()) return
+  if (prefersReducedMotion()) return
+  if (state.rafId !== null) {
+    ensureCanvas(el)
+    return
+  }
   const engine = getSharedEngine()
   if (!engine) return
 
-  const targetCanvas = ensureCanvas(el)
-  const ctx = targetCanvas.getContext('2d')
+  let targetCanvas = ensureCanvas(el)
+  let ctx = targetCanvas.getContext('2d')
   if (!ctx) return
 
   const renderFrame = (now: number) => {
     if (!el.isConnected) {
+      state.isHovered = false
+      state.rafId = null
+      return
+    }
+
+    if (!targetCanvas.isConnected) {
+      targetCanvas = ensureCanvas(el)
+      const nextCtx = targetCanvas.getContext('2d')
+      if (!nextCtx) {
+        state.rafId = null
+        return
+      }
+      ctx = nextCtx
+    }
+    if (!ctx) {
       state.rafId = null
       return
     }
 
     const rect = el.getBoundingClientRect()
-    const w = Math.max(1, Math.round(rect.width))
-    const h = Math.max(1, Math.round(rect.height))
+    const w = Math.round(rect.width)
+    const h = Math.round(rect.height)
+    if (w < 2 || h < 2) {
+      if (state.isHovered || state.hover > 0.01 || state.clickWave < 0.99) {
+        state.rafId = window.requestAnimationFrame(renderFrame)
+      } else {
+        state.rafId = null
+      }
+      return
+    }
+
     if (targetCanvas.width !== w || targetCanvas.height !== h) {
       targetCanvas.width = w
       targetCanvas.height = h
@@ -314,7 +382,7 @@ function startRenderLoop(el: HTMLElement, state: ButtonState) {
     ctx.clearRect(0, 0, w, h)
     ctx.drawImage(engine.canvas, 0, 0, w, h)
 
-    if (state.isHovered || state.hover > 0.01 || state.clickWave < 0.99) {
+    if (state.isPinned || state.isHovered || state.hover > 0.01 || state.clickWave < 0.99) {
       state.rafId = window.requestAnimationFrame(renderFrame)
     } else {
       ctx.clearRect(0, 0, w, h)
@@ -330,6 +398,7 @@ function getOrCreateState(el: HTMLElement): ButtonState {
   if (!state) {
     state = {
       isHovered: false,
+      isPinned: false,
       hover: 0,
       clickWave: 1,
       mouseX: 0.5,
@@ -344,6 +413,29 @@ function getOrCreateState(el: HTMLElement): ButtonState {
     state.variant = detectLiquidVariant(el)
   }
   return state
+}
+
+export function setLiquidPinned(el: HTMLElement, pinned: boolean) {
+  const state = getOrCreateState(el)
+  state.variant = detectLiquidVariant(el)
+  if (state.isPinned === pinned) return
+  state.isPinned = pinned
+  gsap.killTweensOf(state)
+  if (pinned) {
+    state.hover = Math.max(state.hover, 0.45)
+    gsap.to(state, {
+      hover: state.isHovered ? 1 : 0.72,
+      duration: 0.35,
+      ease: 'power2.out',
+    })
+    startRenderLoop(el, state)
+  } else {
+    gsap.to(state, {
+      hover: state.isHovered ? 1 : 0,
+      duration: 0.25,
+      ease: 'power2.out',
+    })
+  }
 }
 
 export function onLiquidPointerEnter(el: HTMLElement, clientX: number, clientY: number) {
@@ -378,8 +470,9 @@ export function onLiquidPointerEnter(el: HTMLElement, clientX: number, clientY: 
 }
 
 export function onLiquidPointerMove(el: HTMLElement, clientX: number, clientY: number) {
+  if ((el as HTMLButtonElement).disabled || el.getAttribute('aria-disabled') === 'true') return
   const state = activeStates.get(el)
-  if (!state || !state.isHovered) {
+  if (!state || !state.isHovered || state.rafId === null) {
     onLiquidPointerEnter(el, clientX, clientY)
     return
   }
@@ -414,7 +507,7 @@ export function onLiquidPointerLeave(el: HTMLElement) {
     state.isHovered = false
     gsap.killTweensOf(state)
     gsap.to(state, {
-      hover: 0,
+      hover: state.isPinned ? 0.72 : 0,
       duration: 0.35,
       ease: 'power2.out',
     })

@@ -496,18 +496,18 @@ export function DomainsManagement({
                     </p>
                   </div>
 
-                  {domain.is_verified ? (
-                    <span className="domain-badge-verified">
-                      <CheckCircle2 size={13} /> Verified
-                    </span>
-                  ) : (
-                    <span className="domain-badge-pending">
-                      <Clock size={13} /> Pending DNS
-                    </span>
-                  )}
-
-                  {/* Actions Buttons */}
+                  {/* Status + Actions aligned right */}
                   <div className="domain-item-actions">
+                    {domain.is_verified ? (
+                      <span className="domain-badge-verified">
+                        <CheckCircle2 size={13} /> Verified
+                      </span>
+                    ) : (
+                      <span className="domain-badge-pending">
+                        <Clock size={13} /> Pending DNS
+                      </span>
+                    )}
+
                     <button
                       type="button"
                       className={`button ${isInspecting ? 'button-primary' : 'button-secondary'}`}

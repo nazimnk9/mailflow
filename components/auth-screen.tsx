@@ -367,7 +367,7 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
   return (
     <main className="auth-layout">
       <section className="auth-brand-panel">
-        <BrandMark productLabel="Email Cloud" variant={mode === 'login' ? 'dark' : 'default'} />
+        <BrandMark productLabel="Email Cloud" variant="dark" />
         <div className="auth-brand-content">
           <div className="auth-orb auth-orb-one" />
           <div className="auth-orb auth-orb-two" />
