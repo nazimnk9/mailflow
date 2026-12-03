@@ -96,34 +96,36 @@ function createNodeTexture(): THREE.CanvasTexture | null {
 function getScenePalette(isDark: boolean) {
   return isDark
     ? {
-        base: [0.028, 0.045, 0.095] as [number, number, number],
-        ribbon1: [0.03, 0.3, 0.56] as [number, number, number],
-        ribbon2: [0.24, 0.14, 0.52] as [number, number, number],
-        ribbon3: [0.05, 0.56, 0.76] as [number, number, number],
-        intensity: 0.78,
+        base: [0.035, 0.05, 0.095] as [number, number, number],
+        ribbon1: [0.04, 0.18, 0.34] as [number, number, number],
+        ribbon2: [0.14, 0.11, 0.32] as [number, number, number],
+        ribbon3: [0.05, 0.3, 0.46] as [number, number, number],
+        intensity: 0.22,
         knotColor: 0x38bdf8,
         knotEmissive: 0x4f46e5,
-        knotOpacity: 0.34,
+        knotOpacity: 0.07,
         wireColor: 0x818cf8,
-        wireOpacity: 0.22,
+        wireOpacity: 0.045,
         nodeColor: 0x7dd3fc,
+        nodeOpacity: 0.22,
         lineColor: 0x38bdf8,
-        lineOpacity: 0.24,
+        lineOpacity: 0.05,
       }
     : {
-        base: [0.968, 0.984, 1.0] as [number, number, number],
-        ribbon1: [0.74, 0.9, 1.0] as [number, number, number],
-        ribbon2: [0.83, 0.85, 1.0] as [number, number, number],
-        ribbon3: [0.64, 0.88, 0.99] as [number, number, number],
-        intensity: 0.85,
+        base: [0.992, 0.996, 1.0] as [number, number, number],
+        ribbon1: [0.93, 0.97, 1.0] as [number, number, number],
+        ribbon2: [0.94, 0.95, 1.0] as [number, number, number],
+        ribbon3: [0.9, 0.96, 1.0] as [number, number, number],
+        intensity: 0.24,
         knotColor: 0x0ea5e9,
         knotEmissive: 0x4f46e5,
-        knotOpacity: 0.22,
+        knotOpacity: 0.05,
         wireColor: 0x6366f1,
-        wireOpacity: 0.16,
+        wireOpacity: 0.035,
         nodeColor: 0x0284c7,
+        nodeOpacity: 0.18,
         lineColor: 0x0ea5e9,
-        lineOpacity: 0.2,
+        lineOpacity: 0.045,
       }
 }
 
@@ -249,10 +251,10 @@ export function Public3DBackground() {
     const nodeTex = createNodeTexture()
     const nodeMat = new THREE.PointsMaterial({
       color: palette.nodeColor,
-      size: 0.32,
+      size: 0.26,
       map: nodeTex ?? undefined,
       transparent: true,
-      opacity: 0.85,
+      opacity: palette.nodeOpacity,
       depthWrite: false,
     })
     const nodesPoints = new THREE.Points(nodeGeo, nodeMat)
@@ -324,6 +326,7 @@ export function Public3DBackground() {
       haloMat.color.setHex(palette.wireColor)
       haloMat.opacity = palette.wireOpacity
       nodeMat.color.setHex(palette.nodeColor)
+      nodeMat.opacity = palette.nodeOpacity
       lineMat.color.setHex(palette.lineColor)
       lineMat.opacity = palette.lineOpacity
     })

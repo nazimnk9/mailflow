@@ -5,6 +5,7 @@ import { QueryProvider } from '@/components/providers/query-provider'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { LiquidButtonEnhancer } from '@/components/ui/liquid-button'
 import { Public3DBackground } from '@/components/marketing/public-3d-background'
+import { AnimatedScrollbar } from '@/components/ui/animated-scrollbar'
 import './globals.css'
 
 const inter = Inter({
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
           <QueryProvider>
+            <AnimatedScrollbar />
             <Public3DBackground />
             <LiquidButtonEnhancer />
             {children}

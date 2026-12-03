@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import * as THREE from 'three'
@@ -95,79 +95,98 @@ function NavDropdown3DOrb({ kind }: { kind: 'products' | 'resources' }) {
     const container = mountRef.current
     if (!container) return
 
-    let renderer: THREE.WebGLRenderer | null = null
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'low-power',
-      })
-    } catch {
-      return
-    }
-
-    const w = 130
-    const h = 110
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(w, h)
-    renderer.domElement.style.width = '100%'
-    renderer.domElement.style.height = '100%'
-    container.innerHTML = ''
-    container.appendChild(renderer.domElement)
-
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 30)
-    camera.position.set(0, 0, 3.6)
-
-    const isDark = document.documentElement.classList.contains('dark')
-    const ambient = new THREE.AmbientLight(isDark ? 0x93c5fd : 0xe0f2fe, 1.3)
-    const point = new THREE.PointLight(0x38bdf8, 4, 12)
-    point.position.set(2, 2, 3)
-    scene.add(ambient, point)
-
-    const geo =
-      kind === 'products'
-        ? new THREE.IcosahedronGeometry(0.95, 1)
-        : new THREE.OctahedronGeometry(0.95, 1)
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: kind === 'products' ? 0x0ea5e9 : 0x6366f1,
-      emissive: kind === 'products' ? 0x0284c7 : 0x4338ca,
-      emissiveIntensity: 0.4,
-      roughness: 0.18,
-      metalness: 0.2,
-      flatShading: true,
-    })
-    const mesh = new THREE.Mesh(geo, mat)
-    scene.add(mesh)
-
-    const ringGeo = new THREE.TorusGeometry(1.32, 0.024, 12, 64)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: isDark ? 0x7dd3fc : 0x0284c7,
-      transparent: true,
-      opacity: 0.65,
-    })
-    const ring = new THREE.Mesh(ringGeo, ringMat)
-    ring.rotation.set(1.1, 0.35, 0)
-    scene.add(ring)
-
+    let disposed = false
     let raf = 0
-    const clock = new THREE.Clock()
-    const tick = () => {
-      raf = window.requestAnimationFrame(tick)
-      const t = clock.getElapsedTime()
-      mesh.rotation.y = t * 0.85
-      mesh.rotation.x = Math.sin(t * 0.6) * 0.25
-      ring.rotation.z = t * 0.7
-      renderer?.render(scene, camera)
-    }
-    tick()
+    let renderer: THREE.WebGLRenderer | null = null
+    let geo: THREE.BufferGeometry | null = null
+    let mat: THREE.Material | null = null
+    let ringGeo: THREE.BufferGeometry | null = null
+    let ringMat: THREE.Material | null = null
+
+    // Defer WebGL initialization slightly so the dropdown open animation runs at locked 60fps
+    const startTimer = window.setTimeout(() => {
+      if (disposed || !container.isConnected) return
+
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'low-power',
+        })
+      } catch {
+        return
+      }
+
+      const w = 130
+      const h = 110
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      renderer.setSize(w, h)
+      renderer.domElement.style.width = '100%'
+      renderer.domElement.style.height = '100%'
+      renderer.domElement.style.opacity = '0'
+      renderer.domElement.style.transition = 'opacity 0.28s ease'
+      container.innerHTML = ''
+      container.appendChild(renderer.domElement)
+
+      const scene = new THREE.Scene()
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 30)
+      camera.position.set(0, 0, 3.6)
+
+      const isDark = document.documentElement.classList.contains('dark')
+      const ambient = new THREE.AmbientLight(isDark ? 0x93c5fd : 0xe0f2fe, 1.3)
+      const point = new THREE.PointLight(0x38bdf8, 4, 12)
+      point.position.set(2, 2, 3)
+      scene.add(ambient, point)
+
+      geo =
+        kind === 'products'
+          ? new THREE.IcosahedronGeometry(0.95, 1)
+          : new THREE.OctahedronGeometry(0.95, 1)
+      mat = new THREE.MeshStandardMaterial({
+        color: kind === 'products' ? 0x0ea5e9 : 0x6366f1,
+        emissive: kind === 'products' ? 0x0284c7 : 0x4338ca,
+        emissiveIntensity: 0.42,
+        roughness: 0.22,
+        metalness: 0.18,
+        flatShading: true,
+      })
+      const mesh = new THREE.Mesh(geo, mat)
+      scene.add(mesh)
+
+      ringGeo = new THREE.TorusGeometry(1.32, 0.024, 12, 64)
+      ringMat = new THREE.MeshBasicMaterial({
+        color: isDark ? 0x7dd3fc : 0x0284c7,
+        transparent: true,
+        opacity: 0.65,
+      })
+      const ring = new THREE.Mesh(ringGeo, ringMat)
+      ring.rotation.set(1.1, 0.35, 0)
+      scene.add(ring)
+
+      const clock = new THREE.Clock()
+      const tick = () => {
+        if (disposed) return
+        raf = window.requestAnimationFrame(tick)
+        const t = clock.getElapsedTime()
+        mesh.rotation.y = t * 0.85
+        mesh.rotation.x = Math.sin(t * 0.6) * 0.25
+        ring.rotation.z = t * 0.7
+        renderer?.render(scene, camera)
+      }
+      tick()
+      window.requestAnimationFrame(() => {
+        if (renderer && !disposed) renderer.domElement.style.opacity = '1'
+      })
+    }, 180)
 
     return () => {
+      disposed = true
+      window.clearTimeout(startTimer)
       window.cancelAnimationFrame(raf)
-      geo.dispose()
-      mat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
+      geo?.dispose()
+      mat?.dispose()
+      ringGeo?.dispose()
+      ringMat?.dispose()
       renderer?.dispose()
     }
   }, [kind])
@@ -187,7 +206,7 @@ export function NavMegaMenu({
   const menuRef = useRef<HTMLDivElement | null>(null)
   const items = kind === 'products' ? PRODUCT_ITEMS : RESOURCE_ITEMS
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = menuRef.current
     if (!el) return
     const prefersReduced =
@@ -198,40 +217,37 @@ export function NavMegaMenu({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { y: -12, scale: 0.96, opacity: 0, rotateX: -6, transformPerspective: 900 },
+        { y: -10, opacity: 0 },
         {
           y: 0,
-          scale: 1,
           opacity: 1,
-          rotateX: 0,
-          duration: 0.26,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          duration: 0.24,
+          ease: 'power2.out',
+          force3D: true,
         }
       )
       gsap.fromTo(
         '.nav-mega-item',
-        { x: -12, y: 8, opacity: 0 },
+        { y: 6, opacity: 0 },
         {
-          x: 0,
           y: 0,
           opacity: 1,
-          duration: 0.26,
-          stagger: 0.035,
+          duration: 0.22,
+          stagger: 0.02,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          force3D: true,
         }
       )
       gsap.fromTo(
         '.nav-mega-spotlight',
-        { x: 16, opacity: 0 },
+        { y: 6, opacity: 0 },
         {
-          x: 0,
+          y: 0,
           opacity: 1,
-          duration: 0.3,
-          delay: 0.06,
+          duration: 0.24,
+          delay: 0.03,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          force3D: true,
         }
       )
     }, el)

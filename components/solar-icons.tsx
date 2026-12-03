@@ -82,7 +82,37 @@ export const CircleHelp = createSolarIcon('question-circle-linear')
 export const Clock = createSolarIcon('clock-circle-linear')
 export const Clock3 = createSolarIcon('clock-circle-linear')
 export const Code = createSolarIcon('code-linear')
-export const Code2 = createSolarIcon('code-2-linear')
+export function Code2({
+  size = 18,
+  color,
+  fill,
+  strokeWidth = 2,
+  className,
+  style,
+  'aria-hidden': ariaHidden,
+  'aria-label': ariaLabel,
+}: SolarIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color ?? fill ?? 'currentColor'}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={{ flexShrink: 0, ...style }}
+      aria-hidden={ariaHidden}
+      aria-label={ariaLabel}
+    >
+      <polyline points="8 7 3 12 8 17" />
+      <polyline points="16 7 21 12 16 17" />
+      <line x1="13.5" y1="5" x2="10.5" y2="19" />
+    </svg>
+  )
+}
 export const Columns2 = createSolarIcon('slider-vertical-linear')
 export const Columns3 = createSolarIcon('slider-vertical-minimalistic-linear')
 export const ContactRound = createSolarIcon('user-id-linear')

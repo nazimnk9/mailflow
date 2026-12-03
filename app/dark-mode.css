@@ -9557,7 +9557,7 @@ canvas.liquid-btn-canvas {
   pointer-events: none;
   z-index: -1;
   border-radius: inherit;
-  opacity: 0.95;
+  opacity: 0.56 !important;
 }
 
 /* Light Mode Water-Liquid Variants */
@@ -11088,11 +11088,13 @@ html.dark .cpaas-arch-step-card.is-active {
   width: min(700px, calc(100vw - 40px)) !important;
   padding: 16px !important;
   border-radius: 20px !important;
-  background: rgba(255, 255, 255, 0.98) !important;
+  background: rgba(255, 255, 255, 0.99) !important;
   border: 1px solid #e2e8f0 !important;
   box-shadow: 0 28px 64px -18px rgba(15, 23, 42, 0.22) !important;
-  backdrop-filter: blur(16px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   animation: none !important;
+  will-change: transform, opacity;
 }
 
 .nav-dropdown.nav-mega-resources {
@@ -12397,4 +12399,233 @@ html.dark .auth-form-panel {
 html.dark .auth-brand-panel {
   background: linear-gradient(150deg, rgba(7, 26, 55, 0.78) 5%, rgba(13, 52, 113, 0.62) 61%, rgba(14, 101, 214, 0.48)) !important;
   backdrop-filter: blur(8px);
+}
+
+/* ============================================================================
+   GLOBAL INTERACTIVE ANIMATED SCROLLBAR (Light & Dark Mode)
+   ============================================================================ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 165, 233, 0.65) rgba(226, 232, 240, 0.35);
+}
+
+html.dark * {
+  scrollbar-color: rgba(56, 189, 248, 0.62) rgba(15, 23, 42, 0.45);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.42);
+  border-radius: 999px;
+}
+
+html.dark *::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.72) 0%, rgba(37, 99, 235, 0.78) 55%, rgba(99, 102, 241, 0.75) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+html.dark *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.68) 0%, rgba(59, 130, 246, 0.75) 55%, rgba(129, 140, 248, 0.72) 100%);
+  border: 1.5px solid rgba(15, 23, 42, 0.75);
+}
+
+html.is-scrolling *::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 50%, #6366f1 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.55);
+}
+
+html.dark.is-scrolling *::-webkit-scrollbar-thumb,
+html.dark *::-webkit-scrollbar-thumb:hover,
+html.dark *::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #22d3ee 0%, #3b82f6 50%, #818cf8 100%);
+  border-color: rgba(186, 230, 253, 0.65);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.section-tabs {
+  scrollbar-width: none !important;
+}
+
+.section-tabs::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* ============================================================================
+   SUBTLE CLEAN GRADIENT SYSTEM (Replaces WebGL Liquid Canvas Overlay)
+   ============================================================================ */
+canvas.liquid-btn-canvas {
+  display: none !important;
+}
+
+.button-primary,
+.liquid-btn-primary,
+.section-tabs > a.active,
+.section-tabs > button.active,
+.settings-nav > button.active,
+.theme-segmented-btn.is-active,
+.dashboard-sidebar .sidebar-link.sidebar-link-active {
+  background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.42) !important;
+}
+
+html.dark .button-primary,
+html.dark .liquid-btn-primary,
+html.dark .section-tabs > a.active,
+html.dark .section-tabs > button.active,
+html.dark .settings-nav > button.active,
+html.dark .theme-segmented-btn.is-active,
+html.dark .dashboard-sidebar .sidebar-link.sidebar-link-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(14, 165, 233, 0.85) 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(125, 211, 252, 0.35) !important;
+  box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.35) !important;
+}
+
+.button-secondary,
+.liquid-btn-secondary,
+.liquid-btn-outline,
+.domain-health-link {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.9) 100%) !important;
+  color: #0f2942 !important;
+  border: 1px solid rgba(148, 197, 245, 0.55) !important;
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+.button-secondary:hover,
+.liquid-btn-secondary:hover,
+.liquid-btn-outline:hover,
+.domain-health-link:hover,
+.section-tabs > a:not(.active):hover,
+.section-tabs > button:not(.active):hover,
+.settings-nav > button:not(.active):hover,
+.theme-segmented-btn:not(.is-active):hover,
+.dashboard-sidebar .sidebar-link:not(.sidebar-link-active):hover,
+.profile-popover-item:not(.profile-signout-item):hover {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(224, 242, 254, 0.88) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  color: #0369a1 !important;
+}
+
+html.dark .button-secondary,
+html.dark .liquid-btn-secondary,
+html.dark .liquid-btn-outline,
+html.dark .domain-item-actions .button-secondary,
+html.dark .domain-health-link {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+html.dark .button-secondary:hover,
+html.dark .liquid-btn-secondary:hover,
+html.dark .liquid-btn-outline:hover,
+html.dark .domain-item-actions .button-secondary:hover,
+html.dark .domain-health-link:hover,
+html.dark .section-tabs > a:not(.active):hover,
+html.dark .section-tabs > button:not(.active):hover,
+html.dark .settings-nav > button:not(.active):hover,
+html.dark .theme-segmented-btn:not(.is-active):hover,
+html.dark .dashboard-sidebar .sidebar-link:not(.sidebar-link-active):hover,
+html.dark .profile-popover-item:not(.profile-signout-item):hover {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.36) 0%, rgba(14, 116, 144, 0.28) 100%) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.button-danger,
+.liquid-btn-danger {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  color: #ffffff !important;
+}
+
+.button-danger-icon,
+.profile-signout-item:hover {
+  background: linear-gradient(165deg, rgba(255, 241, 242, 0.95) 0%, rgba(254, 226, 226, 0.9) 100%) !important;
+  color: #dc2626 !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+html.dark .button-danger-icon,
+html.dark .profile-signout-item:hover {
+  background: linear-gradient(165deg, rgba(127, 29, 29, 0.38) 0%, rgba(69, 10, 10, 0.52) 100%) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+}
+
+/* Fix BUILT FOR DEVELOPERS (.infra-card) header & code window layout */
+.infra-card {
+  width: min(100%, 500px) !important;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.infra-card-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.infra-card-head > .code-lang-tabs {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px !important;
+}
+
+.infra-card .code-window {
+  overflow-x: auto;
+}
+
+.infra-card .code-line {
+  white-space: nowrap;
+}
+
+.infra-orb {
+  background: radial-gradient(circle, rgba(224, 242, 254, 0.35), transparent 70%) !important;
+  border-color: rgba(148, 197, 245, 0.35) !important;
+}
+
+html.dark .infra-orb {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12), transparent 70%) !important;
+  border-color: rgba(56, 189, 248, 0.2) !important;
+}
+
+.infra-card-head > .code-badge {
+  display: grid !important;
+  place-items: center !important;
+  flex-direction: row !important;
+  width: 36px !important;
+  height: 36px !important;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: #7c3aed !important;
+}
+
+html.dark .infra-card-head > .code-badge {
+  background: rgba(139, 92, 246, 0.2) !important;
+  border-color: rgba(167, 139, 250, 0.35);
+  color: #c4b5fd !important;
 }

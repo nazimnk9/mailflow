@@ -62,9 +62,9 @@ export function DashboardSidebarEnhancer({ route }: { route: string }) {
 
     const getColors = (isDark: boolean) => ({
       particle: isDark ? 0x38bdf8 : 0x0ea5e9,
-      particleOpacity: isDark ? 0.55 : 0.34,
+      particleOpacity: isDark ? 0.14 : 0.08,
       ring: isDark ? 0x818cf8 : 0x3b82f6,
-      ringOpacity: isDark ? 0.24 : 0.15,
+      ringOpacity: isDark ? 0.05 : 0.03,
     })
 
     let cols = getColors(document.documentElement.classList.contains('dark'))

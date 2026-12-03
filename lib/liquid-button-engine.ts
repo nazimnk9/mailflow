@@ -29,96 +29,96 @@ function getPalette(variant: LiquidVariant, isDark: boolean): LiquidPalette {
             c2: [0.5, 0.12, 0.18],
             accent: [0.72, 0.18, 0.26],
             glow: [0.98, 0.48, 0.54],
-            alpha: 0.84,
+            alpha: 0.48,
           }
         : {
             c1: [1.0, 0.94, 0.95],
-            c2: [0.99, 0.8, 0.84],
-            accent: [0.98, 0.62, 0.7],
+            c2: [0.99, 0.82, 0.86],
+            accent: [0.98, 0.66, 0.72],
             glow: [1.0, 0.9, 0.92],
-            alpha: 0.84,
+            alpha: 0.46,
           }
     case 'danger':
       return isDark
         ? {
             c1: [0.62, 0.07, 0.14],
-            c2: [0.95, 0.25, 0.36],
-            accent: [1.0, 0.38, 0.48],
-            glow: [1.0, 0.68, 0.72],
-            alpha: 0.9,
+            c2: [0.92, 0.24, 0.34],
+            accent: [0.98, 0.36, 0.46],
+            glow: [1.0, 0.66, 0.7],
+            alpha: 0.6,
           }
         : {
             c1: [0.68, 0.08, 0.14],
-            c2: [0.96, 0.26, 0.32],
-            accent: [1.0, 0.42, 0.45],
-            glow: [1.0, 0.78, 0.8],
-            alpha: 0.88,
+            c2: [0.94, 0.26, 0.32],
+            accent: [0.98, 0.4, 0.44],
+            glow: [1.0, 0.76, 0.78],
+            alpha: 0.58,
           }
     case 'secondary':
     case 'outline':
       return isDark
         ? {
-            c1: [0.08, 0.15, 0.28],
-            c2: [0.14, 0.46, 0.86],
-            accent: [0.34, 0.42, 0.96],
-            glow: [0.42, 0.84, 1.0],
-            alpha: 0.88,
+            c1: [0.1, 0.18, 0.34],
+            c2: [0.16, 0.46, 0.84],
+            accent: [0.34, 0.44, 0.94],
+            glow: [0.42, 0.82, 1.0],
+            alpha: 0.54,
           }
         : {
-            c1: [0.89, 0.95, 1.0],
-            c2: [0.36, 0.82, 0.98],
-            accent: [0.38, 0.48, 0.98],
-            glow: [0.16, 0.86, 0.95],
-            alpha: 0.88,
+            c1: [0.91, 0.96, 1.0],
+            c2: [0.54, 0.85, 0.98],
+            accent: [0.5, 0.62, 0.98],
+            glow: [0.28, 0.86, 0.96],
+            alpha: 0.52,
           }
     case 'white':
       return isDark
         ? {
-            c1: [0.1, 0.2, 0.38],
-            c2: [0.18, 0.52, 0.94],
-            accent: [0.38, 0.48, 0.98],
-            glow: [0.55, 0.88, 1.0],
-            alpha: 0.88,
+            c1: [0.12, 0.22, 0.4],
+            c2: [0.2, 0.52, 0.92],
+            accent: [0.38, 0.48, 0.96],
+            glow: [0.55, 0.86, 1.0],
+            alpha: 0.52,
           }
         : {
-            c1: [0.93, 0.97, 1.0],
-            c2: [0.42, 0.84, 0.99],
-            accent: [0.4, 0.46, 0.98],
-            glow: [0.18, 0.88, 0.96],
-            alpha: 0.88,
+            c1: [0.94, 0.98, 1.0],
+            c2: [0.58, 0.87, 0.99],
+            accent: [0.52, 0.6, 0.98],
+            glow: [0.3, 0.88, 0.96],
+            alpha: 0.5,
           }
     case 'ghost':
       return isDark
         ? {
-            c1: [0.08, 0.16, 0.3],
-            c2: [0.18, 0.48, 0.9],
-            accent: [0.38, 0.45, 0.96],
-            glow: [0.48, 0.84, 1.0],
-            alpha: 0.72,
+            c1: [0.1, 0.18, 0.32],
+            c2: [0.2, 0.48, 0.88],
+            accent: [0.38, 0.46, 0.94],
+            glow: [0.48, 0.82, 1.0],
+            alpha: 0.42,
           }
         : {
-            c1: [0.9, 0.96, 1.0],
-            c2: [0.4, 0.84, 0.98],
-            accent: [0.42, 0.52, 0.98],
-            glow: [0.2, 0.88, 0.96],
-            alpha: 0.78,
+            c1: [0.92, 0.97, 1.0],
+            c2: [0.56, 0.86, 0.98],
+            accent: [0.54, 0.64, 0.98],
+            glow: [0.32, 0.88, 0.96],
+            alpha: 0.44,
           }
     case 'primary':
     default:
       return isDark
         ? {
-            c1: [0.03, 0.3, 0.78],
-            c2: [0.06, 0.68, 0.96],
-            accent: [0.32, 0.46, 1.0],
-            glow: [0.62, 0.92, 1.0],
-            alpha: 0.92,
+            c1: [0.03, 0.32, 0.78],
+            c2: [0.06, 0.64, 0.94],
+            accent: [0.3, 0.46, 0.98],
+            glow: [0.6, 0.9, 1.0],
+            alpha: 0.62,
           }
         : {
-            c1: [0.04, 0.28, 0.82],
-            c2: [0.04, 0.66, 0.95],
-            accent: [0.34, 0.44, 0.98],
-            glow: [0.66, 0.94, 1.0],
-            alpha: 0.92,
+            c1: [0.04, 0.3, 0.82],
+            c2: [0.04, 0.62, 0.92],
+            accent: [0.32, 0.44, 0.96],
+            glow: [0.64, 0.92, 1.0],
+            alpha: 0.62,
           }
   }
 }
@@ -185,9 +185,9 @@ const FRAGMENT_SHADER = `
     float accentBand = clamp(sin(uv.x * 5.0 - uv.y * 4.0 + t * 1.1) * 0.5 + 0.5, 0.0, 1.0) * (0.28 + 0.34 * uHover);
     col = mix(col, uAccent, accentBand * (0.35 + pointerAura));
 
-    float specular = pow(clamp(caustic * 0.78 + pointerRipple * 0.72 + pointerAura, 0.0, 1.0), 3.2);
-    col = mix(col, uGlow, clamp(specular * (0.28 + 0.38 * uHover), 0.0, 0.68));
-    col = mix(col, uGlow, clamp(shockRing * 0.62, 0.0, 0.72));
+    float specular = pow(clamp(caustic * 0.78 + pointerRipple * 0.72 + pointerAura, 0.0, 1.0), 3.4);
+    col = mix(col, uGlow, clamp(specular * (0.18 + 0.24 * uHover), 0.0, 0.45));
+    col = mix(col, uGlow, clamp(shockRing * 0.42, 0.0, 0.5));
 
     // Subtle top liquid meniscus highlight
     float meniscus = smoothstep(0.76, 1.0, uv.y) * 0.14;
@@ -318,84 +318,8 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
 }
 
-function startRenderLoop(el: HTMLElement, state: ButtonState) {
-  if (prefersReducedMotion()) return
-  if (state.rafId !== null) {
-    ensureCanvas(el)
-    return
-  }
-  const engine = getSharedEngine()
-  if (!engine) return
-
-  let targetCanvas = ensureCanvas(el)
-  let ctx = targetCanvas.getContext('2d')
-  if (!ctx) return
-
-  const renderFrame = (now: number) => {
-    if (!el.isConnected) {
-      state.isHovered = false
-      state.rafId = null
-      return
-    }
-
-    if (!targetCanvas.isConnected) {
-      targetCanvas = ensureCanvas(el)
-      const nextCtx = targetCanvas.getContext('2d')
-      if (!nextCtx) {
-        state.rafId = null
-        return
-      }
-      ctx = nextCtx
-    }
-    if (!ctx) {
-      state.rafId = null
-      return
-    }
-
-    const rect = el.getBoundingClientRect()
-    const w = Math.round(rect.width)
-    const h = Math.round(rect.height)
-    if (w < 2 || h < 2) {
-      if (state.isHovered || state.hover > 0.01 || state.clickWave < 0.99) {
-        state.rafId = window.requestAnimationFrame(renderFrame)
-      } else {
-        state.rafId = null
-      }
-      return
-    }
-
-    if (targetCanvas.width !== w || targetCanvas.height !== h) {
-      targetCanvas.width = w
-      targetCanvas.height = h
-    }
-
-    const isDark = document.documentElement.classList.contains('dark')
-    const pal = getPalette(state.variant, isDark)
-    const u = engine.material.uniforms
-    u.uTime.value = now * 0.001
-    u.uMouse.value.set(state.mouseX, 1 - state.mouseY)
-    u.uHover.value = state.hover
-    u.uClickPos.value.set(state.clickX, 1 - state.clickY)
-    u.uClickWave.value = state.clickWave
-    u.uColor1.value.set(pal.c1[0], pal.c1[1], pal.c1[2])
-    u.uColor2.value.set(pal.c2[0], pal.c2[1], pal.c2[2])
-    u.uAccent.value.set(pal.accent[0], pal.accent[1], pal.accent[2])
-    u.uGlow.value.set(pal.glow[0], pal.glow[1], pal.glow[2])
-    u.uAlpha.value = pal.alpha
-
-    engine.renderer.render(engine.scene, engine.camera)
-    ctx.clearRect(0, 0, w, h)
-    ctx.drawImage(engine.canvas, 0, 0, w, h)
-
-    if (state.isPinned || state.isHovered || state.hover > 0.01 || state.clickWave < 0.99) {
-      state.rafId = window.requestAnimationFrame(renderFrame)
-    } else {
-      ctx.clearRect(0, 0, w, h)
-      state.rafId = null
-    }
-  }
-
-  state.rafId = window.requestAnimationFrame(renderFrame)
+function startRenderLoop(_el: HTMLElement, _state: ButtonState) {
+  // Liquid WebGL canvas overlay disabled in favor of clean subtle CSS gradients + GSAP motion
 }
 
 function getOrCreateState(el: HTMLElement): ButtonState {
