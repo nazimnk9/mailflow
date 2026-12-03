@@ -12642,3 +12642,19 @@ html.dark .brand-lockup .brand-logo-light {
 html.dark .brand-lockup .brand-logo-dark {
   display: block;
 }
+
+/* Dark Mode card & border for .final-cta .cta-form matching Light Mode */
+html.dark .final-cta .cta-form {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 14px 34px -14px rgba(14, 165, 233, 0.28) !important;
+}
+
+html.dark .final-cta .cta-form:focus-within {
+  border-color: rgba(56, 189, 248, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 14px 34px -14px rgba(14, 165, 233, 0.34) !important;
+}
+
+html.dark .final-cta .cta-form input::placeholder {
+  color: #94a3b8;
+}
