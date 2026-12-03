@@ -4,7 +4,15 @@ import { useEffect, useRef, useState, type ComponentType } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, CheckCircle2, Sparkles } from '@/components/solar-icons'
+import {
+  ArrowRight,
+  CheckCircle2,
+  LifeBuoy,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  Zap,
+} from '@/components/solar-icons'
 import { SectionAccent3DScene } from '@/components/marketing/three-scenes'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -252,28 +260,36 @@ export function Services3DScrollShowcase({
       {/* Enterprise Trust & Infrastructure Ribbon */}
       <div className="services-infrastructure-ribbon">
         <div className="ribbon-item">
-          <div className="ribbon-icon">⚡</div>
+          <div className="ribbon-icon ribbon-icon-amber">
+            <Zap size={20} />
+          </div>
           <div>
             <strong>99.99% Uptime SLA</strong>
             <p>Enterprise sending reliability</p>
           </div>
         </div>
         <div className="ribbon-item">
-          <div className="ribbon-icon">🛡️</div>
+          <div className="ribbon-icon ribbon-icon-emerald">
+            <ShieldCheck size={20} />
+          </div>
           <div>
             <strong>Automated IP Warmup</strong>
             <p>Safeguards sender reputation</p>
           </div>
         </div>
         <div className="ribbon-item">
-          <div className="ribbon-icon">🔒</div>
+          <div className="ribbon-icon ribbon-icon-indigo">
+            <Lock size={20} />
+          </div>
           <div>
             <strong>GDPR &amp; ISO Compliant</strong>
             <p>Zero data leakage guarantee</p>
           </div>
         </div>
         <div className="ribbon-item">
-          <div className="ribbon-icon">🎧</div>
+          <div className="ribbon-icon ribbon-icon-sky">
+            <LifeBuoy size={20} />
+          </div>
           <div>
             <strong>24/7 Deliverability Postmasters</strong>
             <p>Dedicated engineer support</p>

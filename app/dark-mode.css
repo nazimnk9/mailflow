@@ -12254,3 +12254,135 @@ html.dark [contenteditable='true'] {
   position: relative;
   z-index: 2;
 }
+
+/* Transparent Services Infrastructure Ribbon + Colored Icons & Crisp Light/Dark Text */
+.services-infrastructure-ribbon,
+html.dark .services-infrastructure-ribbon {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+html.dark .services-infrastructure-ribbon {
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+html:not(.dark) .services-infrastructure-ribbon strong {
+  color: #071426 !important;
+}
+
+html:not(.dark) .services-infrastructure-ribbon p {
+  color: #1e293b !important;
+}
+
+html.dark .services-infrastructure-ribbon strong {
+  color: #f8fafc !important;
+}
+
+html.dark .services-infrastructure-ribbon p {
+  color: #cbd5e1 !important;
+}
+
+.services-infrastructure-ribbon .ribbon-icon {
+  border: 1px solid transparent;
+}
+
+.services-infrastructure-ribbon .ribbon-icon-amber {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #d97706;
+}
+
+html.dark .services-infrastructure-ribbon .ribbon-icon-amber {
+  color: #fbbf24;
+}
+
+.services-infrastructure-ribbon .ribbon-icon-emerald {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #059669;
+}
+
+html.dark .services-infrastructure-ribbon .ribbon-icon-emerald {
+  color: #34d399;
+}
+
+.services-infrastructure-ribbon .ribbon-icon-indigo {
+  background: rgba(99, 102, 241, 0.14) !important;
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #4f46e5;
+}
+
+html.dark .services-infrastructure-ribbon .ribbon-icon-indigo {
+  color: #818cf8;
+}
+
+.services-infrastructure-ribbon .ribbon-icon-sky {
+  background: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(14, 165, 233, 0.35);
+  color: #0284c7;
+}
+
+html.dark .services-infrastructure-ribbon .ribbon-icon-sky {
+  color: #38bdf8;
+}
+
+/* Fix right-side card horizontal/vertical clipping in "Integrate in minutes" across all screens */
+.cpaas-split-stage > *,
+.cpaas-story-card,
+.cpaas-ide-card,
+.cpaas-floating-response {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cpaas-ide-card .cpaas-code-pre,
+.cpaas-floating-response .cpaas-response-pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@media (min-width: 961px) {
+  .cpaas-scroll-track {
+    min-height: 200vh;
+  }
+
+  .cpaas-scroll-track .cpaas-stage-wrap {
+    top: 80px;
+    gap: 14px;
+  }
+
+  .cpaas-timeline-bar {
+    padding: 10px 14px;
+  }
+
+  .cpaas-story-card {
+    min-height: 0;
+    padding: 20px 22px;
+    gap: 10px;
+  }
+
+  .cpaas-ide-card {
+    min-height: 0;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .cpaas-ide-card .cpaas-code-pre {
+    min-height: 0;
+    max-height: min(230px, 28vh);
+    overflow-y: auto;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .cpaas-floating-response .cpaas-response-pre {
+    max-height: min(175px, 23vh);
+    overflow-y: auto;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
