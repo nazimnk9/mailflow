@@ -53,6 +53,12 @@ import type { CampaignItem, CampaignRequestPayload, CampaignStats } from '@/lib/
 import type { TemplateItem } from '@/lib/api/templates'
 import { TablePagination } from '@/components/table-pagination'
 import { StatusBadge } from '@/components/status-badge'
+import { ActivityProgressBarList, type ActivityProgressItem } from '@/components/ui/activity-progress'
+import {
+  StepwiseActivityProgress,
+  formatDurationBetween,
+  type ActivityStepItem,
+} from '@/components/ui/stepwise-activity-progress'
 import {
   FloatingRowActionMenu,
   RowActionMenuItem,
@@ -103,7 +109,7 @@ interface CampaignsManagementProps {
   onAction?: (msg: string) => void
 }
 
-export function CampaignsManagement({ route, onAction = () => {} }: CampaignsManagementProps) {
+export function CampaignsManagement({ route, onAction = () => { } }: CampaignsManagementProps) {
   // Check if we are on report view (/app/campaigns/{id}/report)
   if (route.startsWith('campaigns/') && route.endsWith('/report')) {
     const campaignId = route.replace(/^campaigns\//, '').replace(/\/report$/, '')
@@ -126,10 +132,10 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
   const initialStatus = route === 'campaigns/drafts'
     ? 'draft'
     : route === 'campaigns/sending'
-    ? 'sending'
-    : route === 'campaigns/sent'
-    ? 'sent'
-    : 'all'
+      ? 'sending'
+      : route === 'campaigns/sent'
+        ? 'sent'
+        : 'all'
 
   const [selectedStatus, setSelectedStatus] = useState<string>(initialStatus)
   const [search, setSearch] = useState('')
@@ -297,10 +303,10 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               {selectedStatus === 'draft'
                 ? 'Draft campaigns'
                 : selectedStatus === 'sending'
-                ? 'Sending in progress'
-                : selectedStatus === 'sent'
-                ? 'Sent campaigns'
-                : 'Recent campaigns'}
+                  ? 'Sending in progress'
+                  : selectedStatus === 'sent'
+                    ? 'Sent campaigns'
+                    : 'Recent campaigns'}
             </h2>
             <p>
               {totalItems.toLocaleString()} {totalItems === 1 ? 'campaign' : 'campaigns'} in this view
@@ -372,7 +378,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               type="button"
               className="button button-secondary min-h-[30px] py-0 px-2.5 text-[13px]"
               onClick={() => refetch()}
-              
+
             >
               Retry
             </button>
@@ -434,7 +440,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                     <tr
                       key={c.id}
                       className={`${isExpanded ? 'row-action-active' : ''} cursor-pointer`}
-                      
+
                       onClick={(e) => {
                         const target = e.target as HTMLElement
                         if (target.closest('button') || target.closest('a') || target.closest('.row-action-cell')) return
@@ -567,7 +573,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 <Link
                   href={`/app/campaigns/${c.id}/report`}
                   className="button button-secondary button-sm flex-1 text-center"
-                  
+
                   onClick={(e) => e.stopPropagation()}
                 >
                   View report
@@ -600,7 +606,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 <button
                   type="button"
                   className="button button-secondary button-sm text-[#dc2626]"
-                  
+
                   onClick={(e) => {
                     e.stopPropagation()
                     handleOpenDelete(c)
@@ -735,7 +741,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             aria-modal="true"
             aria-labelledby="send-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            
+
           >
             <button
               type="button"
@@ -748,7 +754,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             </button>
             <div
               className="dialog-icon text-[#2563eb] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)]"
-              
+
             >
               <Send size={20} />
             </div>
@@ -828,7 +834,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             aria-modal="true"
             aria-labelledby="rerun-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            
+
           >
             <button
               type="button"
@@ -841,7 +847,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             </button>
             <div
               className="dialog-icon text-[#059669] bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)] border border-solid border-[#a7f3d0] dark:border-[rgba(16,185,129,0.35)]"
-              
+
             >
               <RotateCw size={20} />
             </div>
@@ -899,7 +905,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             aria-modal="true"
             aria-labelledby="delete-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            
+
           >
             <button
               type="button"
@@ -912,7 +918,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             </button>
             <div
               className="dialog-icon text-[#dc2626] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fee2e2] dark:border-[rgba(239,68,68,0.35)]"
-              
+
             >
               <Trash2 size={20} />
             </div>
@@ -962,7 +968,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 className="button button-secondary min-h-[38px] py-0 px-4 rounded-[8px]"
                 disabled={deleteCampaignMutation.isPending}
                 onClick={() => setDeleteModalCampaign(null)}
-                
+
               >
                 Cancel
               </button>
@@ -971,7 +977,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 className="button button-danger min-h-[38px] py-0 px-[18px] rounded-[8px] bg-[#dc2626] border-[#b91c1c] text-[#ffffff] inline-flex items-center gap-1.5 font-semibold"
                 disabled={deleteCampaignMutation.isPending}
                 onClick={confirmDelete}
-                
+
               >
                 {deleteCampaignMutation.isPending ? (
                   <>
@@ -1073,7 +1079,7 @@ function EditCampaignModal({
         aria-modal="true"
         aria-labelledby="edit-campaign-modal-title"
         onClick={(e) => e.stopPropagation()}
-        
+
       >
         <button
           type="button"
@@ -1259,8 +1265,8 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       tpl.html && tpl.html.trim()
         ? tpl.html
         : nextBlocks.length > 0
-        ? compileBlocksToHtml(nextBlocks)
-        : ''
+          ? compileBlocksToHtml(nextBlocks)
+          : ''
 
     setSelectedSavedTemplateId(tpl.id)
     setDesignState(nextBlocks.length > 0 ? nextBlocks : null)
@@ -1310,7 +1316,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       .then((res) => {
         if (Array.isArray(res?.data)) setAvailableTags(res.data)
       })
-      .catch(() => {})
+      .catch(() => { })
   }, [])
 
   // Mutations
@@ -1446,10 +1452,10 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
             {step === 0
               ? 'Give this campaign a title, subject line, and choose your verified sender.'
               : step === 1
-              ? 'Select audience tags to target specific subscriber segments.'
-              : step === 2
-              ? 'Design your broadcast message using the visual email editor.'
-              : 'Review your complete campaign configuration before launch.'}
+                ? 'Select audience tags to target specific subscriber segments.'
+                : step === 2
+                  ? 'Design your broadcast message using the visual email editor.'
+                  : 'Review your complete campaign configuration before launch.'}
           </p>
 
           {/* STEP 0: DETAILS */}
@@ -1567,7 +1573,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                             setSelectedTags([...selectedTags, tag])
                           }
                         }}
-                        className={`inline-flex items-center gap-1.5 py-[7px] px-3.5 rounded-[8px] text-[13px] font-medium cursor-pointer transition-all duration-150 ${(isSelected) ? "border border-solid border-[#2563eb]" : "border border-solid border-[#cbd5e1] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#334155] dark:text-[#cbd5e1]"}`} 
+                        className={`inline-flex items-center gap-1.5 py-[7px] px-3.5 rounded-[8px] text-[13px] font-medium cursor-pointer transition-all duration-150 ${(isSelected) ? "border border-solid border-[#2563eb]" : "border border-solid border-[#cbd5e1] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#334155] dark:text-[#cbd5e1]"}`}
                       >
                         <Tag size={13} color={isSelected ? '#2563eb' : '#64748b'} />
                         <span>{tag}</span>
@@ -1713,14 +1719,14 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                             key={tpl.id}
                             type="button"
                             onClick={() => handleSelectSavedTemplate(tpl)}
-                            className={`flex flex-col justify-between gap-2 py-3 px-3.5 rounded-[9px] cursor-pointer text-left transition-colors duration-150 ${(isSelected) ? "border-[1.5px] border-solid border-[#2563eb]" : "border border-solid border-[#e2e8f0] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"}`} 
+                            className={`flex flex-col justify-between gap-2 py-3 px-3.5 rounded-[9px] cursor-pointer text-left transition-colors duration-150 ${(isSelected) ? "border-[1.5px] border-solid border-[#2563eb]" : "border border-solid border-[#e2e8f0] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"}`}
                           >
                             <div className="w-full">
                               <div
                                 className="flex items-center justify-between gap-1.5 mb-1"
                               >
                                 <span
-                                  className={`text-[10.5px] font-bold uppercase py-0.5 px-[7px] rounded-full ${(tpl.kind === 'transactional') ? "bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)]" : "bg-[#eef2ff] dark:bg-[rgba(59,130,246,0.15)]"} ${(tpl.kind === 'transactional') ? "text-[#15803d] dark:text-[#6ee7b7]" : "text-[#4338ca]"}`} 
+                                  className={`text-[10.5px] font-bold uppercase py-0.5 px-[7px] rounded-full ${(tpl.kind === 'transactional') ? "bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)]" : "bg-[#eef2ff] dark:bg-[rgba(59,130,246,0.15)]"} ${(tpl.kind === 'transactional') ? "text-[#15803d] dark:text-[#6ee7b7]" : "text-[#4338ca]"}`}
                                 >
                                   {tpl.kind || 'marketing'}
                                 </span>
@@ -1741,7 +1747,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                             </div>
 
                             <div
-                              className={`flex items-center justify-between w-full pt-1.5 border-t border-t-[#f1f5f9] text-[12px] font-semibold ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#2563eb]"}`} 
+                              className={`flex items-center justify-between w-full pt-1.5 border-t border-t-[#f1f5f9] text-[12px] font-semibold ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#2563eb]"}`}
                             >
                               <span>{isSelected ? 'Loaded in Editor' : 'Use & Edit Template'}</span>
                               {isSelected ? <Check size={13} /> : <ArrowRight size={13} />}
@@ -1988,7 +1994,7 @@ function CampaignReportView({
         </div>
         <div
           className="page-heading-actions shrink-0 flex-nowrap whitespace-nowrap items-center"
-          
+
         >
           <Link href="/app/campaigns" className="button button-secondary">
             <ArrowLeft size={14} /> All campaigns
@@ -2048,6 +2054,190 @@ function CampaignReportView({
           </div>
         </article>
       </section>
+
+      {/* Campaign Activity Progress Bars (Original Postman API stats) */}
+      {(() => {
+        const recipientsTotal = stats.recipients ?? 0
+        const queuedCount = stats.queued ?? 0
+        const sentInFlight = stats.sent ?? 0
+        const deferredCount = stats.deferred ?? 0
+        const deliveredCount = stats.delivered ?? 0
+        const bouncedCount = stats.bounced ?? 0
+        const failedCount = stats.failed ?? 0
+        const dispatchedCount = sentInFlight + deferredCount + deliveredCount + bouncedCount + failedCount
+        const baseTotal = Math.max(recipientsTotal, queuedCount + dispatchedCount, 1)
+        const hasStats = recipientsTotal > 0 || queuedCount > 0 || dispatchedCount > 0
+
+        const statusLower = (campaign.status || '').toLowerCase()
+        const isDraft = statusLower === 'draft' && !hasStats
+        const isSentPhase = !isDraft && (dispatchedCount > 0 || Boolean(campaign.sent_at) || statusLower === 'sending' || statusLower === 'sent')
+        const hasTerminalDelivery = deliveredCount > 0 || bouncedCount > 0 || failedCount > 0
+        const deliveryCompleted = hasStats && queuedCount === 0 && sentInFlight === 0 && deferredCount === 0 && hasTerminalDelivery
+
+        const deliveredRatio = hasStats ? Math.round((deliveredCount / baseTotal) * 100) : 0
+        const overallProgress = isDraft
+          ? 0
+          : deliveryCompleted
+            ? 100
+            : hasStats
+              ? Math.max(25, Math.min(99, deliveredRatio || (isSentPhase ? 55 : 25)))
+              : isSentPhase
+                ? 50
+                : 20
+
+        const queuedAt = campaign.created_at || null
+        const sentAt = campaign.sent_at || null
+        const deliveredAt = hasTerminalDelivery ? campaign.updated_at || null : null
+
+        const queuedToSentDuration = formatDurationBetween(queuedAt, sentAt)
+        const sentToDeliveredDuration = hasTerminalDelivery
+          ? formatDurationBetween(sentAt || queuedAt, deliveredAt)
+          : null
+        const queuedToDeliveredDuration = hasTerminalDelivery
+          ? formatDurationBetween(queuedAt, deliveredAt)
+          : null
+
+        const steps: [ActivityStepItem, ActivityStepItem, ActivityStepItem] = [
+          {
+            id: 'queued',
+            label: 'Queued',
+            subtitle: `${queuedCount.toLocaleString()} queued · ${recipientsTotal.toLocaleString()} recipients`,
+            timestamp: queuedAt,
+            state: isDraft ? 'pending' : isSentPhase ? 'completed' : 'active',
+          },
+          {
+            id: 'sent',
+            label: 'Sent',
+            subtitle: `${dispatchedCount.toLocaleString()} / ${recipientsTotal.toLocaleString()} dispatched`,
+            timestamp: sentAt,
+            state: deliveryCompleted ? 'completed' : isSentPhase ? 'active' : 'pending',
+          },
+          {
+            id: 'delivered',
+            label: 'Delivered',
+            subtitle: `${deliveredCount.toLocaleString()} / ${recipientsTotal.toLocaleString()} delivered (${deliveredRatio}%)`,
+            timestamp: deliveredAt,
+            state:
+              deliveryCompleted && deliveredCount === 0 && bouncedCount + failedCount > 0
+                ? 'error'
+                : deliveryCompleted
+                  ? 'completed'
+                  : hasTerminalDelivery
+                    ? 'active'
+                    : 'pending',
+          },
+        ]
+
+        const coreStatKeys = new Set(['recipients', 'total', 'queued', 'sent', 'deferred', 'delivered', 'bounced', 'failed'])
+        const extraStatusBars: ActivityProgressItem[] = Object.entries(stats as Record<string, unknown>)
+          .filter(([key, val]) => !coreStatKeys.has(key) && typeof val === 'number' && val > 0)
+          .map(([key, val]) => {
+            const count = val as number
+            const lower = key.toLowerCase()
+            const tone: ActivityProgressItem['tone'] =
+              lower.includes('open') || lower.includes('click')
+                ? 'violet'
+                : lower.includes('defer') || lower.includes('pending') || lower.includes('retry')
+                  ? 'amber'
+                  : lower.includes('bounce') || lower.includes('fail') || lower.includes('reject') || lower.includes('spam') || lower.includes('complain') || lower.includes('unsub')
+                    ? 'red'
+                    : 'blue'
+            const label = key
+              .replace(/[_-]+/g, ' ')
+              .replace(/\b\w/g, (ch) => ch.toUpperCase())
+            return {
+              id: `extra_${key}`,
+              label,
+              count,
+              percent: hasStats ? (count / baseTotal) * 100 : 0,
+              tone,
+              hint: `of ${recipientsTotal.toLocaleString()} recipients`,
+            }
+          })
+
+        const campaignActivityItems: ActivityProgressItem[] = [
+          {
+            id: 'queued',
+            label: 'Queued',
+            count: queuedCount,
+            percent: hasStats ? (queuedCount / baseTotal) * 100 : 0,
+            tone: 'slate',
+          },
+          {
+            id: 'sent',
+            label: 'Sent (In Transit)',
+            count: sentInFlight,
+            percent: hasStats ? (sentInFlight / baseTotal) * 100 : 0,
+            tone: 'blue',
+          },
+          {
+            id: 'delivered',
+            label: 'Delivered',
+            count: deliveredCount,
+            percent: hasStats ? (deliveredCount / baseTotal) * 100 : 0,
+            tone: 'emerald',
+            hint: `of ${recipientsTotal.toLocaleString()} recipients`,
+          },
+          ...(deferredCount > 0 || 'deferred' in stats
+            ? [
+              {
+                id: 'deferred',
+                label: 'Deferred',
+                count: deferredCount,
+                percent: hasStats ? (deferredCount / baseTotal) * 100 : 0,
+                tone: 'amber' as const,
+              },
+            ]
+            : []),
+          {
+            id: 'bounced',
+            label: 'Bounced',
+            count: bouncedCount,
+            percent: hasStats ? (bouncedCount / baseTotal) * 100 : 0,
+            tone: 'red',
+          },
+          {
+            id: 'failed',
+            label: 'Failed',
+            count: failedCount,
+            percent: hasStats ? (failedCount / baseTotal) * 100 : 0,
+            tone: 'red',
+          },
+          ...extraStatusBars,
+        ]
+
+        return (
+          <section className="data-panel p-6 mb-6 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 className="text-[16px] m-0 text-[#0f172a] dark:text-[#f8fafc]">Campaign Activity</h2>
+                <p className="text-[13px] mt-1 mb-0 text-[#64748b] dark:text-[#94a3b8]">
+                  Step-wise Queued, Sent &amp; Delivered progress from Campaign API stats.
+                </p>
+              </div>
+              <StatusBadge status={campaign.status || 'Draft'} />
+            </div>
+            <StepwiseActivityProgress
+              title="Delivery Pipeline"
+              subtitle="Live transition timing & recipient distribution"
+              steps={steps}
+              queuedToSentDuration={queuedToSentDuration}
+              sentToDeliveredDuration={sentToDeliveredDuration}
+              queuedToDeliveredDuration={queuedToDeliveredDuration}
+              progressPercent={overallProgress}
+              progressTone={
+                deliveryCompleted && deliveredCount === 0 && bouncedCount + failedCount > 0
+                  ? 'red'
+                  : deliveryCompleted
+                    ? 'emerald'
+                    : 'blue'
+              }
+            >
+              <ActivityProgressBarList items={campaignActivityItems} />
+            </StepwiseActivityProgress>
+          </section>
+        )
+      })()}
 
       {/* Campaign Details & HTML Preview Card */}
       <section className="data-panel p-6 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px]" >

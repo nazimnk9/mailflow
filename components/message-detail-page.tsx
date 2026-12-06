@@ -21,6 +21,12 @@ import {
   Download,
 } from '@/components/solar-icons'
 import { StatusBadge } from '@/components/status-badge'
+import { ActivityProgressBarList, type ActivityProgressItem } from '@/components/ui/activity-progress'
+import {
+  StepwiseActivityProgress,
+  formatDurationBetween,
+  type ActivityStepItem,
+} from '@/components/ui/stepwise-activity-progress'
 import { DetailPageSkeleton } from '@/components/skeleton-loader'
 import {
   AttachmentPreviewModal,
@@ -126,12 +132,12 @@ export function MessageDetailPage({
         </div>
         <div
           className="page-heading-actions shrink-0 flex-nowrap whitespace-nowrap"
-          
+
         >
           <button
             type="button"
             className="button button-secondary whitespace-nowrap"
-            
+
             onClick={copyId}
           >
             {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
@@ -140,7 +146,7 @@ export function MessageDetailPage({
           <Link
             className="button button-secondary whitespace-nowrap"
             href="/app/logs"
-            
+
           >
             <ArrowLeft size={14} /> Back to logs
           </Link>
@@ -204,9 +210,9 @@ export function MessageDetailPage({
               <b>
                 {mail.created_at
                   ? new Date(mail.created_at).toLocaleString([], {
-                      dateStyle: 'medium',
-                      timeStyle: 'medium',
-                    })
+                    dateStyle: 'medium',
+                    timeStyle: 'medium',
+                  })
                   : '—'}
               </b>
             </div>
@@ -249,8 +255,8 @@ export function MessageDetailPage({
                     (att.content?.startsWith('data:')
                       ? att.content
                       : att.content
-                      ? `data:${att.content_type};base64,${att.content}`
-                      : '')
+                        ? `data:${att.content_type};base64,${att.content}`
+                        : '')
 
                   return (
                     <div
@@ -364,10 +370,200 @@ export function MessageDetailPage({
           </div> */}
         </section>
 
-        {/* Right Column: Event Timeline */}
+        {/* Right Column: Event Timeline & Activity Progress */}
         <section className="message-timeline-card">
-          <h2>Delivery timeline</h2>
-          <p>Recorded MTA handoffs and recipient events.</p>
+          <h2>Activity &amp; Delivery timeline</h2>
+          <p>Live delivery progress and recorded MTA / recipient events.</p>
+
+          {(() => {
+            const orderedEvents = [...events].sort(
+              (a, b) => new Date(a.occurred_at).getTime() - new Date(b.occurred_at).getTime()
+            )
+            const findEvent = (predicate: (typeLower: string) => boolean) =>
+              orderedEvents.find((e) => predicate((e.type || '').toLowerCase()))
+
+            const sentEvt = findEvent((t) => t === 'mail.sent' || t.includes('sent'))
+            const deliveredEvt = findEvent((t) => t === 'mail.delivered' || t.includes('delivered'))
+            const deferredEvt = findEvent((t) => t === 'mail.deferred' || t.includes('deferred'))
+            const failedEvt = findEvent(
+              (t) =>
+                t === 'mail.bounced' ||
+                t === 'mail.failed' ||
+                t === 'mail.fail' ||
+                t.includes('bounced') ||
+                t.includes('fail')
+            )
+
+            const statusLower = (mail.status || '').toLowerCase()
+            const isFailed = Boolean(failedEvt) || statusLower === 'bounced' || statusLower === 'failed' || statusLower === 'fail'
+            const isDeferred = !isFailed && (Boolean(deferredEvt) || statusLower === 'deferred')
+            const isDelivered = !isFailed && (Boolean(deliveredEvt) || statusLower === 'delivered')
+            const isSent = Boolean(sentEvt) || isDelivered || isFailed || isDeferred || statusLower === 'sent'
+            const isQueued = Boolean(mail.created_at) || isSent || statusLower === 'queued'
+
+            const queuedAt = mail.created_at || null
+            const sentAt = sentEvt?.occurred_at || null
+            const terminalEvt = deliveredEvt || failedEvt || deferredEvt
+            const deliveredOrTerminalAt = terminalEvt?.occurred_at || null
+
+            const queuedToSentDuration = formatDurationBetween(queuedAt, sentAt)
+            const sentToDeliveredDuration = formatDurationBetween(
+              sentAt || queuedAt,
+              deliveredOrTerminalAt
+            )
+            const queuedToDeliveredDuration = formatDurationBetween(queuedAt, deliveredOrTerminalAt)
+
+            const progressPercent = isFailed || isDelivered ? 100 : isDeferred ? 75 : isSent ? 55 : isQueued ? 20 : 0
+            const progressTone = isFailed ? 'red' : isDelivered ? 'emerald' : isDeferred ? 'amber' : 'blue'
+
+            const thirdStepLabel = isFailed
+              ? statusLower === 'bounced' || failedEvt?.type?.includes('bounced')
+                ? 'Bounced'
+                : 'Failed'
+              : isDeferred
+                ? 'Deferred'
+                : 'Delivered'
+
+            const toCount = Array.isArray(mail.to) ? mail.to.length : mail.to ? 1 : 0
+            const ccCount = Array.isArray(mail.cc) ? mail.cc.length : mail.cc ? 1 : 0
+            const bccCount = Array.isArray(mail.bcc) ? mail.bcc.length : mail.bcc ? 1 : 0
+            const totalRecipients = Math.max(toCount + ccCount + bccCount, 1)
+
+            const sentEventCount = orderedEvents.filter((e) => (e.type || '').toLowerCase().includes('sent')).length
+            const deliveredEventCount = orderedEvents.filter((e) => (e.type || '').toLowerCase().includes('delivered')).length
+            const deferredEventCount = orderedEvents.filter((e) => (e.type || '').toLowerCase().includes('deferred')).length
+            const failedEventCount = orderedEvents.filter((e) => {
+              const t = (e.type || '').toLowerCase()
+              return t.includes('bounced') || t.includes('fail')
+            }).length
+
+            const deliveredCount = deliveredEventCount || (isDelivered ? totalRecipients : 0)
+            const failedCount = failedEventCount || (isFailed ? totalRecipients : 0)
+            const deferredCount = deferredEventCount || (isDeferred ? totalRecipients : 0)
+            const sentCount = Math.min(
+              totalRecipients,
+              Math.max(sentEventCount, deliveredCount + failedCount + deferredCount, isSent ? totalRecipients : 0)
+            )
+            const queuedCount = isQueued && sentCount === 0 ? totalRecipients : Math.max(0, totalRecipients - sentCount)
+
+            const steps: [ActivityStepItem, ActivityStepItem, ActivityStepItem] = [
+              {
+                id: 'queued',
+                label: 'Queued',
+                subtitle: `${queuedCount} in queue · ${totalRecipients} total`,
+                timestamp: queuedAt,
+                state: isSent || isDelivered || isFailed ? 'completed' : isQueued ? 'active' : 'pending',
+              },
+              {
+                id: 'sent',
+                label: 'Sent',
+                subtitle: `${sentCount} / ${totalRecipients} sent`,
+                timestamp: sentAt,
+                state: isDelivered || isFailed ? 'completed' : isSent ? 'active' : 'pending',
+              },
+              {
+                id: 'delivered',
+                label: thirdStepLabel,
+                subtitle: terminalEvt?.dsn
+                  ? `${isDelivered ? deliveredCount : failedCount} / ${totalRecipients} · DSN ${terminalEvt.dsn}`
+                  : isDelivered
+                    ? `${deliveredCount} / ${totalRecipients} delivered`
+                    : isFailed
+                      ? `${failedCount} / ${totalRecipients} failed`
+                      : isDeferred
+                        ? `${deferredCount} / ${totalRecipients} deferred`
+                        : `0 / ${totalRecipients} delivered`,
+                timestamp: deliveredOrTerminalAt,
+                state: isFailed ? 'error' : isDeferred ? 'warning' : isDelivered ? 'completed' : 'pending',
+              },
+            ]
+
+            const extraEventCounts = new Map<string, number>()
+            for (const evt of orderedEvents) {
+              const rawType = (evt.type || '').trim()
+              if (!rawType) continue
+              const norm = rawType.replace(/^mail\./i, '').toLowerCase()
+              if (norm === 'queued' || norm === 'sent' || norm === 'delivered') continue
+              extraEventCounts.set(norm, (extraEventCounts.get(norm) || 0) + 1)
+            }
+            if (
+              statusLower &&
+              !['queued', 'pending', 'sent', 'delivered'].includes(statusLower) &&
+              !extraEventCounts.has(statusLower)
+            ) {
+              extraEventCounts.set(statusLower, totalRecipients)
+            }
+
+            const extraMailStatusBars: ActivityProgressItem[] = Array.from(extraEventCounts.entries()).map(
+              ([key, count]) => {
+                const tone: ActivityProgressItem['tone'] =
+                  key.includes('open') || key.includes('click')
+                    ? 'violet'
+                    : key.includes('defer') || key.includes('retry')
+                      ? 'amber'
+                      : key.includes('bounce') || key.includes('fail') || key.includes('reject') || key.includes('spam') || key.includes('complain')
+                        ? 'red'
+                        : 'blue'
+                const label = key
+                  .replace(/[._-]+/g, ' ')
+                  .replace(/\b\w/g, (ch) => ch.toUpperCase())
+                return {
+                  id: `extra_mail_${key}`,
+                  label,
+                  count,
+                  percent: Math.min(100, (count / totalRecipients) * 100),
+                  tone,
+                  hint: `of ${totalRecipients}`,
+                }
+              }
+            )
+
+            const mailActivityBars: ActivityProgressItem[] = [
+              {
+                id: 'queued',
+                label: 'Queued',
+                count: queuedCount,
+                percent: (queuedCount / totalRecipients) * 100,
+                tone: 'slate',
+                hint: `of ${totalRecipients}`,
+              },
+              {
+                id: 'sent',
+                label: 'Sent',
+                count: sentCount,
+                percent: (sentCount / totalRecipients) * 100,
+                tone: 'blue',
+                hint: `of ${totalRecipients}`,
+              },
+              {
+                id: 'delivered',
+                label: 'Delivered',
+                count: deliveredCount,
+                percent: (deliveredCount / totalRecipients) * 100,
+                tone: 'emerald',
+                hint: `of ${totalRecipients}`,
+              },
+              ...extraMailStatusBars,
+            ]
+
+            return (
+              <div className="mb-5">
+                <StepwiseActivityProgress
+                  title="Delivery Progress"
+                  subtitle="Step-wise Queued, Sent & Delivered counts from Mail API"
+                  layout="compact"
+                  steps={steps}
+                  queuedToSentDuration={queuedToSentDuration}
+                  sentToDeliveredDuration={sentToDeliveredDuration}
+                  queuedToDeliveredDuration={queuedToDeliveredDuration}
+                  progressPercent={progressPercent}
+                  progressTone={progressTone}
+                >
+                  <ActivityProgressBarList items={mailActivityBars} />
+                </StepwiseActivityProgress>
+              </div>
+            )
+          })()}
 
           <div className="message-event-timeline">
             {events.length === 0 ? (
@@ -390,10 +586,10 @@ export function MessageDetailPage({
                       <small>
                         {evt.occurred_at
                           ? new Date(evt.occurred_at).toLocaleTimeString([], {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                              second: '2-digit',
-                            })
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            second: '2-digit',
+                          })
                           : '—'}
                       </small>
                       <b>
