@@ -111,6 +111,18 @@ interface CampaignsManagementProps {
 }
 
 export function CampaignsManagement({ route, onAction = () => { } }: CampaignsManagementProps) {
+  // Check if we are on edit-draft view (/app/campaigns/{id}/edit) — reuses Create Campaign wizard
+  if (route.startsWith('campaigns/') && route.endsWith('/edit')) {
+    const campaignId = route.replace(/^campaigns\//, '').replace(/\/edit$/, '')
+    return <CampaignBuilderView initialCampaignId={campaignId} mode="edit-draft" onAction={onAction} />
+  }
+
+  // Check if we are on re-run view (/app/campaigns/{id}/re-run) — reuses Create Campaign wizard
+  if (route.startsWith('campaigns/') && route.endsWith('/re-run')) {
+    const campaignId = route.replace(/^campaigns\//, '').replace(/\/re-run$/, '')
+    return <CampaignBuilderView initialCampaignId={campaignId} mode="re-run" onAction={onAction} />
+  }
+
   // Check if we are on report view (/app/campaigns/{id}/report)
   if (route.startsWith('campaigns/') && route.endsWith('/report')) {
     const campaignId = route.replace(/^campaigns\//, '').replace(/\/report$/, '')
@@ -150,7 +162,6 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
 
   // Modal states
   const [sendModalCampaign, setSendModalCampaign] = useState<CampaignItem | null>(null)
-  const [reRunModalCampaign, setReRunModalCampaign] = useState<CampaignItem | null>(null)
   const [deleteModalCampaign, setDeleteModalCampaign] = useState<CampaignItem | null>(null)
   const [editModalCampaign, setEditModalCampaign] = useState<CampaignItem | null>(null)
 
@@ -170,7 +181,6 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
 
   // Mutations
   const sendCampaignMutation = useSendCampaignMutation()
-  const reRunCampaignMutation = useReRunCampaignMutation()
   const deleteCampaignMutation = useDeleteCampaignMutation()
   const updateCampaignMutation = useUpdateCampaignMutation()
 
@@ -196,7 +206,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
   const handleOpenReRun = (campaign: CampaignItem) => {
     setActiveMenuCampaignId(null)
     setMenuAnchorRect(null)
-    setReRunModalCampaign(campaign)
+    router.push(`/app/campaigns/${campaign.id}/re-run`)
   }
 
   const handleOpenDelete = (campaign: CampaignItem) => {
@@ -220,18 +230,6 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
       refetch()
     } catch (err: any) {
       onAction(`Failed to send campaign: ${err?.message || 'Unknown error'}`)
-    }
-  }
-
-  const confirmReRun = async () => {
-    if (!reRunModalCampaign) return
-    try {
-      await reRunCampaignMutation.mutateAsync(reRunModalCampaign.id)
-      onAction(`“${reRunModalCampaign.name}” re-run scheduled successfully.`)
-      setReRunModalCampaign(null)
-      refetch()
-    } catch (err: any) {
-      onAction(`Failed to re-run campaign: ${err?.message || 'Unknown error'}`)
     }
   }
 
@@ -446,7 +444,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                       onClick={(e) => {
                         const target = e.target as HTMLElement
                         if (target.closest('button') || target.closest('a') || target.closest('.row-action-cell')) return
-                        router.push(`/app/campaigns/${c.id}/report`)
+                        router.push(isDraft ? `/app/campaigns/${c.id}/edit` : `/app/campaigns/${c.id}/report`)
                       }}
                     >
                       {/* Name & Subject */}
@@ -552,12 +550,14 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
 
         {/* Mobile Cards View */}
         <div className="mobile-data-cards">
-          {campaigns.map((c) => (
+          {campaigns.map((c) => {
+            const isMobileDraft = (c.status || 'draft').toLowerCase() === 'draft'
+            return (
             <article
               className="mobile-data-card"
               key={c.id}
               onClick={() => {
-                router.push(`/app/campaigns/${c.id}/report`)
+                router.push(isMobileDraft ? `/app/campaigns/${c.id}/edit` : `/app/campaigns/${c.id}/report`)
               }}
             >
               <div className="mobile-card-top">
@@ -619,7 +619,8 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 </button>
               </div>
             </article>
-          ))}
+            )
+          })}
         </div>
 
         {/* Pagination */}
@@ -811,77 +812,6 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 ) : (
                   <>
                     <Send size={14} /> Send campaign now
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Re-Run Confirmation Modal */}
-      {reRunModalCampaign && (
-        <div
-          className="dialog-backdrop"
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !reRunCampaignMutation.isPending) {
-              setReRunModalCampaign(null)
-            }
-          }}
-        >
-          <div
-            className="action-dialog action-dialog-sm max-w-[460px]"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="rerun-campaign-modal-title"
-            onClick={(e) => e.stopPropagation()}
-
-          >
-            <button
-              type="button"
-              className="dialog-close"
-              aria-label="Close dialog"
-              disabled={reRunCampaignMutation.isPending}
-              onClick={() => setReRunModalCampaign(null)}
-            >
-              <X size={18} />
-            </button>
-            <div
-              className="dialog-icon text-[#059669] bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)] border border-solid border-[#a7f3d0] dark:border-[rgba(16,185,129,0.35)]"
-
-            >
-              <RotateCw size={20} />
-            </div>
-            <div className="eyebrow text-[#059669]" >
-              CAMPAIGN RE-RUN
-            </div>
-            <h2 id="rerun-campaign-modal-title">Re-run campaign?</h2>
-            <p className="mt-0 mx-0 mb-4 text-[#64748b] dark:text-[#94a3b8] text-[14px] leading-[1.5]">
-              Are you sure you want to re-dispatch <b className="text-[#0f172a] dark:text-[#f8fafc]">“{reRunModalCampaign.name}”</b>? This will queue and broadcast another send to the target audience.
-            </p>
-            <div className="flex justify-end gap-2.5">
-              <button
-                type="button"
-                className="button button-secondary"
-                disabled={reRunCampaignMutation.isPending}
-                onClick={() => setReRunModalCampaign(null)}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="button button-primary"
-                disabled={reRunCampaignMutation.isPending}
-                onClick={confirmReRun}
-              >
-                {reRunCampaignMutation.isPending ? (
-                  <>
-                    <Loader2 size={14} className="spin" /> Queueing…
-                  </>
-                ) : (
-                  <>
-                    <RotateCw size={14} /> Re-run campaign
                   </>
                 )}
               </button>
@@ -1193,8 +1123,24 @@ function EditCampaignModal({
 /* =========================================================================
    CAMPAIGN CREATION WIZARD (PRODUCTION CONNECTED TO REAL API)
    ========================================================================= */
-function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) {
+function CampaignBuilderView({
+  onAction,
+  initialCampaignId,
+  mode = 'create',
+}: {
+  onAction: (msg: string) => void
+  initialCampaignId?: string
+  mode?: 'create' | 're-run' | 'edit-draft'
+}) {
   const router = useRouter()
+  const isReRunMode = mode === 're-run' && Boolean(initialCampaignId)
+  const isEditDraftMode = mode === 'edit-draft' && Boolean(initialCampaignId)
+  const hasSourceCampaign = Boolean(initialCampaignId)
+  const { data: sourceCampaignRes, isLoading: sourceLoading } = useCampaignByIdQuery(initialCampaignId || '')
+  const sourceCampaign = sourceCampaignRes?.data
+  const [hydratedFromSource, setHydratedFromSource] = useState(false)
+  const updateCampaignMutation = useUpdateCampaignMutation()
+
   const [step, setStep] = useState(0)
   const labels = ['Campaign details', 'Choose recipients', 'Design email', 'Review & launch']
 
@@ -1215,6 +1161,41 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
   const [savedTemplateSearch, setSavedTemplateSearch] = useState('')
   const [savedTemplateKindFilter, setSavedTemplateKindFilter] = useState<'all' | 'marketing' | 'transactional'>('all')
   const [validationError, setValidationError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setHydratedFromSource(false)
+  }, [initialCampaignId])
+
+  useEffect(() => {
+    if (!hasSourceCampaign || !sourceCampaign || hydratedFromSource) return
+    setName(sourceCampaign.name || '')
+    setSubject(sourceCampaign.subject || '')
+    setFromName(sourceCampaign.from_name || '')
+    setFromEmail(sourceCampaign.from_email || '')
+    setReplyTo(sourceCampaign.reply_to || '')
+    setSelectedTags(Array.isArray(sourceCampaign.tags) ? sourceCampaign.tags : [])
+    setHtmlContent(sourceCampaign.html || '')
+    setTextContent(sourceCampaign.text || '')
+    if (sourceCampaign.template) {
+      setSelectedSavedTemplateId(sourceCampaign.template)
+    }
+
+    if (sourceCampaign.html && sourceCampaign.html.trim()) {
+      const matched = EMAIL_TEMPLATES.find(
+        (t) =>
+          t.html.trim() === sourceCampaign.html!.trim() ||
+          (t.id && sourceCampaign.html!.includes(t.id)) ||
+          (t.name && sourceCampaign.html!.includes(t.name))
+      )
+      const blocks = matched ? getBlocksForPreset(matched) : convertHtmlToEmailBlocks(sourceCampaign.html)
+      setDesignState(blocks.length > 0 ? blocks : null)
+      if (/<!doctype|<html|<table\b|<style\b/i.test(sourceCampaign.html) && !matched) {
+        setEditorType('rich_code')
+      }
+    }
+    setTemplateKey((k) => k + 1)
+    setHydratedFromSource(true)
+  }, [hasSourceCampaign, sourceCampaign, hydratedFromSource])
 
   // Fetch verified domains for sender dropdown
   const { data: domainsRes } = useDomainsQuery()
@@ -1326,23 +1307,36 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
   const createCampaignMutation = useCreateCampaignMutation()
   const sendCampaignMutation = useSendCampaignMutation()
 
-  // Validate step before proceeding
-  const handleNextStep = () => {
+  const validateUpToStep = (targetStep: number): boolean => {
     setValidationError(null)
-    if (step === 0) {
+    if (targetStep > 0) {
       if (!name.trim()) {
         setValidationError('Please enter a campaign name.')
-        return
+        setStep(0)
+        return false
       }
       if (!subject.trim()) {
         setValidationError('Please enter an email subject line.')
-        return
+        setStep(0)
+        return false
       }
       if (!fromEmail.trim()) {
         setValidationError('Please specify a sender from email address.')
-        return
+        setStep(0)
+        return false
       }
     }
+    if (targetStep > 1 && selectedTags.length === 0) {
+      setValidationError('Please select at least one audience tag before proceeding.')
+      setStep(1)
+      return false
+    }
+    return true
+  }
+
+  // Validate step before proceeding
+  const handleNextStep = () => {
+    if (!validateUpToStep(step + 1)) return
     setStep(step + 1)
   }
 
@@ -1363,9 +1357,16 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
         tags: selectedTags.length > 0 ? selectedTags : undefined,
         html: finalHtml || '<p>Default campaign message content.</p>',
         text: textContent || undefined,
+        template: selectedSavedTemplateId || sourceCampaign?.template || undefined,
+        template_version: sourceCampaign?.template_version || undefined,
       }
-      const res = await createCampaignMutation.mutateAsync(payload)
-      onAction(`“${name}” saved as draft.`)
+      if (isEditDraftMode && initialCampaignId) {
+        await updateCampaignMutation.mutateAsync({ campaignId: initialCampaignId, payload })
+        onAction(`“${name}” draft updated.`)
+      } else {
+        await createCampaignMutation.mutateAsync(payload)
+        onAction(`“${name}” saved as draft.`)
+      }
       router.push('/app/campaigns')
     } catch (err: any) {
       setValidationError(err?.message || 'Failed to save campaign draft.')
@@ -1374,6 +1375,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
   // Send Immediately
   const handleSendNow = async () => {
+    if (!validateUpToStep(2)) return
     setValidationError(null)
     const finalHtml =
       editorType === 'visual_builder' && Array.isArray(designState) && designState.length > 0
@@ -1389,11 +1391,19 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
         tags: selectedTags.length > 0 ? selectedTags : undefined,
         html: finalHtml || '<p>Default campaign message content.</p>',
         text: textContent || undefined,
+        template: selectedSavedTemplateId || sourceCampaign?.template || undefined,
+        template_version: sourceCampaign?.template_version || undefined,
       }
-      const created = await createCampaignMutation.mutateAsync(payload)
-      const campaignId = created?.data?.id
-      if (campaignId) {
-        await sendCampaignMutation.mutateAsync(campaignId)
+      let targetCampaignId: string | undefined
+      if (isEditDraftMode && initialCampaignId) {
+        await updateCampaignMutation.mutateAsync({ campaignId: initialCampaignId, payload })
+        targetCampaignId = initialCampaignId
+      } else {
+        const created = await createCampaignMutation.mutateAsync(payload)
+        targetCampaignId = created?.data?.id
+      }
+      if (targetCampaignId) {
+        await sendCampaignMutation.mutateAsync(targetCampaignId)
         onAction(`“${name}” is now being broadcast to your audience.`)
       } else {
         onAction(`“${name}” saved.`)
@@ -1404,17 +1414,34 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
     }
   }
 
-  const isSaving = createCampaignMutation.isPending || sendCampaignMutation.isPending
+  const isSaving = createCampaignMutation.isPending || updateCampaignMutation.isPending || sendCampaignMutation.isPending
+
+  if (hasSourceCampaign && sourceLoading && !hydratedFromSource) {
+    return <DetailPageSkeleton />
+  }
 
   return (
     <div className="campaign-builder-page">
       <div className="page-heading-row">
         <div>
           <div className="page-eyebrow">
-            CAMPAIGNS <span>/</span> NEW CAMPAIGN
+            CAMPAIGNS <span>/</span>{' '}
+            {isEditDraftMode ? 'EDIT DRAFT' : isReRunMode ? 'RE-RUN CAMPAIGN' : 'NEW CAMPAIGN'}
           </div>
-          <h1>Create an Email Campaign</h1>
-          <p>Configure audience, design your content, and broadcast reliably.</p>
+          <h1>
+            {isEditDraftMode
+              ? 'Edit Draft Campaign'
+              : isReRunMode
+                ? 'Re-run Email Campaign'
+                : 'Create an Email Campaign'}
+          </h1>
+          <p>
+            {isEditDraftMode
+              ? 'Continue configuring your draft campaign details, recipients, and template step by step.'
+              : isReRunMode
+                ? 'Review and edit the campaign details, recipients, and template through the same creation steps.'
+                : 'Configure audience, design your content, and broadcast reliably.'}
+          </p>
         </div>
         <Link className="button button-secondary" href="/app/campaigns">
           <ArrowLeft size={14} /> Back to campaigns
@@ -1428,7 +1455,11 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
             key={label}
             type="button"
             className={index === step ? 'step-current' : index < step ? 'step-complete' : ''}
-            onClick={() => index <= step && setStep(index)}
+            onClick={() => {
+              if ((hasSourceCampaign || index <= step) && validateUpToStep(index)) {
+                setStep(index)
+              }
+            }}
           >
             <span>{index < step ? <Check size={14} /> : `0${index + 1}`}</span>
             <b>{label}</b>
@@ -1924,22 +1955,11 @@ function CampaignReportView({
   campaignId: string
   onAction: (msg: string) => void
 }) {
+  const router = useRouter()
   const { data: campaignRes, isLoading, isFetching, error, refetch } = useCampaignByIdQuery(campaignId)
   const campaign = campaignRes?.data
 
-  const reRunMutation = useReRunCampaignMutation()
   const sendMutation = useSendCampaignMutation()
-
-  const handleReRun = async () => {
-    if (!campaign) return
-    try {
-      await reRunMutation.mutateAsync(campaign.id)
-      onAction(`“${campaign.name}” re-run scheduled.`)
-      refetch()
-    } catch (err: any) {
-      onAction(`Failed to re-run: ${err?.message || 'Error'}`)
-    }
-  }
 
   const handleSend = async () => {
     if (!campaign) return
@@ -2016,10 +2036,9 @@ function CampaignReportView({
             <button
               type="button"
               className="button button-secondary"
-              disabled={reRunMutation.isPending}
-              onClick={handleReRun}
+              onClick={() => router.push(`/app/campaigns/${campaign.id}/re-run`)}
             >
-              {reRunMutation.isPending ? <Loader2 size={14} className="spin" /> : <RotateCw size={14} />}
+              <RotateCw size={14} />
               <span>Re-run campaign</span>
             </button>
           )}
