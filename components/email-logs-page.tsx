@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   ArrowRight,
   CheckCircle2,
@@ -39,6 +40,7 @@ export function EmailLogsPage({
   onAction: (message: string) => void
 }) {
   // Current tab from route
+  const router = useRouter()
   const subRoute = route.replace(/^(transactional\/)?logs\/?/, '').toLowerCase()
 
   // Filter states
@@ -476,7 +478,7 @@ export function EmailLogsPage({
                         onClick={(e) => {
                           const target = e.target as HTMLElement
                           if (target.closest('a') || target.closest('button')) return
-                          window.location.href = `/app/logs/${mail.id}`
+                          router.push(`/app/logs/${mail.id}`)
                         }}
                       >
                         <td>
@@ -562,7 +564,7 @@ export function EmailLogsPage({
                               onClick={() => {
                                 setExpandedMailId(null)
                                 setMenuAnchorRect(null)
-                                window.location.href = `/app/logs/${mail.id}`
+                                router.push(`/app/logs/${mail.id}`)
                               }}
                             />
                             {mailAttachments.length > 0 && (

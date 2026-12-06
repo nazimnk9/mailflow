@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   AlertCircle,
   ArrowLeft,
@@ -128,6 +129,7 @@ export function CampaignsManagement({ route, onAction = () => { } }: CampaignsMa
    CAMPAIGNS LIST VIEW
    ========================================================================= */
 function CampaignsListView({ route, onAction }: { route: string; onAction: (msg: string) => void }) {
+  const router = useRouter()
   // Determine initial status filter from URL subroute
   const initialStatus = route === 'campaigns/drafts'
     ? 'draft'
@@ -444,7 +446,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                       onClick={(e) => {
                         const target = e.target as HTMLElement
                         if (target.closest('button') || target.closest('a') || target.closest('.row-action-cell')) return
-                        window.location.href = `/app/campaigns/${c.id}/report`
+                        router.push(`/app/campaigns/${c.id}/report`)
                       }}
                     >
                       {/* Name & Subject */}
@@ -555,7 +557,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               className="mobile-data-card"
               key={c.id}
               onClick={() => {
-                window.location.href = `/app/campaigns/${c.id}/report`
+                router.push(`/app/campaigns/${c.id}/report`)
               }}
             >
               <div className="mobile-card-top">
@@ -660,7 +662,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 icon={Eye}
                 label="View details & report"
                 onClick={() => {
-                  window.location.href = `/app/campaigns/${activeMenuCampaign.id}/report`
+                  router.push(`/app/campaigns/${activeMenuCampaign.id}/report`)
                 }}
               />
               <RowActionDivider />
@@ -677,7 +679,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 icon={BarChart3}
                 label="View report & analytics"
                 onClick={() => {
-                  window.location.href = `/app/campaigns/${activeMenuCampaign.id}/report`
+                  router.push(`/app/campaigns/${activeMenuCampaign.id}/report`)
                 }}
               />
               <RowActionMenuItem
@@ -708,7 +710,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 icon={Eye}
                 label="View sending progress"
                 onClick={() => {
-                  window.location.href = `/app/campaigns/${activeMenuCampaign.id}/report`
+                  router.push(`/app/campaigns/${activeMenuCampaign.id}/report`)
                 }}
               />
               <RowActionMenuItem
@@ -1192,6 +1194,7 @@ function EditCampaignModal({
    CAMPAIGN CREATION WIZARD (PRODUCTION CONNECTED TO REAL API)
    ========================================================================= */
 function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) {
+  const router = useRouter()
   const [step, setStep] = useState(0)
   const labels = ['Campaign details', 'Choose recipients', 'Design email', 'Review & launch']
 
@@ -1363,7 +1366,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       }
       const res = await createCampaignMutation.mutateAsync(payload)
       onAction(`“${name}” saved as draft.`)
-      window.location.href = '/app/campaigns'
+      router.push('/app/campaigns')
     } catch (err: any) {
       setValidationError(err?.message || 'Failed to save campaign draft.')
     }
@@ -1395,7 +1398,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       } else {
         onAction(`“${name}” saved.`)
       }
-      window.location.href = '/app/campaigns'
+      router.push('/app/campaigns')
     } catch (err: any) {
       setValidationError(err?.message || 'Failed to launch campaign.')
     }
@@ -1921,7 +1924,7 @@ function CampaignReportView({
   campaignId: string
   onAction: (msg: string) => void
 }) {
-  const { data: campaignRes, isLoading, error, refetch } = useCampaignByIdQuery(campaignId)
+  const { data: campaignRes, isLoading, isFetching, error, refetch } = useCampaignByIdQuery(campaignId)
   const campaign = campaignRes?.data
 
   const reRunMutation = useReRunCampaignMutation()
@@ -1949,7 +1952,7 @@ function CampaignReportView({
     }
   }
 
-  if (isLoading) {
+  if (isLoading || (isFetching && !campaign)) {
     return <DetailPageSkeleton />
   }
 

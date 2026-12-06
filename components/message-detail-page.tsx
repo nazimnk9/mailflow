@@ -55,7 +55,7 @@ export function MessageDetailPage({
     const list = ensureArray<MailItem>(allMailsRes?.data ?? allMailsRes)
     return list.find((m) => m && m.id === mailId)
   }, [allMailsRes, mailId])
-  const { data: response, isLoading, isError, error } = useMailByIdQuery(mailId)
+  const { data: response, isLoading, isFetching, isError, error } = useMailByIdQuery(mailId)
   const mail = response?.data || cachedMail
 
   const [copied, setCopied] = useState(false)
@@ -88,7 +88,7 @@ export function MessageDetailPage({
     setTimeout(() => setCopied(false), 2000)
   }
 
-  if (isLoading && !mail) {
+  if (isLoading || (isFetching && !response?.data)) {
     return <DetailPageSkeleton />
   }
 
