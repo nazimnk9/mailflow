@@ -248,7 +248,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
     <>
       {/* Page Heading */}
       <div className="page-heading-row">
-        <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="min-w-0 flex-1">
           <div className="page-eyebrow">
             DELIVERABILITY <span>/</span> SUPPRESSION LIST
           </div>
@@ -260,13 +260,13 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
         </div>
 
         <div
-          className="page-heading-actions"
-          style={{ flexShrink: 0, flexWrap: 'nowrap', whiteSpace: 'nowrap', alignItems: 'center' }}
+          className="page-heading-actions shrink-0 flex-nowrap whitespace-nowrap items-center"
+          
         >
           <button
             type="button"
-            className="button button-secondary"
-            style={{ whiteSpace: 'nowrap' }}
+            className="button button-secondary whitespace-nowrap"
+            
             onClick={() => {
               refetch()
               onAction('Suppression list refreshed.')
@@ -281,8 +281,8 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
           <button
             type="button"
-            className="button button-primary"
-            style={{ whiteSpace: 'nowrap' }}
+            className="button button-primary whitespace-nowrap"
+            
             onClick={handleOpenAddModal}
           >
             <Plus size={15} />
@@ -292,7 +292,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
       </div>
 
       {/* Metrics Strip */}
-      <section className="transactional-metrics" style={{ marginBottom: '18px' }}>
+      <section className="transactional-metrics mb-[18px]" >
         <article>
           <small>Total suppressed</small>
           <b>{totalItems.toLocaleString()}</b>
@@ -302,31 +302,31 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
         </article>
         <article>
           <small>Hard bounces</small>
-          <b style={{ color: '#dc2626' }}>{summaryCounts.bounce.toLocaleString()}</b>
-          <span style={{ color: '#dc2626' }}>
+          <b className="text-[#dc2626]">{summaryCounts.bounce.toLocaleString()}</b>
+          <span className="text-[#dc2626]">
             <AlertTriangle size={13} /> Current page
           </span>
         </article>
         <article>
           <small>Opt-outs &amp; complaints</small>
-          <b style={{ color: '#d97706' }}>
+          <b className="text-[#d97706]">
             {(summaryCounts.unsubscribe + summaryCounts.complaint).toLocaleString()}
           </b>
-          <span style={{ color: '#d97706' }}>
+          <span className="text-[#d97706]">
             <AlertOctagon size={13} /> Unsubscribes &amp; FBL
           </span>
         </article>
         <article>
           <small>Manual blocks</small>
-          <b style={{ color: '#334155' }}>{summaryCounts.manual.toLocaleString()}</b>
-          <span style={{ color: '#64748b' }}>
+          <b className="text-[#334155] dark:text-[#cbd5e1]">{summaryCounts.manual.toLocaleString()}</b>
+          <span className="text-[#64748b] dark:text-[#94a3b8]">
             <UserX size={13} /> Added by team
           </span>
         </article>
       </section>
 
       {/* Reason Tabs */}
-      <div className="section-tabs" style={{ marginBottom: '20px' }}>
+      <div className="section-tabs mb-5" >
         {reasonTabs.map((tab) => (
           <button
             key={tab.id}
@@ -344,7 +344,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
       {/* Error Alert */}
       {isError && (
-        <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+        <div className="transactional-error-banner mb-4"  role="alert">
           <AlertCircle size={18} />
           <div className="error-body">
             <strong>Failed to load suppression list:</strong>
@@ -437,13 +437,13 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                 <th>Reason</th>
                 <th>Note / Diagnostic</th>
                 <th>Suppressed At</th>
-                <th style={{ textAlign: 'right', width: '60px' }}>Actions</th>
+                <th className="text-right w-[60px]">Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={5} style={{ padding: 0 }}>
+                  <td colSpan={5} className="p-0">
                     <TableSkeleton rows={6} columns={5} showHeader={false} />
                   </td>
                 </tr>
@@ -464,13 +464,8 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                   return (
                     <tr
                       key={item.id || idx}
-                      className={isExpanded ? 'row-action-active' : ''}
-                      style={{
-                        cursor: 'pointer',
-                        position: 'relative',
-                        zIndex: isExpanded ? 100 : 1,
-                        backgroundColor: isExpanded ? '#f8fafc' : undefined,
-                      }}
+                      className={`${`${isExpanded ? 'row-action-active' : ''} cursor-pointer relative`} ${(isExpanded) ? "z-[100]" : "z-[1]"}`}
+                      style={{ backgroundColor: isExpanded ? '#f8fafc' : undefined }}
                       onClick={() => setViewTarget(item)}
                     >
                       <td>
@@ -489,40 +484,25 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                       </td>
                       <td>
                         <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            padding: '3px 9px',
-                            borderRadius: '999px',
-                            fontSize: '12px',
-                            fontWeight: 650,
-                            backgroundColor: badge.bg,
-                            color: badge.color,
-                            border: `1px solid ${badge.border}`,
-                          }}
+                          className="inline-flex items-center py-[3px] px-[9px] rounded-full text-[12px] font-[650]" style={{ backgroundColor: badge.bg, color: badge.color, border: `1px solid ${badge.border}` }}
                         >
                           {badge.label}
                         </span>
                       </td>
-                      <td style={{ maxWidth: '340px', color: '#475569', fontSize: '13px' }}>
+                      <td className="max-w-[340px] text-[#475569] dark:text-[#cbd5e1] text-[13px]">
                         <span
-                          style={{
-                            display: 'block',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                          }}
+                          className="block overflow-hidden text-ellipsis whitespace-nowrap"
                           title={item.note || ''}
                         >
-                          {item.note || <span style={{ color: '#94a3b8' }}>No note provided</span>}
+                          {item.note || <span className="text-[#94a3b8]">No note provided</span>}
                         </span>
                       </td>
-                      <td style={{ color: '#64748b', fontSize: '13px' }}>
+                      <td className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                         {formatDateTime(item.created_at)}
                       </td>
                       <td
-                        className="row-action-cell"
-                        style={{ textAlign: 'right', position: 'relative' }}
+                        className="row-action-cell text-right relative"
+                        
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -622,19 +602,19 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(480px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-suppression-title"
-            style={{ width: 'min(480px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={addMutation.isPending}
               onClick={() => setAddModalOpen(false)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -651,20 +631,9 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
             {addError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '14px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mb-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{addError}</span>
               </div>
             )}
@@ -672,7 +641,7 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
             <form onSubmit={handleSubmitAdd} className="dialog-form">
               <label>
                 <span>
-                  Email address <strong style={{ color: '#ef4444' }}>*</strong>
+                  Email address <strong className="text-[#ef4444]">*</strong>
                 </span>
                 <input
                   type="email"
@@ -696,11 +665,11 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                 />
               </label>
 
-              <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+              <div className="flex gap-2 mt-2.5">
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ flex: 1 }}
+                  className="button button-secondary flex-1"
+                  
                   disabled={addMutation.isPending}
                   onClick={() => setAddModalOpen(false)}
                 >
@@ -708,8 +677,8 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                 </button>
                 <button
                   type="submit"
-                  className="button button-primary"
-                  style={{ flex: 1 }}
+                  className="button button-primary flex-1"
+                  
                   disabled={addMutation.isPending}
                 >
                   {addMutation.isPending ? (
@@ -739,18 +708,18 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
           }}
         >
           <section
-            className="action-dialog action-dialog-lg"
+            className="action-dialog action-dialog-lg w-[min(500px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="suppression-details-title"
-            style={{ width: 'min(500px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               onClick={() => setViewTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -764,82 +733,51 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
             <div className="modal-details-body">
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Suppression ID</span>
-                <code style={{ fontSize: '12px', color: '#0f172a', wordBreak: 'break-all' }}>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Suppression ID</span>
+                <code className="text-[12px] text-[#0f172a] dark:text-[#f8fafc] break-all">
                   {viewTarget.id}
                 </code>
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between items-center py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Reason</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Reason</span>
                 <StatusBadge status={viewTarget.reason || 'manual'} />
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '4px',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex flex-col gap-1 py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Note / Diagnostic</span>
-                <span style={{ fontSize: '13.5px', color: '#0f172a', lineHeight: 1.5 }}>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Note / Diagnostic</span>
+                <span className="text-[13.5px] text-[#0f172a] dark:text-[#f8fafc] leading-[1.5]">
                   {viewTarget.note || 'No note provided'}
                 </span>
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Suppressed At</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Suppressed At</span>
                 <span>{formatDateTime(viewTarget.created_at)}</span>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 onClick={() => setViewTarget(null)}
               >
                 Close
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{
-                  flex: 1,
-                  backgroundColor: '#dc2626',
-                  borderColor: '#dc2626',
-                  color: '#fff',
-                }}
+                className="button button-primary flex-1 bg-[#dc2626] border-[#dc2626] text-[#fff]"
+                
                 onClick={() => {
                   const target = viewTarget
                   setViewTarget(null)
@@ -869,27 +807,27 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
           }}
         >
           <section
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm w-[min(420px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-suppression-title"
-            style={{ width: 'min(420px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={deleteMutation.isPending}
               onClick={() => setDeleteTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
 
-            <div className="dialog-icon" style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}>
+            <div className="dialog-icon bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626]" >
               <Trash2 size={19} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               REMOVE SUPPRESSION
             </div>
             <h2 id="delete-suppression-title">Remove from suppression list</h2>
@@ -900,29 +838,18 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
             {deleteError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginTop: '12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mt-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{deleteError}</span>
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 disabled={deleteMutation.isPending}
                 onClick={() => setDeleteTarget(null)}
               >
@@ -930,13 +857,8 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{
-                  flex: 1,
-                  backgroundColor: '#dc2626',
-                  borderColor: '#dc2626',
-                  color: '#fff',
-                }}
+                className="button button-primary flex-1 bg-[#dc2626] border-[#dc2626] text-[#fff]"
+                
                 disabled={deleteMutation.isPending}
                 onClick={handleConfirmDelete}
               >

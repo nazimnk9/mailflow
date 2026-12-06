@@ -191,7 +191,7 @@ export function DomainsManagement({
 
         {/* If Domain Was Just Created: Show newly generated DNS Records */}
         {createdDomain ? (
-          <section className="domain-detail-card" style={{ marginTop: '20px' }}>
+          <section className="domain-detail-card mt-5" >
             <div className="domain-card-heading">
               <span className="domain-card-icon">
                 <CheckCircle2 size={18} className="text-emerald-500" />
@@ -207,7 +207,7 @@ export function DomainsManagement({
               </span>
             </div>
 
-            <div className="dns-table-heading" style={{ marginTop: '16px' }}>
+            <div className="dns-table-heading mt-4" >
               <div>
                 <h3>Required DNS Records</h3>
                 <p>
@@ -228,17 +228,17 @@ export function DomainsManagement({
                   />
                 ))
               ) : (
-                <div style={{ padding: '24px', textAlign: 'center', color: '#64748b' }}>
+                <div className="p-6 text-center text-[#64748b] dark:text-[#94a3b8]">
                   No DNS records generated. Please contact support.
                 </div>
               )}
             </div>
 
-            <div className="domain-card-foot" style={{ marginTop: '20px' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="domain-card-foot mt-5" >
+              <span className="flex items-center gap-1.5">
                 <Info size={14} /> DNS verification can take a few minutes to propagate worldwide.
               </span>
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className="flex gap-2.5">
                 <button
                   className="button button-secondary"
                   onClick={() => {
@@ -265,7 +265,7 @@ export function DomainsManagement({
               </div>
             </div>
 
-            <form onSubmit={handleCreateDomain} style={{ marginTop: '14px' }}>
+            <form onSubmit={handleCreateDomain} className="mt-3.5">
               <label className="domain-form-label">
                 <span>Domain name</span>
                 <input
@@ -293,7 +293,7 @@ export function DomainsManagement({
                 </div>
               )}
 
-              <div className="domain-add-step" style={{ marginTop: '24px' }}>
+              <div className="domain-add-step mt-6" >
                 <span>2</span>
                 <div>
                   <b>Generate DNS Records</b>
@@ -303,7 +303,7 @@ export function DomainsManagement({
                 </div>
               </div>
 
-              <div style={{ marginTop: '20px' }}>
+              <div className="mt-5">
                 {(() => {
                   const isDomainEmpty = !domainNameInput.trim()
                   const isSubmitDisabled = isDomainEmpty || createDomainMutation.isPending
@@ -351,7 +351,7 @@ export function DomainsManagement({
             placement.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+        <div className="flex gap-2.5 items-center">
           <button
             type="button"
             className="button button-secondary"
@@ -392,7 +392,7 @@ export function DomainsManagement({
             <small>Verified domains</small>
             <b>{verifiedDomains} of {totalDomains}</b>
           </div>
-          <span className="domain-summary-change" style={{ color: '#16a34a' }}>
+          <span className="domain-summary-change text-[#16a34a]" >
             {totalDomains > 0 && verifiedDomains === totalDomains
               ? 'All verified'
               : `${verifiedDomains} ready`}
@@ -407,7 +407,7 @@ export function DomainsManagement({
             <small>Pending DNS</small>
             <b>{pendingDomains} domains</b>
           </div>
-          <span className="domain-summary-change" style={{ color: '#d97706' }}>
+          <span className="domain-summary-change text-[#d97706]" >
             {pendingDomains > 0 ? 'Action required' : 'None pending'}
           </span>
         </article>
@@ -482,7 +482,7 @@ export function DomainsManagement({
             const recordsCount = domain.dns_records?.length || 0
 
             return (
-              <section key={domain.id} className="domain-detail-card" style={{ marginBottom: '16px' }}>
+              <section key={domain.id} className="domain-detail-card mb-4" >
                 {/* Domain Header Row */}
                 <div className="domain-card-heading">
                   <span className="domain-card-icon">
@@ -538,7 +538,7 @@ export function DomainsManagement({
                 {/* Inline DNS Records Viewer when active */}
                 {isInspecting && (
                   <div className="domain-inspected-box">
-                    <div className="dns-table-heading" style={{ marginTop: '16px' }}>
+                    <div className="dns-table-heading mt-4" >
                       <div>
                         <h3>DNS authentication records for {domain.name}</h3>
                         <p>

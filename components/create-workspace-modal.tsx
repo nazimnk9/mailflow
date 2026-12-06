@@ -161,15 +161,15 @@ export function CreateWorkspaceModal({
       }}
     >
       <section
-        className="action-dialog"
-        style={{ maxWidth: '520px', width: '100%' }}
+        className="action-dialog max-w-[520px] w-full"
+        
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-workspace-title"
       >
         <div className="dialog-head">
           <div>
-            <div className="page-eyebrow" style={{ marginBottom: '2px' }}>
+            <div className="page-eyebrow mb-0.5" >
               NEW WORKSPACE
             </div>
             <h2 id="create-workspace-title">Create a workspace</h2>
@@ -185,13 +185,13 @@ export function CreateWorkspaceModal({
           </button>
         </div>
 
-        <p className="dialog-copy" style={{ marginBottom: '16px' }}>
+        <p className="dialog-copy mb-4" >
           Set up a dedicated workspace with its own domains, contacts, campaigns, API keys, and
           team members.
         </p>
 
         {errorMsg && (
-          <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+          <div className="transactional-error-banner mb-4"  role="alert">
             <AlertCircle size={17} />
             <div className="error-body">
               <strong>Could not create workspace:</strong>
@@ -200,67 +200,46 @@ export function CreateWorkspaceModal({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {/* Workspace Logo Upload */}
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              padding: '12px 14px',
-              border: '1px solid #e2e8f0',
-              borderRadius: '10px',
-              backgroundColor: '#f8fafc',
-            }}
+            className="flex items-center justify-between gap-3 py-3 px-3.5 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a]"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="flex items-center gap-3">
               <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '10px',
-                  overflow: 'hidden',
-                  backgroundColor: '#1374f8',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontSize: '18px',
-                  fontWeight: 750,
-                  flexShrink: 0,
-                }}
+                className="w-[46px] h-[46px] rounded-[10px] overflow-hidden bg-[#1374f8] text-[#ffffff] grid place-items-center text-[18px] font-[750] shrink-0"
               >
                 {logoPreview ? (
                   <img
                     src={logoPreview}
                     alt="Workspace logo preview"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   (name.trim() || 'W').slice(0, 1).toUpperCase()
                 )}
               </div>
               <div>
-                <b style={{ display: 'block', fontSize: '13.5px', color: '#0f172a' }}>
+                <b className="block text-[13.5px] text-[#0f172a] dark:text-[#f8fafc]">
                   Workspace logo (optional)
                 </b>
-                <small style={{ color: '#64748b', fontSize: '12px' }}>
+                <small className="text-[#64748b] dark:text-[#94a3b8] text-[12px]">
                   PNG, JPG, GIF or WebP up to 2 MB
                 </small>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="flex items-center gap-1.5">
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="image/png,image/jpeg,image/gif,image/webp"
                 onChange={handleFileChange}
-                style={{ display: 'none' }}
+                className="hidden"
               />
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ minHeight: '32px', padding: '0 10px', fontSize: '12.5px' }}
+                className="button button-secondary min-h-8 py-0 px-2.5 text-[12.5px]"
+                
                 disabled={isSubmitting}
                 onClick={() => fileInputRef.current?.click()}
               >
@@ -270,8 +249,8 @@ export function CreateWorkspaceModal({
               {logoPreview && (
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ minHeight: '32px', padding: '0 8px' }}
+                  className="button button-secondary min-h-8 py-0 px-2"
+                  
                   disabled={isSubmitting}
                   onClick={() => {
                     if (logoPreview) URL.revokeObjectURL(logoPreview)
@@ -303,10 +282,10 @@ export function CreateWorkspaceModal({
           </label>
 
           {/* Optional Initial Team Invites */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div className="flex flex-col gap-2">
             <span className="ws-field-label">Invite team members (optional)</span>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <div className="ws-input-box" style={{ flex: '1 1 200px' }}>
+            <div className="flex gap-2 flex-wrap">
+              <div className="ws-input-box flex-[1_1_200px]" >
                 <Mail size={15} className="ws-field-icon" />
                 <input
                   type="email"
@@ -322,7 +301,7 @@ export function CreateWorkspaceModal({
                   }}
                 />
               </div>
-              <div className="ws-select-box" style={{ width: '132px' }}>
+              <div className="ws-select-box w-[132px]" >
                 <select
                   aria-label="Invite access role"
                   value={inviteAccess}
@@ -336,8 +315,8 @@ export function CreateWorkspaceModal({
               </div>
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ minHeight: '40px', padding: '0 12px' }}
+                className="button button-secondary min-h-10 py-0 px-3"
+                
                 disabled={isSubmitting || !inviteEmail.trim()}
                 onClick={handleAddInvite}
               >
@@ -347,22 +326,11 @@ export function CreateWorkspaceModal({
             </div>
 
             {pendingInvites.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px' }}>
+              <div className="flex flex-wrap gap-1.5 mt-1">
                 {pendingInvites.map((inv) => (
                   <span
                     key={inv.email}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      backgroundColor: '#eff6ff',
-                      border: '1px solid #bfdbfe',
-                      fontSize: '12px',
-                      color: '#1e40af',
-                      fontWeight: 600,
-                    }}
+                    className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)] text-[12px] text-[#1e40af] dark:text-[#93c5fd] font-semibold"
                   >
                     <span>
                       {inv.email} ({inv.access})
@@ -370,14 +338,7 @@ export function CreateWorkspaceModal({
                     <button
                       type="button"
                       aria-label={`Remove ${inv.email}`}
-                      style={{
-                        border: 0,
-                        background: 'transparent',
-                        cursor: 'pointer',
-                        display: 'grid',
-                        placeItems: 'center',
-                        padding: 0,
-                      }}
+                      className="border-0 bg-transparent cursor-pointer grid place-items-center p-0"
                       onClick={() =>
                         setPendingInvites((prev) => prev.filter((p) => p.email !== inv.email))
                       }
@@ -390,7 +351,7 @@ export function CreateWorkspaceModal({
             )}
           </div>
 
-          <div className="dialog-actions" style={{ marginTop: '4px' }}>
+          <div className="dialog-actions mt-1" >
             <button
               type="button"
               className="button button-secondary"

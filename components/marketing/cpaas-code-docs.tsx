@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Terminal,
 } from '@/components/solar-icons'
-import { SectionAccent3DScene } from '@/components/marketing/three-scenes'
+import { SectionAccent3DScene } from '@/components/marketing/lazy-3d'
 
 export type DocLang = 'Node.js' | 'Python' | 'cURL' | 'PHP'
 
@@ -602,8 +602,8 @@ export function CpaasCodeExplorer() {
       <div className="section-heading">
         <div className="eyebrow">DEVELOPER-FIRST CODE &amp; API DOCS</div>
         <h2>
-          <span className="cpaas-title-left" style={{ display: 'inline-block' }}>Integrate in minutes.</span>{' '}
-          <span className="cpaas-title-right" style={{ display: 'inline-block' }}>Understand every endpoint.</span>
+          <span className="cpaas-title-left inline-block" >Integrate in minutes.</span>{' '}
+          <span className="cpaas-title-right inline-block" >Understand every endpoint.</span>
         </h2>
         <p>
           Scroll or click through NanoMailer&apos;s real REST API, DNS verification, templates, campaigns, analytics, and

@@ -3,10 +3,13 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { QueryProvider } from '@/components/providers/query-provider'
 import { ThemeProvider } from '@/components/providers/theme-provider'
-import { LiquidButtonEnhancer } from '@/components/ui/liquid-button'
-import { Public3DBackground } from '@/components/marketing/public-3d-background'
-import { AnimatedScrollbar } from '@/components/ui/animated-scrollbar'
+import { AppEnhancers } from '@/components/providers/app-enhancers'
 import './globals.css'
+import './styles/tokens.css'
+import './styles/legacy-core.css'
+import './styles/legacy-features.css'
+import './styles/marketing-cpaas.css'
+import './styles/interactive-ui.css'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -79,9 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
           <QueryProvider>
-            <AnimatedScrollbar />
-            <Public3DBackground />
-            <LiquidButtonEnhancer />
+            <AppEnhancers />
             {children}
           </QueryProvider>
         </ThemeProvider>

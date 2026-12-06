@@ -300,13 +300,13 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
 
   if (wsLoading && !activeWorkspace) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        <div className="skeleton-card" style={{ padding: '18px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div className="flex flex-col gap-4">
+        <div className="skeleton-card p-[18px]" >
+          <div className="flex items-center gap-3">
             <Skeleton width={42} height={42} borderRadius={10} />
-            <div style={{ flex: 1 }}>
+            <div className="flex-1">
               <Skeleton width="35%" height={16} borderRadius={5} />
-              <Skeleton width="55%" height={12} borderRadius={4} style={{ marginTop: 8 }} />
+              <Skeleton width="55%" height={12} borderRadius={4} className="mt-2" />
             </div>
           </div>
         </div>
@@ -316,7 +316,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="flex flex-col gap-5">
       {panelError && (
         <div className="transactional-error-banner" role="alert">
           <AlertCircle size={17} />
@@ -336,17 +336,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
 
       {!canManage && activeWorkspace && (
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            padding: '12px 14px',
-            borderRadius: '10px',
-            border: '1px solid #fde68a',
-            backgroundColor: '#fffbeb',
-            color: '#92400e',
-            fontSize: '13.5px',
-          }}
+          className="flex items-center gap-2.5 py-3 px-3.5 rounded-[10px] border border-solid border-[#fde68a] dark:border-[rgba(245,158,11,0.35)] bg-[#fffbeb] dark:bg-[rgba(245,158,11,0.14)] text-[#92400e] dark:text-[#fbbf24] text-[13.5px]"
         >
           <Shield size={16} />
           <span>
@@ -359,65 +349,33 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
       {/* Workspace Identity & Image */}
       {activeWorkspace && (
         <div
-          style={{
-            padding: '18px',
-            border: '1px solid #e2e8f0',
-            borderRadius: '12px',
-            backgroundColor: '#f8fafc',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
-          }}
+          className="p-[18px] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px] bg-[#f8fafc] dark:bg-[#0f172a] flex flex-col gap-4"
         >
           <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '14px',
-            }}
+            className="flex items-center justify-between flex-wrap gap-3.5"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div className="flex items-center gap-3.5">
               <div
-                style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  backgroundColor: '#1374f8',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontSize: '20px',
-                  fontWeight: 750,
-                  flexShrink: 0,
-                }}
+                className="w-14 h-14 rounded-[12px] overflow-hidden bg-[#1374f8] text-[#ffffff] grid place-items-center text-[20px] font-[750] shrink-0"
               >
                 {activeWorkspace.image_url ? (
                   <img
                     src={activeWorkspace.image_url}
                     alt={activeWorkspace.name}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   (activeWorkspace.name || 'W').slice(0, 1).toUpperCase()
                 )}
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <b style={{ fontSize: '15px', color: '#0f172a' }}>{activeWorkspace.name}</b>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <b className="text-[15px] text-[#0f172a] dark:text-[#f8fafc]">{activeWorkspace.name}</b>
                   {canManage && !isEditingName && (
                     <button
                       type="button"
-                      className="button button-secondary"
-                      style={{
-                        minHeight: '26px',
-                        height: '26px',
-                        width: '26px',
-                        padding: 0,
-                        borderRadius: '6px',
-                      }}
+                      className="button button-secondary min-h-[26px] h-[26px] w-[26px] p-0 rounded-[6px]"
+                      
                       title="Edit workspace name"
                       aria-label="Edit workspace name"
                       onClick={() => {
@@ -430,19 +388,19 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
                   )}
                   <StatusBadge status={activeWorkspace.access.toUpperCase()} />
                 </div>
-                <small style={{ color: '#64748b', fontSize: '12.5px' }}>
+                <small className="text-[#64748b] dark:text-[#94a3b8] text-[12.5px]">
                   PNG, JPG, GIF or WebP up to 2 MB.
                 </small>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <div className="flex items-center gap-2 flex-wrap">
               <input
                 ref={imageInputRef}
                 type="file"
                 accept="image/png,image/jpeg,image/gif,image/webp"
                 onChange={handleUploadImage}
-                style={{ display: 'none' }}
+                className="hidden"
               />
               <button
                 type="button"
@@ -482,8 +440,8 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
               ) : (
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ color: '#dc2626' }}
+                  className="button button-secondary text-[#dc2626]"
+                  
                   title={
                     workspaces.length <= 1
                       ? "You can't delete your only workspace"
@@ -504,16 +462,9 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
           {isEditingName && (
             <form
               onSubmit={handleRenameWorkspace}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-end',
-                gap: '10px',
-                flexWrap: 'wrap',
-                paddingTop: '12px',
-                borderTop: '1px solid #e2e8f0',
-              }}
+              className="flex items-end gap-2.5 flex-wrap pt-3 border-t border-t-[#e2e8f0] dark:border-t-[#475569]"
             >
-              <label className="ws-field" style={{ flex: 1, minWidth: '220px' }}>
+              <label className="ws-field flex-1 min-w-[220px]" >
                 <span className="ws-field-label">Workspace name</span>
                 <div className="ws-input-box">
                   <Building2 size={15} className="ws-field-icon" />
@@ -559,34 +510,20 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
       {/* Pending Received Invitations */}
       {receivedInvitations.length > 0 && (
         <div
-          style={{
-            padding: '16px',
-            border: '1px solid #bfdbfe',
-            borderRadius: '12px',
-            backgroundColor: '#eff6ff',
-          }}
+          className="p-4 border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)] rounded-[12px] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]"
         >
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1e40af', marginBottom: '10px' }}>
+          <div className="text-[13.5px] font-bold text-[#1e40af] dark:text-[#93c5fd] mb-2.5">
             Invitations for you ({receivedInvitations.length})
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div className="flex flex-col gap-2">
             {receivedInvitations.map((inv) => (
               <div
                 key={inv.id}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '12px',
-                  padding: '10px 12px',
-                  backgroundColor: '#ffffff',
-                  borderRadius: '8px',
-                  border: '1px solid #dbeafe',
-                }}
+                className="flex items-center justify-between gap-3 py-2.5 px-3 bg-[#ffffff] dark:bg-[#111827] rounded-[8px] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)]"
               >
                 <div>
-                  <b style={{ fontSize: '13.5px', color: '#0f172a' }}>{inv.name}</b>
-                  <small style={{ display: 'block', fontSize: '12px', color: '#64748b' }}>
+                  <b className="text-[13.5px] text-[#0f172a] dark:text-[#f8fafc]">{inv.name}</b>
+                  <small className="block text-[12px] text-[#64748b] dark:text-[#94a3b8]">
                     Role: {inv.access} · Expires {new Date(inv.expires_at).toLocaleDateString()}
                   </small>
                 </div>
@@ -607,35 +544,22 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
 
       {/* Members List */}
       <div
-        style={{
-          border: '1px solid #e2e8f0',
-          borderRadius: '12px',
-          backgroundColor: '#ffffff',
-          overflow: 'hidden',
-        }}
+        className="border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px] bg-[#ffffff] dark:bg-[#111827] overflow-hidden"
       >
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '10px',
-            padding: '14px 16px',
-            borderBottom: '1px solid #e2e8f0',
-          }}
+          className="flex items-center justify-between flex-wrap gap-2.5 py-3.5 px-4 border-b border-b-[#e2e8f0] dark:border-b-[#475569]"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="flex items-center gap-2">
             <Users size={16} />
-            <b style={{ fontSize: '14px', color: '#0f172a' }}>
+            <b className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
               Workspace Members ({members.length})
             </b>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              className="button button-secondary"
-              style={{ minHeight: '32px', padding: '0 10px', fontSize: '12.5px' }}
+              className="button button-secondary min-h-8 py-0 px-2.5 text-[12.5px]"
+              
               disabled={membersFetching}
               onClick={() => refetchMembers()}
             >
@@ -645,8 +569,8 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
             {canManage && (
               <button
                 type="button"
-                className="button button-primary"
-                style={{ minHeight: '32px', padding: '0 12px', fontSize: '12.5px' }}
+                className="button button-primary min-h-8 py-0 px-3 text-[12.5px]"
+                
                 onClick={() => setIsInvitingMember((prev) => !prev)}
               >
                 {isInvitingMember ? <X size={13} /> : <Plus size={13} />}
@@ -660,17 +584,9 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
         {isInvitingMember && canManage && (
           <form
             onSubmit={handleInviteMember}
-            style={{
-              padding: '14px 16px',
-              borderBottom: '1px solid #e2e8f0',
-              backgroundColor: '#f8fafc',
-              display: 'flex',
-              alignItems: 'flex-end',
-              gap: '10px',
-              flexWrap: 'wrap',
-            }}
+            className="py-3.5 px-4 border-b border-b-[#e2e8f0] dark:border-b-[#475569] bg-[#f8fafc] dark:bg-[#0f172a] flex items-end gap-2.5 flex-wrap"
           >
-            <label className="ws-field" style={{ flex: '1 1 230px' }}>
+            <label className="ws-field flex-[1_1_230px]" >
               <span className="ws-field-label">Member email</span>
               <div className="ws-input-box">
                 <Mail size={15} className="ws-field-icon" />
@@ -685,7 +601,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
                 />
               </div>
             </label>
-            <label className="ws-field" style={{ width: '165px' }}>
+            <label className="ws-field w-[165px]" >
               <span className="ws-field-label">Access role</span>
               <div className="ws-select-box">
                 <select
@@ -726,11 +642,11 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
         )}
 
         {membersLoading ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#64748b', fontSize: '13.5px' }}>
+          <div className="p-6 text-center text-[#64748b] dark:text-[#94a3b8] text-[13.5px]">
             Loading members…
           </div>
         ) : members.length === 0 ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#64748b', fontSize: '13.5px' }}>
+          <div className="p-6 text-center text-[#64748b] dark:text-[#94a3b8] text-[13.5px]">
             No members found.
           </div>
         ) : (
@@ -738,29 +654,21 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
             {members.map((member, idx) => (
               <div
                 key={member.id}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '12px',
-                  flexWrap: 'wrap',
-                  padding: '12px 16px',
-                  borderTop: idx > 0 ? '1px solid #f0f2f5' : 'none',
-                }}
+                className={`flex items-center justify-between gap-3 flex-wrap py-3 px-4 ${(idx > 0) ? "border-t border-t-[#f0f2f5] dark:border-t-[#475569]" : "border-t-0"}`} 
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                <div className="flex items-center gap-2.5 min-w-0">
                   <span className="user-avatar">
                     {(member.full_name || member.email || 'M').slice(0, 2).toUpperCase()}
                   </span>
-                  <div style={{ minWidth: 0 }}>
-                    <b style={{ display: 'block', fontSize: '13.5px', color: '#0f172a' }}>
+                  <div className="min-w-0">
+                    <b className="block text-[13.5px] text-[#0f172a] dark:text-[#f8fafc]">
                       {member.full_name || member.email}
                     </b>
-                    <small style={{ color: '#64748b', fontSize: '12.5px' }}>{member.email}</small>
+                    <small className="text-[#64748b] dark:text-[#94a3b8] text-[12.5px]">{member.email}</small>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="flex items-center gap-2">
                   {member.access === 'owner' ? (
                     <StatusBadge status="Owner" />
                   ) : (
@@ -786,8 +694,8 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
                       {canManage && (
                         <button
                           type="button"
-                          className="button button-secondary"
-                          style={{ minHeight: '32px', padding: '0 10px', color: '#dc2626' }}
+                          className="button button-secondary min-h-8 py-0 px-2.5 text-[#dc2626]"
+                          
                           title="Remove member"
                           disabled={removeMemberMutation.isPending}
                           onClick={() => handleRemoveMember(member.id, member.email)}
@@ -807,41 +715,29 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
       {/* Sent Invitations */}
       {sentInvitations.length > 0 && (
         <div
-          style={{
-            border: '1px solid #e2e8f0',
-            borderRadius: '12px',
-            backgroundColor: '#ffffff',
-            overflow: 'hidden',
-          }}
+          className="border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px] bg-[#ffffff] dark:bg-[#111827] overflow-hidden"
         >
-          <div style={{ padding: '12px 16px', borderBottom: '1px solid #e2e8f0' }}>
-            <b style={{ fontSize: '14px', color: '#0f172a' }}>
+          <div className="py-3 px-4 border-b border-b-[#e2e8f0] dark:border-b-[#475569]">
+            <b className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
               Pending Sent Invitations ({sentInvitations.length})
             </b>
           </div>
           {sentInvitations.map((inv, idx) => (
             <div
               key={inv.id}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-                padding: '11px 16px',
-                borderTop: idx > 0 ? '1px solid #f0f2f5' : 'none',
-              }}
+              className={`flex items-center justify-between gap-3 py-[11px] px-4 ${(idx > 0) ? "border-t border-t-[#f0f2f5] dark:border-t-[#475569]" : "border-t-0"}`} 
             >
               <div>
-                <b style={{ fontSize: '13.5px', color: '#0f172a' }}>{inv.email}</b>
-                <small style={{ display: 'block', fontSize: '12px', color: '#64748b' }}>
+                <b className="text-[13.5px] text-[#0f172a] dark:text-[#f8fafc]">{inv.email}</b>
+                <small className="block text-[12px] text-[#64748b] dark:text-[#94a3b8]">
                   Role: {inv.access} · Expires {new Date(inv.expires_at).toLocaleDateString()}
                 </small>
               </div>
               {canManage && (
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ minHeight: '32px', padding: '0 10px', color: '#dc2626' }}
+                  className="button button-secondary min-h-8 py-0 px-2.5 text-[#dc2626]"
+                  
                   disabled={revokeInvitationMutation.isPending}
                   onClick={() => handleRevokeInvitation(inv.id)}
                 >
@@ -934,7 +830,7 @@ export function WorkspaceSettingsPanel({ onAction }: { onAction: (msg: string) =
               templates, and team memberships will be removed.
             </p>
             {deleteError && (
-              <div className="transactional-error-banner" style={{ marginBottom: '14px' }} role="alert">
+              <div className="transactional-error-banner mb-3.5"  role="alert">
                 <AlertCircle size={16} />
                 <div className="error-body">
                   <p>{deleteError}</p>

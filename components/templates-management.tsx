@@ -292,7 +292,7 @@ function TemplatesListView({
           <p>Design, customize, and version reusable responsive email templates.</p>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="flex gap-2 items-center flex-wrap">
           <button
             type="button"
             className="button button-secondary"
@@ -306,29 +306,29 @@ function TemplatesListView({
           </button>
           <button
             type="button"
-            className="button button-secondary"
+            className="button button-secondary inline-flex items-center gap-1.5"
             onClick={() => setShowPresetsDrawer(!showPresetsDrawer)}
             title="Browse Quick Start Library Presets"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            
           >
             <Sparkles size={14} className="text-amber-500" />
             <span>{showPresetsDrawer ? 'Close Presets' : 'Quick Presets'}</span>
           </button>
           <button
             type="button"
-            className="button button-primary"
+            className="button button-primary inline-flex items-center gap-1.5"
             onClick={() => onCreateNew('visual_builder')}
             title="Create visually with Drag & Drop blocks"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            
           >
             <Sparkles size={15} /> Visual Builder
           </button>
           <button
             type="button"
-            className="button button-secondary"
+            className="button button-secondary inline-flex items-center gap-1.5"
             onClick={() => onCreateNew('rich_code')}
             title="Create with HTML / Rich Text editor"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            
           >
             <Code2 size={15} /> Code Editor
           </button>
@@ -337,7 +337,7 @@ function TemplatesListView({
 
       {/* Quick Start Presets Drawer on Dashboard */}
       {showPresetsDrawer && (
-        <div className="preset-picker-drawer" style={{ marginBottom: '20px' }}>
+        <div className="preset-picker-drawer mb-5" >
           <div className="drawer-header">
             <div>
               <strong>Quick Start Library Presets</strong>
@@ -375,7 +375,7 @@ function TemplatesListView({
       {/* Top Metrics Cards */}
       <div className="templates-metrics-grid">
         <article className="template-metric-card">
-          <div className="metric-icon-wrap" style={{ backgroundColor: '#eff6ff', color: '#1374f8' }}>
+          <div className="metric-icon-wrap bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#1374f8]" >
             <LayoutTemplate size={20} />
           </div>
           <div>
@@ -385,7 +385,7 @@ function TemplatesListView({
         </article>
 
         <article className="template-metric-card">
-          <div className="metric-icon-wrap" style={{ backgroundColor: '#f5f3ff', color: '#7c3aed' }}>
+          <div className="metric-icon-wrap bg-[#f5f3ff] dark:bg-[rgba(139,92,246,0.15)] text-[#7c3aed]" >
             <Sparkles size={20} />
           </div>
           <div>
@@ -395,7 +395,7 @@ function TemplatesListView({
         </article>
 
         <article className="template-metric-card">
-          <div className="metric-icon-wrap" style={{ backgroundColor: '#ecfdf5', color: '#059669' }}>
+          <div className="metric-icon-wrap bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)] text-[#059669]" >
             <FileCode size={20} />
           </div>
           <div>
@@ -494,7 +494,7 @@ function TemplatesListView({
               ? 'Try adjusting your search query or filter to find what you are looking for.'
               : 'Create custom email layouts with rich formatting, responsive styles, and dynamic merge tags.'}
           </p>
-          <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
+          <div className="flex gap-2.5 mt-4">
             {search ? (
               <button
                 type="button"
@@ -617,7 +617,7 @@ function TemplatesListView({
                   </h3>
 
                   <p className="template-card-subject" title={template.subject || 'No subject'}>
-                    <FileText size={13} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <FileText size={13} className="shrink-0 mt-0.5" />
                     <span>{template.subject || 'No default subject line'}</span>
                   </p>
 
@@ -651,7 +651,7 @@ function TemplatesListView({
                 <th>Default Subject</th>
                 <th>Version</th>
                 <th>Last Modified</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th className="text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -685,7 +685,7 @@ function TemplatesListView({
                     </td>
                     <td>
                       <span className="table-subject-cell">
-                        {template.subject || <span style={{ color: '#94a3b8' }}>None</span>}
+                        {template.subject || <span className="text-[#94a3b8]">None</span>}
                       </span>
                     </td>
                     <td>
@@ -696,7 +696,7 @@ function TemplatesListView({
                         {formatDate(template.updated_at || template.created_at)}
                       </span>
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td className="text-right">
                       <div className="table-actions-cell" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
@@ -1235,7 +1235,7 @@ function TemplateLivePreviewModal({
             </button>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div className="flex gap-2 items-center">
             <button type="button" className="button button-secondary text-xs" onClick={handleCopy}>
               {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
               <span>{copied ? 'Copied' : 'Copy HTML'}</span>
@@ -1344,7 +1344,7 @@ function TemplateVersionHistoryModal({
         {isLoading ? (
           <TableSkeleton rows={4} columns={3} showHeader={false} />
         ) : versions.length === 0 ? (
-          <div className="templates-state-box" style={{ padding: '30px' }}>
+          <div className="templates-state-box p-[30px]" >
             <History size={28} color="#94a3b8" />
             <p>This template currently has only its initial revision (v1).</p>
           </div>
@@ -1448,33 +1448,24 @@ function TemplateDeleteModal({
   return (
     <div className="dialog-backdrop" onClick={onClose}>
       <div
-        className="action-dialog template-delete-dialog"
+        className="action-dialog template-delete-dialog max-w-[440px]"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '440px' }}
+        
       >
         <button type="button" className="dialog-close" onClick={onClose} aria-label="Close">
           <X size={17} />
         </button>
 
-        <div style={{ textAlign: 'center', padding: '10px 0 16px' }}>
+        <div className="text-center pt-2.5 px-0 pb-4">
           <div
-            style={{
-              width: '46px',
-              height: '46px',
-              borderRadius: '50%',
-              backgroundColor: '#fee2e2',
-              color: '#dc2626',
-              display: 'grid',
-              placeItems: 'center',
-              margin: '0 auto 14px',
-            }}
+            className="w-[46px] h-[46px] rounded-full bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626] grid place-items-center mt-0 mx-auto mb-3.5"
           >
             <Trash2 size={22} />
           </div>
-          <h2 style={{ fontSize: '18px', fontWeight: 650, color: '#0f172a', margin: '0 0 8px' }}>
+          <h2 className="text-[18px] font-[650] text-[#0f172a] dark:text-[#f8fafc] mt-0 mx-0 mb-2">
             Delete “{template.name}”?
           </h2>
-          <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: 1.5, margin: 0 }}>
+          <p className="text-[13.5px] text-[#64748b] dark:text-[#94a3b8] leading-[1.5] m-0">
             This action cannot be undone. Any campaigns or workflows that reference this template
             will no longer be linked to it.
           </p>
@@ -1482,18 +1473,7 @@ function TemplateDeleteModal({
 
         {errorMsg && (
           <div
-            style={{
-              margin: '0 0 14px',
-              padding: '10px 14px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fee2e2',
-              borderRadius: '6px',
-              color: '#b91c1c',
-              fontSize: '13px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
+            className="mt-0 mx-0 mb-3.5 py-2.5 px-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fee2e2] dark:border-[rgba(239,68,68,0.35)] rounded-[6px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px] flex items-center gap-1.5"
           >
             <AlertCircle size={15} />
             <span>{errorMsg}</span>
@@ -1501,14 +1481,7 @@ function TemplateDeleteModal({
         )}
 
         <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            gap: '10px',
-            marginTop: '16px',
-            paddingTop: '16px',
-            borderTop: '1px solid #e2e8f0',
-          }}
+          className="flex justify-end gap-2.5 mt-4 pt-4 border-t border-t-[#e2e8f0] dark:border-t-[#475569]"
         >
           <button
             type="button"
@@ -1520,8 +1493,8 @@ function TemplateDeleteModal({
           </button>
           <button
             type="button"
-            className="button"
-            style={{ backgroundColor: '#dc2626', color: '#fff', border: '1px solid #dc2626' }}
+            className="button bg-[#dc2626] text-[#fff] border border-solid border-[#dc2626]"
+            
             onClick={handleConfirm}
             disabled={deleteMutation.isPending}
           >

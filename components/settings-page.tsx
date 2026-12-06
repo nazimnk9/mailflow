@@ -273,7 +273,7 @@ export function SettingsPage({
                   : 'Only administrators can update workspace-wide settings.'}
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="flex items-center gap-2">
               {saved && (
                 <span className="settings-saved">
                   <Check size={13} /> Saved
@@ -314,16 +314,16 @@ export function SettingsPage({
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div className="flex flex-col gap-5">
                 {/* Avatar Management Card */}
                 <div className="settings-avatar-card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <div className="flex items-center gap-3.5">
                     <div className="settings-avatar-circle">
                       {profile?.avatar_url ? (
                         <img
                           src={profile.avatar_url}
                           alt={profile.full_name || 'Profile avatar'}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          className="w-full h-full object-cover"
                         />
                       ) : (
                         <span>{initials}</span>
@@ -340,12 +340,12 @@ export function SettingsPage({
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <div className="flex items-center gap-2 flex-wrap">
                     <input
                       ref={fileInputRef}
                       type="file"
                       accept="image/png,image/jpeg,image/gif,image/webp"
-                      style={{ display: 'none' }}
+                      className="hidden"
                       onChange={handleAvatarFileChange}
                     />
                     <button
@@ -370,8 +370,8 @@ export function SettingsPage({
                     {profile?.avatar_url && (
                       <button
                         type="button"
-                        className="button button-secondary"
-                        style={{ color: '#dc2626', borderColor: '#fecaca' }}
+                        className="button button-secondary text-[#dc2626] border-[#fecaca] dark:border-[rgba(239,68,68,0.35)]"
+                        
                         disabled={uploadAvatarMutation.isPending || deleteAvatarMutation.isPending}
                         onClick={() => {
                           setAvatarError(null)
@@ -387,17 +387,7 @@ export function SettingsPage({
 
                 {avatarError && (
                   <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '9px 12px',
-                      backgroundColor: '#fef2f2',
-                      border: '1px solid #fecaca',
-                      borderRadius: '8px',
-                      color: '#b91c1c',
-                      fontSize: '13px',
-                    }}
+                    className="flex items-center gap-2 py-[9px] px-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
                   >
                     <AlertCircle size={15} />
                     <span>{avatarError}</span>
@@ -406,17 +396,7 @@ export function SettingsPage({
 
                 {formError && (
                   <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '9px 12px',
-                      backgroundColor: '#fef2f2',
-                      border: '1px solid #fecaca',
-                      borderRadius: '8px',
-                      color: '#b91c1c',
-                      fontSize: '13px',
-                    }}
+                    className="flex items-center gap-2 py-[9px] px-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
                   >
                     <AlertCircle size={15} />
                     <span>{formError}</span>
@@ -457,18 +437,11 @@ export function SettingsPage({
                     </label>
 
                     <label>
-                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span className="flex items-center justify-between">
                         <span>Email address</span>
                         {profile?.is_verified && (
                           <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              fontSize: '11.5px',
-                              fontWeight: 600,
-                              color: '#15803d',
-                            }}
+                            className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#15803d] dark:text-[#6ee7b7]"
                           >
                             <CheckCircle2 size={12} /> Verified
                           </span>
@@ -537,20 +510,13 @@ export function SettingsPage({
 
                     <div className="settings-readonly-item">
                       <span
-                        className="settings-readonly-label"
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                        className="settings-readonly-label flex items-center justify-between"
+                        
                       >
                         <span>Email address</span>
                         {profile?.is_verified && (
                           <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              fontSize: '11.5px',
-                              fontWeight: 600,
-                              color: '#15803d',
-                            }}
+                            className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#15803d] dark:text-[#6ee7b7]"
                           >
                             <CheckCircle2 size={12} /> Verified
                           </span>
@@ -723,27 +689,27 @@ export function SettingsPage({
           }}
         >
           <section
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm w-[min(420px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="remove-avatar-title"
-            style={{ width: 'min(420px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={deleteAvatarMutation.isPending}
               onClick={() => setRemoveAvatarModalOpen(false)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
 
-            <div className="dialog-icon" style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}>
+            <div className="dialog-icon bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626]" >
               <Trash2 size={19} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               REMOVE AVATAR
             </div>
             <h2 id="remove-avatar-title">Remove profile picture</h2>
@@ -754,29 +720,18 @@ export function SettingsPage({
 
             {avatarError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginTop: '12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mt-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{avatarError}</span>
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 disabled={deleteAvatarMutation.isPending}
                 onClick={() => setRemoveAvatarModalOpen(false)}
               >
@@ -784,8 +739,8 @@ export function SettingsPage({
               </button>
               <button
                 type="button"
-                className="button button-danger"
-                style={{ flex: 1 }}
+                className="button button-danger flex-1"
+                
                 disabled={deleteAvatarMutation.isPending}
                 onClick={handleDeleteAvatar}
               >

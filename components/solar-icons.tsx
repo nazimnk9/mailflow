@@ -34,8 +34,8 @@ function createSolarIcon(name: string) {
         width={size}
         height={size}
         color={color ?? fill}
-        className={className}
-        style={{ flexShrink: 0, ...style }}
+        className={`${className} shrink-0`}
+        style={{ ...style }}
         aria-hidden={ariaHidden}
         aria-label={ariaLabel}
       />
@@ -102,8 +102,8 @@ export function Code2({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
-      style={{ flexShrink: 0, ...style }}
+      className={`${className} shrink-0`}
+      style={{ ...style }}
       aria-hidden={ariaHidden}
       aria-label={ariaLabel}
     >

@@ -883,8 +883,8 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
               {attachments.length > 0 && (
                 <button
                   type="button"
-                  className="text-link text-xs"
-                  style={{ color: '#dc2626' }}
+                  className="text-link text-xs text-[#dc2626]"
+                  
                   onClick={clearAllAttachments}
                 >
                   Clear all
@@ -897,7 +897,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
               ref={fileInputRef}
               type="file"
               multiple
-              style={{ display: 'none' }}
+              className="hidden"
               onChange={(e) => {
                 if (e.target.files && e.target.files.length > 0) {
                   handleFiles(e.target.files)
@@ -956,10 +956,10 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
 
                   return (
                     <div
-                      className="attachment-card"
+                      className="attachment-card cursor-pointer"
                       key={att.id}
                       onClick={() => openAttachmentPreview(attachments, idx, 'Composer Attachment')}
-                      style={{ cursor: 'pointer' }}
+                      
                     >
                       <div className="attachment-card-thumb">
                         {isImg && imgSrc ? (
@@ -1070,9 +1070,9 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
         ) : (
           recentMails.map((mail) => (
             <div
-              className="transactional-event-row"
+              className="transactional-event-row cursor-pointer"
               key={mail.id}
-              style={{ cursor: 'pointer' }}
+              
               onClick={(e) => {
                 const target = e.target as HTMLElement
                 if (target.closest('a') || target.closest('button')) return

@@ -168,35 +168,22 @@ export function AnalyticsPage({
       {/* Page Heading or Embedded Toolbar */}
       {embedded ? (
         <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '12px',
-            marginBottom: '16px',
-          }}
+          className="flex items-center justify-between flex-wrap gap-3 mb-4"
         >
           <div>
-            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#0f172a' }}>
+            <h2 className="m-0 text-[18px] font-bold text-[#0f172a] dark:text-[#f8fafc]">
               Delivery Analytics
             </h2>
-            <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#64748b' }}>
+            <p className="mt-0.5 mx-0 mb-0 text-[13px] text-[#64748b] dark:text-[#94a3b8]">
               Live delivery performance, bounce &amp; failure trends, and per-domain health over the
               last {days} days.
             </p>
           </div>
 
-          <div className="page-heading-actions" style={{ alignItems: 'center' }}>
+          <div className="page-heading-actions items-center" >
             {/* Days selector matching API [7, 30, 90] */}
             <div
-              style={{
-                display: 'inline-flex',
-                padding: '3px',
-                backgroundColor: '#f1f5f9',
-                borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-              }}
+              className="inline-flex p-[3px] bg-[#f1f5f9] dark:bg-[#0f172a] rounded-[8px] border border-solid border-[#e2e8f0] dark:border-[#475569]"
               role="group"
               aria-label="Select time range"
             >
@@ -208,18 +195,7 @@ export function AnalyticsPage({
                     setDays(d)
                     setDailyPagination((prev) => ({ ...prev, pageIndex: 0 }))
                   }}
-                  style={{
-                    padding: '5px 12px',
-                    fontSize: '13px',
-                    fontWeight: days === d ? 650 : 500,
-                    borderRadius: '6px',
-                    border: 'none',
-                    cursor: 'pointer',
-                    backgroundColor: days === d ? '#ffffff' : 'transparent',
-                    color: days === d ? '#0f172a' : '#64748b',
-                    boxShadow: days === d ? '0 1px 3px rgba(15, 23, 42, 0.08)' : 'none',
-                    transition: 'all 0.15s ease',
-                  }}
+                  className={`py-[5px] px-3 text-[13px] rounded-[6px] border-0 cursor-pointer transition-all duration-150 ${(days === d) ? "font-[650]" : "font-medium"} ${(days === d) ? "bg-[#ffffff] dark:bg-[#111827]" : "bg-transparent"} ${(days === d) ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"} ${(days === d) ? "shadow-[0_1px_3px_rgba(15,_23,_42,_0.08)]" : "shadow-none"}`} 
                 >
                   {d} Days
                 </button>
@@ -259,16 +235,10 @@ export function AnalyticsPage({
             </p>
           </div>
 
-          <div className="page-heading-actions" style={{ alignItems: 'center' }}>
+          <div className="page-heading-actions items-center" >
             {/* Days selector matching API [7, 30, 90] */}
             <div
-              style={{
-                display: 'inline-flex',
-                padding: '3px',
-                backgroundColor: '#f1f5f9',
-                borderRadius: '8px',
-                border: '1px solid #e2e8f0',
-              }}
+              className="inline-flex p-[3px] bg-[#f1f5f9] dark:bg-[#0f172a] rounded-[8px] border border-solid border-[#e2e8f0] dark:border-[#475569]"
               role="group"
               aria-label="Select time range"
             >
@@ -280,18 +250,7 @@ export function AnalyticsPage({
                     setDays(d)
                     setDailyPagination((prev) => ({ ...prev, pageIndex: 0 }))
                   }}
-                  style={{
-                    padding: '5px 12px',
-                    fontSize: '13px',
-                    fontWeight: days === d ? 650 : 500,
-                    borderRadius: '6px',
-                    border: 'none',
-                    cursor: 'pointer',
-                    backgroundColor: days === d ? '#ffffff' : 'transparent',
-                    color: days === d ? '#0f172a' : '#64748b',
-                    boxShadow: days === d ? '0 1px 3px rgba(15, 23, 42, 0.08)' : 'none',
-                    transition: 'all 0.15s ease',
-                  }}
+                  className={`py-[5px] px-3 text-[13px] rounded-[6px] border-0 cursor-pointer transition-all duration-150 ${(days === d) ? "font-[650]" : "font-medium"} ${(days === d) ? "bg-[#ffffff] dark:bg-[#111827]" : "bg-transparent"} ${(days === d) ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"} ${(days === d) ? "shadow-[0_1px_3px_rgba(15,_23,_42,_0.08)]" : "shadow-none"}`} 
                 >
                   {d} Days
                 </button>
@@ -322,7 +281,7 @@ export function AnalyticsPage({
 
       {/* Error Banner */}
       {isError && (
-        <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+        <div className="transactional-error-banner mb-4"  role="alert">
           <AlertCircle size={18} />
           <div className="error-body">
             <strong>Failed to load analytics:</strong>
@@ -340,11 +299,11 @@ export function AnalyticsPage({
 
       {/* Loading State */}
       {isLoading ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div className="flex flex-col gap-4">
           <MetricsRowSkeleton count={4} />
-          <div className="skeleton-card" style={{ padding: '20px' }}>
+          <div className="skeleton-card p-5" >
             <Skeleton width="28%" height={16} borderRadius={6} />
-            <Skeleton width="100%" height={220} borderRadius={10} style={{ marginTop: 14 }} />
+            <Skeleton width="100%" height={220} borderRadius={10} className="mt-3.5" />
           </div>
           <CardsGridSkeleton count={2} columns={2} cardHeight={160} />
         </div>
@@ -355,7 +314,7 @@ export function AnalyticsPage({
             <article>
               <small>Total Sent</small>
               <b>{totals.sent.toLocaleString()}</b>
-              <span style={{ color: sentDelta.positive ? '#15956d' : '#dc2626' }}>
+              <span className={(sentDelta.positive) ? "text-[#15956d]" : "text-[#dc2626]"}>
                 {sentDelta.positive ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
                 {sentDelta.label} vs prev {days}d ({previous.sent.toLocaleString()})
               </span>
@@ -364,7 +323,7 @@ export function AnalyticsPage({
             <article>
               <small>Delivered</small>
               <b>{totals.delivered.toLocaleString()}</b>
-              <span style={{ color: deliveredDelta.positive ? '#15956d' : '#dc2626' }}>
+              <span className={(deliveredDelta.positive) ? "text-[#15956d]" : "text-[#dc2626]"}>
                 {deliveredDelta.positive ? (
                   <ArrowUpRight size={12} />
                 ) : (
@@ -377,7 +336,7 @@ export function AnalyticsPage({
             <article>
               <small>Delivery Rate</small>
               <b>{deliveryRate.toFixed(1)}%</b>
-              <span style={{ color: deliveryRateDelta >= 0 ? '#15956d' : '#dc2626' }}>
+              <span className={(deliveryRateDelta >= 0) ? "text-[#15956d]" : "text-[#dc2626]"}>
                 {deliveryRateDelta >= 0 ? (
                   <ArrowUpRight size={12} />
                 ) : (
@@ -391,7 +350,7 @@ export function AnalyticsPage({
             <article>
               <small>Bounced ({bounceRate.toFixed(2)}%)</small>
               <b>{totals.bounced.toLocaleString()}</b>
-              <span style={{ color: bouncedDelta.positive && !bouncedDelta.neutral ? '#d97706' : '#15956d' }}>
+              <span className={(bouncedDelta.positive && !bouncedDelta.neutral) ? "text-[#d97706]" : "text-[#15956d]"}>
                 {bouncedDelta.positive ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
                 {bouncedDelta.label} vs prev {days}d ({previous.bounced.toLocaleString()})
               </span>
@@ -400,7 +359,7 @@ export function AnalyticsPage({
             <article>
               <small>Failed ({failRate.toFixed(2)}%)</small>
               <b>{totals.failed.toLocaleString()}</b>
-              <span style={{ color: failedDelta.positive && !failedDelta.neutral ? '#dc2626' : '#15956d' }}>
+              <span className={(failedDelta.positive && !failedDelta.neutral) ? "text-[#dc2626]" : "text-[#15956d]"}>
                 {failedDelta.positive ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
                 {failedDelta.label} vs prev {days}d ({previous.failed.toLocaleString()})
               </span>
@@ -408,8 +367,8 @@ export function AnalyticsPage({
           </section>
 
           {/* Daily Trend Chart */}
-          <section className="dashboard-panel analytics-chart-panel" style={{ marginTop: '14px' }}>
-            <div className="panel-heading" style={{ flexWrap: 'wrap', gap: '12px' }}>
+          <section className="dashboard-panel analytics-chart-panel mt-3.5" >
+            <div className="panel-heading flex-wrap gap-3" >
               <div>
                 <h2>Daily delivery trend</h2>
                 <p>
@@ -417,7 +376,7 @@ export function AnalyticsPage({
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="flex items-center gap-3 flex-wrap">
                 {/* Series Legend Toggles */}
                 <div className="chart-legend">
                   <button
@@ -425,7 +384,7 @@ export function AnalyticsPage({
                     className={visibleSeries.sent ? 'legend-active' : ''}
                     onClick={() => toggleSeries('sent')}
                   >
-                    <i style={{ backgroundColor: '#6366f1' }} /> Sent
+                    <i className="bg-[#6366f1]" /> Sent
                   </button>
                   <button
                     type="button"
@@ -439,62 +398,32 @@ export function AnalyticsPage({
                     className={visibleSeries.bounced ? 'legend-active' : ''}
                     onClick={() => toggleSeries('bounced')}
                   >
-                    <i style={{ backgroundColor: '#f59e0b' }} /> Bounced
+                    <i className="bg-[#f59e0b]" /> Bounced
                   </button>
                   <button
                     type="button"
                     className={visibleSeries.failed ? 'legend-active' : ''}
                     onClick={() => toggleSeries('failed')}
                   >
-                    <i style={{ backgroundColor: '#ef4444' }} /> Failed
+                    <i className="bg-[#ef4444]" /> Failed
                   </button>
                 </div>
 
                 {/* Area / Bar Chart Switch */}
                 <div
-                  style={{
-                    display: 'inline-flex',
-                    padding: '2px',
-                    backgroundColor: '#f1f5f9',
-                    borderRadius: '7px',
-                    border: '1px solid #e2e8f0',
-                  }}
+                  className="inline-flex p-0.5 bg-[#f1f5f9] dark:bg-[#0f172a] rounded-[7px] border border-solid border-[#e2e8f0] dark:border-[#475569]"
                 >
                   <button
                     type="button"
                     onClick={() => setChartType('area')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '4px 9px',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      borderRadius: '5px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      backgroundColor: chartType === 'area' ? '#ffffff' : 'transparent',
-                      color: chartType === 'area' ? '#0f172a' : '#64748b',
-                    }}
+                    className={`inline-flex items-center gap-1 py-1 px-[9px] text-[12px] font-semibold rounded-[5px] border-0 cursor-pointer ${(chartType === 'area') ? "bg-[#ffffff] dark:bg-[#111827]" : "bg-transparent"} ${(chartType === 'area') ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"}`} 
                   >
                     <TrendingUp size={13} /> Area
                   </button>
                   <button
                     type="button"
                     onClick={() => setChartType('bar')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '4px 9px',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      borderRadius: '5px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      backgroundColor: chartType === 'bar' ? '#ffffff' : 'transparent',
-                      color: chartType === 'bar' ? '#0f172a' : '#64748b',
-                    }}
+                    className={`inline-flex items-center gap-1 py-1 px-[9px] text-[12px] font-semibold rounded-[5px] border-0 cursor-pointer ${(chartType === 'bar') ? "bg-[#ffffff] dark:bg-[#111827]" : "bg-transparent"} ${(chartType === 'bar') ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"}`} 
                   >
                     <BarChart3 size={13} /> Bar
                   </button>
@@ -504,17 +433,12 @@ export function AnalyticsPage({
 
             {chartData.length === 0 ? (
               <div
-                style={{
-                  padding: '48px 20px',
-                  textAlign: 'center',
-                  color: '#64748b',
-                  fontSize: '13.5px',
-                }}
+                className="py-12 px-5 text-center text-[#64748b] dark:text-[#94a3b8] text-[13.5px]"
               >
                 No daily activity recorded in the last {days} days.
               </div>
             ) : (
-              <div className="analytics-chart" style={{ height: '270px', marginTop: '12px' }}>
+              <div className="analytics-chart h-[270px] mt-3" >
                 <ResponsiveContainer width="100%" height="100%">
                   {chartType === 'area' ? (
                     <AreaChart data={chartData} margin={{ top: 12, right: 12, left: -14, bottom: 0 }}>
@@ -614,10 +538,10 @@ export function AnalyticsPage({
           </section>
 
           {/* Breakdown Grid: Domain Performance + Delivery Outcome Summary */}
-          <div className="analytics-breakdown" style={{ marginTop: '14px' }}>
+          <div className="analytics-breakdown mt-3.5" >
             {/* Domain Performance */}
-            <section className="dashboard-panel" style={{ padding: '16px' }}>
-              <div className="panel-heading" style={{ marginBottom: '12px' }}>
+            <section className="dashboard-panel p-4" >
+              <div className="panel-heading mb-3" >
                 <div>
                   <h2>Domain performance</h2>
                   <p>
@@ -631,8 +555,8 @@ export function AnalyticsPage({
               </div>
 
               {domainsList.length > 3 && (
-                <div style={{ marginBottom: '12px' }}>
-                  <label className="table-search-control" style={{ width: '100%' }}>
+                <div className="mb-3">
+                  <label className="table-search-control w-full" >
                     <Search size={14} aria-hidden="true" />
                     <input
                       placeholder="Filter domains…"
@@ -645,12 +569,7 @@ export function AnalyticsPage({
 
               {filteredDomains.length === 0 ? (
                 <div
-                  style={{
-                    padding: '28px 16px',
-                    textAlign: 'center',
-                    color: '#64748b',
-                    fontSize: '13px',
-                  }}
+                  className="py-7 px-4 text-center text-[#64748b] dark:text-[#94a3b8] text-[13px]"
                 >
                   <Globe2 size={24} className="mx-auto mb-2 text-slate-300" />
                   {domainsList.length === 0
@@ -658,7 +577,7 @@ export function AnalyticsPage({
                     : 'No domains match your search.'}
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div className="flex flex-col gap-2.5">
                   {filteredDomains.map((dom) => {
                     const rate = calcRate(dom.delivered, dom.sent)
                     const healthStatus =
@@ -666,72 +585,42 @@ export function AnalyticsPage({
                     return (
                       <div
                         key={dom.name}
-                        style={{
-                          padding: '12px 14px',
-                          border: '1px solid #e2e8f0',
-                          borderRadius: '10px',
-                          backgroundColor: '#f8fafc',
-                        }}
+                        className="py-3 px-3.5 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a]"
                       >
                         <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '10px',
-                            marginBottom: '8px',
-                          }}
+                          className="flex items-center justify-between gap-2.5 mb-2"
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div className="flex items-center gap-2">
                             <Globe2 size={15} className="text-blue-600" />
-                            <strong style={{ fontSize: '14px', color: '#0f172a' }}>{dom.name}</strong>
+                            <strong className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">{dom.name}</strong>
                           </div>
                           <StatusBadge status={healthStatus} />
                         </div>
 
                         <div
-                          style={{
-                            height: '6px',
-                            width: '100%',
-                            backgroundColor: '#e2e8f0',
-                            borderRadius: '999px',
-                            overflow: 'hidden',
-                            marginBottom: '8px',
-                          }}
+                          className="h-1.5 w-full bg-[#e2e8f0] dark:bg-[#1e293b] rounded-full overflow-hidden mb-2"
                         >
                           <div
-                            style={{
-                              height: '100%',
-                              width: `${Math.min(100, Math.max(0, rate))}%`,
-                              backgroundColor:
-                                rate >= 95 ? '#10b981' : rate >= 85 ? '#f59e0b' : '#ef4444',
-                              borderRadius: '999px',
-                            }}
+                            className="h-full rounded-full" style={{ width: `${Math.min(100, Math.max(0, rate))}%`, backgroundColor:
+                                rate >= 95 ? '#10b981' : rate >= 85 ? '#f59e0b' : '#ef4444' }}
                           />
                         </div>
 
                         <div
-                          style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            justifyContent: 'space-between',
-                            gap: '8px',
-                            fontSize: '12px',
-                            color: '#475569',
-                          }}
+                          className="flex flex-wrap justify-between gap-2 text-[12px] text-[#475569] dark:text-[#cbd5e1]"
                         >
                           <span>
                             Sent: <b>{dom.sent.toLocaleString()}</b>
                           </span>
                           <span>
-                            Delivered: <b style={{ color: '#059669' }}>{dom.delivered.toLocaleString()}</b>{' '}
+                            Delivered: <b className="text-[#059669]">{dom.delivered.toLocaleString()}</b>{' '}
                             ({rate.toFixed(1)}%)
                           </span>
                           <span>
-                            Bounced: <b style={{ color: '#d97706' }}>{dom.bounced.toLocaleString()}</b>
+                            Bounced: <b className="text-[#d97706]">{dom.bounced.toLocaleString()}</b>
                           </span>
                           <span>
-                            Failed: <b style={{ color: '#dc2626' }}>{dom.failed.toLocaleString()}</b>
+                            Failed: <b className="text-[#dc2626]">{dom.failed.toLocaleString()}</b>
                           </span>
                         </div>
                       </div>
@@ -742,8 +631,8 @@ export function AnalyticsPage({
             </section>
 
             {/* Period Comparison Summary */}
-            <section className="dashboard-panel" style={{ padding: '16px' }}>
-              <div className="panel-heading" style={{ marginBottom: '12px' }}>
+            <section className="dashboard-panel p-4" >
+              <div className="panel-heading mb-3" >
                 <div>
                   <h2>Outcome distribution</h2>
                   <p>Current {days} days vs previous {days} days</p>
@@ -753,7 +642,7 @@ export function AnalyticsPage({
                 </Link>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="flex flex-col gap-3">
                 {[
                   {
                     label: 'Delivered',
@@ -784,63 +673,34 @@ export function AnalyticsPage({
                   return (
                     <div
                       key={row.label}
-                      style={{
-                        padding: '12px 14px',
-                        border: '1px solid #e2e8f0',
-                        borderRadius: '10px',
-                        backgroundColor: '#ffffff',
-                      }}
+                      className="py-3 px-3.5 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] bg-[#ffffff] dark:bg-[#111827]"
                     >
                       <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          marginBottom: '6px',
-                        }}
+                        className="flex items-center justify-between mb-1.5"
                       >
                         <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '7px',
-                            fontSize: '13.5px',
-                            fontWeight: 600,
-                            color: '#0f172a',
-                          }}
+                          className="inline-flex items-center gap-[7px] text-[13.5px] font-semibold text-[#0f172a] dark:text-[#f8fafc]"
                         >
                           <Icon size={15} style={{ color: row.color }} />
                           {row.label}
                         </span>
-                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
+                        <span className="text-[13px] font-bold text-[#0f172a] dark:text-[#f8fafc]">
                           {row.current.toLocaleString()}{' '}
-                          <small style={{ fontWeight: 500, color: '#64748b' }}>
+                          <small className="font-medium text-[#64748b] dark:text-[#94a3b8]">
                             ({row.pct.toFixed(2)}%)
                           </small>
                         </span>
                       </div>
 
                       <div
-                        style={{
-                          height: '6px',
-                          width: '100%',
-                          backgroundColor: '#f1f5f9',
-                          borderRadius: '999px',
-                          overflow: 'hidden',
-                          marginBottom: '6px',
-                        }}
+                        className="h-1.5 w-full bg-[#f1f5f9] dark:bg-[#0f172a] rounded-full overflow-hidden mb-1.5"
                       >
                         <div
-                          style={{
-                            height: '100%',
-                            width: `${Math.min(100, Math.max(0, row.pct))}%`,
-                            backgroundColor: row.color,
-                            borderRadius: '999px',
-                          }}
+                          className="h-full rounded-full" style={{ width: `${Math.min(100, Math.max(0, row.pct))}%`, backgroundColor: row.color }}
                         />
                       </div>
 
-                      <small style={{ fontSize: '12px', color: '#64748b' }}>
+                      <small className="text-[12px] text-[#64748b] dark:text-[#94a3b8]">
                         Previous {days}d: <b>{row.prev.toLocaleString()}</b>
                       </small>
                     </div>

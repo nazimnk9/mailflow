@@ -1,0 +1,54 @@
+/* ============================================================================
+   NANOMAILER DESIGN TOKENS (Tailwind CSS v4 + Semantic Light/Dark Variables)
+   ============================================================================ */
+:root {
+  --nm-surface: #ffffff;
+  --nm-surface-card: #ffffff;
+  --nm-surface-subtle: #f8fafc;
+  --nm-surface-soft: rgba(248, 250, 252, 0.94);
+  --nm-surface-glass: rgba(255, 255, 255, 0.92);
+  --nm-border-subtle: #e2e8f0;
+  --nm-border-strong: rgba(15, 23, 42, 0.16);
+  --nm-text-strong: #071426;
+  --nm-text-primary: #0f172a;
+  --nm-text-body: #1e293b;
+  --nm-text-secondary: #475569;
+  --nm-text-muted: #64748b;
+  --nm-accent: #0284c7;
+  --nm-accent-bright: #0ea5e9;
+  --nm-brand-gradient: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+  --nm-shadow-elevated: 0 20px 46px -22px rgba(15, 23, 42, 0.16);
+}
+
+html.dark {
+  --nm-surface: rgba(15, 23, 42, 0.92);
+  --nm-surface-card: #111827;
+  --nm-surface-subtle: #0f172a;
+  --nm-surface-soft: rgba(15, 23, 42, 0.88);
+  --nm-surface-glass: rgba(15, 23, 42, 0.94);
+  --nm-border-subtle: rgba(51, 65, 85, 0.85);
+  --nm-border-strong: rgba(56, 189, 248, 0.24);
+  --nm-text-strong: #f8fafc;
+  --nm-text-primary: #f8fafc;
+  --nm-text-body: #cbd5e1;
+  --nm-text-secondary: #cbd5e1;
+  --nm-text-muted: #94a3b8;
+  --nm-accent: #38bdf8;
+  --nm-accent-bright: #38bdf8;
+  --nm-brand-gradient: linear-gradient(135deg, rgba(37, 99, 235, 0.88) 0%, rgba(14, 165, 233, 0.85) 100%);
+  --nm-shadow-elevated: 0 24px 54px -20px rgba(0, 0, 0, 0.52);
+}
+
+@theme inline {
+  --color-nm-surface: var(--nm-surface);
+  --color-nm-card: var(--nm-surface-card);
+  --color-nm-subtle: var(--nm-surface-subtle);
+  --color-nm-surface-soft: var(--nm-surface-soft);
+  --color-nm-border: var(--nm-border-subtle);
+  --color-nm-border-strong: var(--nm-border-strong);
+  --color-nm-text: var(--nm-text-strong);
+  --color-nm-primary: var(--nm-text-primary);
+  --color-nm-secondary: var(--nm-text-secondary);
+  --color-nm-muted: var(--nm-text-muted);
+  --color-nm-accent: var(--nm-accent);
+}

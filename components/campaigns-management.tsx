@@ -68,12 +68,7 @@ import {
 } from '@/components/visual-email-builder'
 import { EMAIL_TEMPLATES } from '@/lib/email-templates'
 
-// Safe text extractor
-function safeText(val: any): string {
-  if (typeof val === 'string') return val
-  if (typeof val === 'number') return String(val)
-  return ''
-}
+import { safeText } from '@/components/campaigns/campaigns-helpers'
 
 // Format date nicely
 export function formatDate(dateStr?: string | null): string {
@@ -276,7 +271,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
       </div>
 
       {/* Sub Tabs */}
-      <div className="section-tabs" style={{ marginBottom: '22px' }}>
+      <div className="section-tabs mb-[22px]" >
         <Link className={selectedStatus === 'all' && route === 'campaigns' ? 'active' : ''} href="/app/campaigns" onClick={() => setSelectedStatus('all')}>
           All campaigns
         </Link>
@@ -367,27 +362,17 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
         {/* Error State */}
         {error && (
           <div
-            style={{
-              padding: '16px',
-              margin: '16px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fee2e2',
-              borderRadius: '8px',
-              color: '#b91c1c',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-            }}
+            className="p-4 m-4 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fee2e2] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] flex items-center gap-2.5"
           >
             <AlertCircle size={18} />
-            <div style={{ flex: 1 }}>
+            <div className="flex-1">
               <b>Failed to load campaigns:</b> {error.message || 'Please check your connection.'}
             </div>
             <button
               type="button"
-              className="button button-secondary"
+              className="button button-secondary min-h-[30px] py-0 px-2.5 text-[13px]"
               onClick={() => refetch()}
-              style={{ minHeight: '30px', padding: '0 10px', fontSize: '13px' }}
+              
             >
               Retry
             </button>
@@ -404,7 +389,7 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 <th>Audience / Tags</th>
                 <th>Performance</th>
                 <th>Date</th>
-                <th style={{ textAlign: 'right', width: '50px' }}>
+                <th className="text-right w-[50px]">
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
@@ -412,32 +397,22 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: 0 }}>
+                  <td colSpan={6} className="p-0">
                     <TableSkeleton rows={6} columns={5} showHeader={false} />
                   </td>
                 </tr>
               ) : campaigns.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="table-empty-state" style={{ padding: '50px 20px', textAlign: 'center' }}>
+                  <td colSpan={6} className="table-empty-state py-[50px] px-5 text-center" >
                     <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '48px',
-                        height: '48px',
-                        borderRadius: '12px',
-                        backgroundColor: '#eff6ff',
-                        color: '#2563eb',
-                        marginBottom: '12px',
-                      }}
+                      className="inline-flex items-center justify-center w-12 h-12 rounded-[12px] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#2563eb] mb-3"
                     >
                       <Send size={22} />
                     </div>
-                    <h3 style={{ margin: '0 0 6px', fontSize: '15px', color: '#0f172a' }}>
+                    <h3 className="mt-0 mx-0 mb-1.5 text-[15px] text-[#0f172a] dark:text-[#f8fafc]">
                       No campaigns found
                     </h3>
-                    <p style={{ margin: '0 0 16px', color: '#64748b', fontSize: '13.5px' }}>
+                    <p className="mt-0 mx-0 mb-4 text-[#64748b] dark:text-[#94a3b8] text-[13.5px]">
                       {search || selectedStatus !== 'all'
                         ? 'No campaigns match your current filters. Try resetting the search or status.'
                         : 'Create your first email campaign to broadcast product updates or announcements.'}
@@ -458,8 +433,8 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                   return (
                     <tr
                       key={c.id}
-                      className={isExpanded ? 'row-action-active' : ''}
-                      style={{ cursor: 'pointer' }}
+                      className={`${isExpanded ? 'row-action-active' : ''} cursor-pointer`}
+                      
                       onClick={(e) => {
                         const target = e.target as HTMLElement
                         if (target.closest('button') || target.closest('a') || target.closest('.row-action-cell')) return
@@ -487,62 +462,52 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                       {/* Audience / Tags */}
                       <td>
                         {Array.isArray(c.tags) && c.tags.length > 0 ? (
-                          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+                          <div className="flex gap-1 flex-wrap">
                             {c.tags.slice(0, 3).map((tag, idx) => (
                               <span
                                 key={idx}
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '3px',
-                                  fontSize: '11.5px',
-                                  padding: '2px 7px',
-                                  borderRadius: '4px',
-                                  backgroundColor: '#f1f5f9',
-                                  color: '#334155',
-                                  fontWeight: 500,
-                                }}
+                                className="inline-flex items-center gap-[3px] text-[11.5px] py-0.5 px-[7px] rounded-[4px] bg-[#f1f5f9] dark:bg-[#0f172a] text-[#334155] dark:text-[#cbd5e1] font-medium"
                               >
                                 <Tag size={10} color="#64748b" />
                                 {tag}
                               </span>
                             ))}
                             {c.tags.length > 3 && (
-                              <span style={{ fontSize: '11px', color: '#64748b' }}>
+                              <span className="text-[11px] text-[#64748b] dark:text-[#94a3b8]">
                                 +{c.tags.length - 3}
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span style={{ color: '#94a3b8', fontSize: '13px' }}>All audience</span>
+                          <span className="text-[#94a3b8] text-[13px]">All audience</span>
                         )}
                       </td>
 
                       {/* Performance */}
                       <td>
                         {isSent && c.stats ? (
-                          <div style={{ display: 'flex', gap: '8px', fontSize: '12.5px' }}>
-                            <span title="Delivered emails" style={{ color: '#059669', fontWeight: 600 }}>
+                          <div className="flex gap-2 text-[12.5px]">
+                            <span title="Delivered emails" className="text-[#059669] font-semibold">
                               {c.stats.delivered ?? c.stats.sent ?? 0} sent
                             </span>
                             {c.stats.opened !== undefined && c.stats.sent && c.stats.sent > 0 && (
-                              <span style={{ color: '#2563eb' }}>
+                              <span className="text-[#2563eb]">
                                 {Math.round(((c.stats.opened ?? 0) / c.stats.sent) * 100)}% open
                               </span>
                             )}
                           </div>
                         ) : isSending ? (
-                          <span style={{ color: '#2563eb', fontSize: '12.5px', fontWeight: 500 }}>
+                          <span className="text-[#2563eb] text-[12.5px] font-medium">
                             Broadcasting messages…
                           </span>
                         ) : (
-                          <span style={{ color: '#64748b', fontSize: '12.5px' }}>Ready to launch</span>
+                          <span className="text-[#64748b] dark:text-[#94a3b8] text-[12.5px]">Ready to launch</span>
                         )}
                       </td>
 
                       {/* Date */}
                       <td>
-                        <span style={{ color: '#64748b', fontSize: '13px' }}>
+                        <span className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                           {formatDate(c.sent_at || c.created_at)}
                         </span>
                       </td>
@@ -598,11 +563,11 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 <span>{c.from_email || 'Default sender'}</span>
                 <span>{formatDate(c.sent_at || c.created_at)}</span>
               </div>
-              <div style={{ display: 'flex', gap: '8px', marginTop: '10px', alignItems: 'center' }}>
+              <div className="flex gap-2 mt-2.5 items-center">
                 <Link
                   href={`/app/campaigns/${c.id}/report`}
-                  className="button button-secondary button-sm"
-                  style={{ flex: 1, textAlign: 'center' }}
+                  className="button button-secondary button-sm flex-1 text-center"
+                  
                   onClick={(e) => e.stopPropagation()}
                 >
                   View report
@@ -634,8 +599,8 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
                 )}
                 <button
                   type="button"
-                  className="button button-secondary button-sm"
-                  style={{ color: '#dc2626' }}
+                  className="button button-secondary button-sm text-[#dc2626]"
+                  
                   onClick={(e) => {
                     e.stopPropagation()
                     handleOpenDelete(c)
@@ -765,12 +730,12 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
           }}
         >
           <div
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm max-w-[480px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="send-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '480px' }}
+            
           >
             <button
               type="button"
@@ -782,51 +747,41 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               <X size={18} />
             </button>
             <div
-              className="dialog-icon"
-              style={{ color: '#2563eb', backgroundColor: '#eff6ff', border: '1px solid #dbeafe' }}
+              className="dialog-icon text-[#2563eb] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)]"
+              
             >
               <Send size={20} />
             </div>
-            <div className="eyebrow" style={{ color: '#2563eb' }}>
+            <div className="eyebrow text-[#2563eb]" >
               BROADCAST CAMPAIGN
             </div>
             <h2 id="send-campaign-modal-title">Send campaign now?</h2>
-            <p style={{ margin: '0 0 16px', color: '#64748b', fontSize: '14px', lineHeight: 1.5 }}>
-              You are about to launch <b style={{ color: '#0f172a' }}>“{sendModalCampaign.name}”</b> to your audience. Messages will start delivering immediately through your verified sending MTA nodes.
+            <p className="mt-0 mx-0 mb-4 text-[#64748b] dark:text-[#94a3b8] text-[14px] leading-[1.5]">
+              You are about to launch <b className="text-[#0f172a] dark:text-[#f8fafc]">“{sendModalCampaign.name}”</b> to your audience. Messages will start delivering immediately through your verified sending MTA nodes.
             </p>
             <div
-              style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '10px',
-                padding: '14px',
-                marginBottom: '20px',
-                fontSize: '13px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-              }}
+              className="bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] p-3.5 mb-5 text-[13px] flex flex-col gap-2"
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#64748b' }}>Subject</span>
-                <b style={{ color: '#1e293b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px' }}>
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Subject</span>
+                <b className="text-[#1e293b] dark:text-[#f8fafc] overflow-hidden text-ellipsis whitespace-nowrap max-w-[240px]">
                   {sendModalCampaign.subject || 'No subject'}
                 </b>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#64748b' }}>Sender</span>
-                <b style={{ color: '#1e293b' }}>{sendModalCampaign.from_email || 'Default sender'}</b>
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Sender</span>
+                <b className="text-[#1e293b] dark:text-[#f8fafc]">{sendModalCampaign.from_email || 'Default sender'}</b>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#64748b' }}>Target audience</span>
-                <b style={{ color: '#1e293b' }}>
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Target audience</span>
+                <b className="text-[#1e293b] dark:text-[#f8fafc]">
                   {Array.isArray(sendModalCampaign.tags) && sendModalCampaign.tags.length > 0
                     ? sendModalCampaign.tags.join(', ')
                     : 'All subscribed contacts'}
                 </b>
               </div>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <div className="flex justify-end gap-2.5">
               <button
                 type="button"
                 className="button button-secondary"
@@ -868,12 +823,12 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
           }}
         >
           <div
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm max-w-[460px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="rerun-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '460px' }}
+            
           >
             <button
               type="button"
@@ -885,19 +840,19 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               <X size={18} />
             </button>
             <div
-              className="dialog-icon"
-              style={{ color: '#059669', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0' }}
+              className="dialog-icon text-[#059669] bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)] border border-solid border-[#a7f3d0] dark:border-[rgba(16,185,129,0.35)]"
+              
             >
               <RotateCw size={20} />
             </div>
-            <div className="eyebrow" style={{ color: '#059669' }}>
+            <div className="eyebrow text-[#059669]" >
               CAMPAIGN RE-RUN
             </div>
             <h2 id="rerun-campaign-modal-title">Re-run campaign?</h2>
-            <p style={{ margin: '0 0 16px', color: '#64748b', fontSize: '14px', lineHeight: 1.5 }}>
-              Are you sure you want to re-dispatch <b style={{ color: '#0f172a' }}>“{reRunModalCampaign.name}”</b>? This will queue and broadcast another send to the target audience.
+            <p className="mt-0 mx-0 mb-4 text-[#64748b] dark:text-[#94a3b8] text-[14px] leading-[1.5]">
+              Are you sure you want to re-dispatch <b className="text-[#0f172a] dark:text-[#f8fafc]">“{reRunModalCampaign.name}”</b>? This will queue and broadcast another send to the target audience.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <div className="flex justify-end gap-2.5">
               <button
                 type="button"
                 className="button button-secondary"
@@ -939,12 +894,12 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
           }}
         >
           <div
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm max-w-[440px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-campaign-modal-title"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '440px' }}
+            
           >
             <button
               type="button"
@@ -956,104 +911,67 @@ function CampaignsListView({ route, onAction }: { route: string; onAction: (msg:
               <X size={18} />
             </button>
             <div
-              className="dialog-icon"
-              style={{
-                color: '#dc2626',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fee2e2',
-              }}
+              className="dialog-icon text-[#dc2626] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fee2e2] dark:border-[rgba(239,68,68,0.35)]"
+              
             >
               <Trash2 size={20} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               CONFIRM DELETION
             </div>
             <h2 id="delete-campaign-modal-title">Delete campaign?</h2>
-            <p style={{ margin: '0 0 16px', color: '#64748b', fontSize: '14px', lineHeight: 1.5 }}>
-              Are you sure you want to delete <b style={{ color: '#0f172a' }}>“{deleteModalCampaign.name}”</b>?
+            <p className="mt-0 mx-0 mb-4 text-[#64748b] dark:text-[#94a3b8] text-[14px] leading-[1.5]">
+              Are you sure you want to delete <b className="text-[#0f172a] dark:text-[#f8fafc]">“{deleteModalCampaign.name}”</b>?
             </p>
 
             <div
-              style={{
-                backgroundColor: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '10px',
-                padding: '12px 14px',
-                marginBottom: '16px',
-                fontSize: '13px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-              }}
+              className="bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] py-3 px-3.5 mb-4 text-[13px] flex flex-col gap-2"
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#64748b' }}>Status</span>
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Status</span>
                 <StatusBadge status={deleteModalCampaign.status || 'Draft'} />
               </div>
               {deleteModalCampaign.subject && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ color: '#64748b' }}>Subject</span>
-                  <b style={{ color: '#334155', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px' }}>
+                <div className="flex justify-between items-center gap-2">
+                  <span className="text-[#64748b] dark:text-[#94a3b8]">Subject</span>
+                  <b className="text-[#334155] dark:text-[#cbd5e1] overflow-hidden text-ellipsis whitespace-nowrap max-w-[240px]">
                     {deleteModalCampaign.subject}
                   </b>
                 </div>
               )}
               {deleteModalCampaign.from_email && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: '#64748b' }}>Sender</span>
-                  <span style={{ color: '#334155', fontWeight: 500 }}>{deleteModalCampaign.from_email}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-[#64748b] dark:text-[#94a3b8]">Sender</span>
+                  <span className="text-[#334155] dark:text-[#cbd5e1] font-medium">{deleteModalCampaign.from_email}</span>
                 </div>
               )}
             </div>
 
             <div
-              style={{
-                padding: '12px 14px',
-                borderRadius: '8px',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#991b1b',
-                fontSize: '13px',
-                lineHeight: '1.5',
-                marginBottom: '22px',
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '10px',
-              }}
+              className="py-3 px-3.5 rounded-[8px] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] text-[#991b1b] dark:text-[#fca5a5] text-[13px] leading-[1.5] mb-[22px] flex items-start gap-2.5"
             >
-              <AlertCircle size={17} style={{ color: '#dc2626', flexShrink: 0, marginTop: '2px' }} />
+              <AlertCircle size={17} className="text-[#dc2626] shrink-0 mt-0.5" />
               <span>
                 This action cannot be undone. All campaign data, broadcast statistics, and queued messages will be permanently removed.
               </span>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+            <div className="flex justify-end gap-2.5">
               <button
                 type="button"
-                className="button button-secondary"
+                className="button button-secondary min-h-[38px] py-0 px-4 rounded-[8px]"
                 disabled={deleteCampaignMutation.isPending}
                 onClick={() => setDeleteModalCampaign(null)}
-                style={{ minHeight: '38px', padding: '0 16px', borderRadius: '8px' }}
+                
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="button button-danger"
+                className="button button-danger min-h-[38px] py-0 px-[18px] rounded-[8px] bg-[#dc2626] border-[#b91c1c] text-[#ffffff] inline-flex items-center gap-1.5 font-semibold"
                 disabled={deleteCampaignMutation.isPending}
                 onClick={confirmDelete}
-                style={{
-                  minHeight: '38px',
-                  padding: '0 18px',
-                  borderRadius: '8px',
-                  backgroundColor: '#dc2626',
-                  borderColor: '#b91c1c',
-                  color: '#ffffff',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontWeight: 600,
-                }}
+                
               >
                 {deleteCampaignMutation.isPending ? (
                   <>
@@ -1150,12 +1068,12 @@ function EditCampaignModal({
       }}
     >
       <div
-        className="action-dialog action-dialog-lg"
+        className="action-dialog action-dialog-lg max-w-[520px]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-campaign-modal-title"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '520px' }}
+        
       >
         <button
           type="button"
@@ -1175,15 +1093,7 @@ function EditCampaignModal({
 
         {error && (
           <div
-            style={{
-              padding: '9px 12px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              borderRadius: '6px',
-              color: '#b91c1c',
-              fontSize: '13px',
-              marginBottom: '14px',
-            }}
+            className="py-[9px] px-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[6px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px] mb-3.5"
           >
             {error}
           </div>
@@ -1207,7 +1117,7 @@ function EditCampaignModal({
               placeholder="Write an engaging subject"
             />
           </label>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div className="grid grid-cols-[1fr_1fr] gap-2.5">
             <label>
               <span>From Name</span>
               <input
@@ -1243,7 +1153,7 @@ function EditCampaignModal({
               placeholder="newsletter, customers, leads"
             />
           </label>
-          <div className="dialog-actions" style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+          <div className="dialog-actions mt-5 flex justify-end gap-2.5" >
             <button
               type="button"
               className="button button-secondary"
@@ -1520,17 +1430,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
       {/* Validation alert */}
       {validationError && (
         <div
-          style={{
-            margin: '12px 0 16px',
-            padding: '12px 16px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fee2e2',
-            borderRadius: '8px',
-            color: '#b91c1c',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-          }}
+          className="mt-3 mx-0 mb-4 py-3 px-4 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fee2e2] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] flex items-center gap-2"
         >
           <AlertCircle size={16} />
           <span>{validationError}</span>
@@ -1557,7 +1457,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
             <div className="builder-fields">
               <label>
                 <span>
-                  Campaign name <span style={{ color: '#ef4444' }}>*</span>
+                  Campaign name <span className="text-[#ef4444]">*</span>
                 </span>
                 <input
                   required
@@ -1569,7 +1469,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
               <label>
                 <span>
-                  Subject line <span style={{ color: '#ef4444' }}>*</span>
+                  Subject line <span className="text-[#ef4444]">*</span>
                 </span>
                 <input
                   required
@@ -1590,20 +1490,20 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
               <label>
                 <span>
-                  From Email Address <span style={{ color: '#ef4444' }}>*</span>
+                  From Email Address <span className="text-[#ef4444]">*</span>
                 </span>
                 {verifiedDomains.length > 0 ? (
-                  <div style={{ display: 'flex', gap: '8px' }}>
+                  <div className="flex gap-2">
                     <input
                       type="email"
                       required
                       value={fromEmail}
                       onChange={(e) => setFromEmail(e.target.value)}
                       placeholder="hello@yourdomain.com"
-                      style={{ flex: 1 }}
+                      className="flex-1"
                     />
                     <select
-                      style={{ width: '180px' }}
+                      className="w-[180px]"
                       aria-label="Pick verified domain"
                       onChange={(e) => {
                         if (e.target.value) {
@@ -1630,7 +1530,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                 )}
               </label>
 
-              <label style={{ gridColumn: '1 / -1' }}>
+              <label className="col-span-full">
                 Reply-To Email (Optional)
                 <input
                   type="email"
@@ -1644,16 +1544,16 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
           {/* STEP 1: AUDIENCE & TAGS */}
           {step === 1 && (
-            <div style={{ marginTop: '20px' }}>
-              <div style={{ marginBottom: '16px' }}>
-                <b style={{ color: '#0f172a', fontSize: '14px' }}>Target Subscribers by Tags:</b>
-                <p style={{ margin: '4px 0 12px', color: '#64748b', fontSize: '13px' }}>
+            <div className="mt-5">
+              <div className="mb-4">
+                <b className="text-[#0f172a] dark:text-[#f8fafc] text-[14px]">Target Subscribers by Tags:</b>
+                <p className="mt-1 mx-0 mb-3 text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                   If no tags are selected, the campaign will be delivered to all subscribed contacts in your workspace.
                 </p>
               </div>
 
               {availableTags.length > 0 ? (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
+                <div className="flex flex-wrap gap-2 mb-5">
                   {availableTags.map((tag) => {
                     const isSelected = selectedTags.includes(tag)
                     return (
@@ -1667,20 +1567,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                             setSelectedTags([...selectedTags, tag])
                           }
                         }}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '7px 14px',
-                          borderRadius: '8px',
-                          border: isSelected ? '1px solid #2563eb' : '1px solid #cbd5e1',
-                          backgroundColor: isSelected ? '#eff6ff' : '#ffffff',
-                          color: isSelected ? '#1d4ed8' : '#334155',
-                          fontSize: '13px',
-                          fontWeight: 500,
-                          cursor: 'pointer',
-                          transition: 'all 0.15s ease',
-                        }}
+                        className={`inline-flex items-center gap-1.5 py-[7px] px-3.5 rounded-[8px] text-[13px] font-medium cursor-pointer transition-all duration-150 ${(isSelected) ? "border border-solid border-[#2563eb]" : "border border-solid border-[#cbd5e1] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#334155] dark:text-[#cbd5e1]"}`} 
                       >
                         <Tag size={13} color={isSelected ? '#2563eb' : '#64748b'} />
                         <span>{tag}</span>
@@ -1691,17 +1578,10 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                 </div>
               ) : (
                 <div
-                  style={{
-                    padding: '24px',
-                    textAlign: 'center',
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '8px',
-                    border: '1px dashed #cbd5e1',
-                    marginBottom: '20px',
-                  }}
+                  className="p-6 text-center bg-[#f8fafc] dark:bg-[#0f172a] rounded-[8px] border border-dashed border-[#cbd5e1] dark:border-[#475569] mb-5"
                 >
-                  <Users size={24} color="#64748b" style={{ margin: '0 auto 8px' }} />
-                  <p style={{ margin: 0, color: '#475569', fontSize: '13.5px' }}>
+                  <Users size={24} color="#64748b" className="mt-0 mx-auto mb-2" />
+                  <p className="m-0 text-[#475569] dark:text-[#cbd5e1] text-[13.5px]">
                     All active subscribers will receive this campaign.
                   </p>
                 </div>
@@ -1711,20 +1591,10 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
           {/* STEP 2: EMAIL DESIGN */}
           {step === 2 && (
-            <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div className="mt-4 flex flex-col gap-4">
               {/* Design Toolbar: Mode Switcher + Saved Templates Toggle */}
               <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '12px',
-                  padding: '12px 16px',
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '10px',
-                }}
+                className="flex flex-wrap items-center justify-between gap-3 py-3 px-4 bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]"
               >
                 <div className="builder-mode-switcher-tabs">
                   <button
@@ -1743,21 +1613,10 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                   </button>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="flex items-center gap-2">
                   {selectedSavedTemplateId && (
                     <span
-                      style={{
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        color: '#1d4ed8',
-                        backgroundColor: '#eff6ff',
-                        border: '1px solid #bfdbfe',
-                        padding: '4px 10px',
-                        borderRadius: '999px',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                      }}
+                      className="text-[12px] font-semibold text-[#1d4ed8] dark:text-[#93c5fd] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)] py-1 px-2.5 rounded-full inline-flex items-center gap-[5px]"
                     >
                       <Check size={12} />
                       {savedTemplates.find((t) => t.id === selectedSavedTemplateId)?.name || 'Template Loaded'}
@@ -1781,57 +1640,32 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
               {/* Saved Templates Selector List */}
               {showSavedTemplates && (
                 <div
-                  style={{
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '12px',
-                    backgroundColor: '#ffffff',
-                    padding: '16px',
-                    boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
-                  }}
+                  className="border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px] bg-[#ffffff] dark:bg-[#111827] p-4 shadow-[0_2px_10px_rgba(15,_23,_42,_0.03)]"
                 >
                   <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                      marginBottom: '12px',
-                    }}
+                    className="flex flex-wrap items-center justify-between gap-2.5 mb-3"
                   >
                     <div>
-                      <strong style={{ display: 'block', fontSize: '14.5px', color: '#0f172a' }}>
+                      <strong className="block text-[14.5px] text-[#0f172a] dark:text-[#f8fafc]">
                         Saved Templates Library
                       </strong>
-                      <small style={{ fontSize: '12.5px', color: '#64748b' }}>
+                      <small className="text-[12.5px] text-[#64748b] dark:text-[#94a3b8]">
                         Select any saved template from your Templates section to load and customize it in the editor below.
                       </small>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <div style={{ position: 'relative' }}>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <div className="relative">
                         <Search
                           size={13}
-                          style={{
-                            position: 'absolute',
-                            left: '10px',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            color: '#94a3b8',
-                          }}
+                          className="absolute left-2.5 top-[50%] text-[#94a3b8]" style={{ transform: 'translateY(-50%)' }}
                         />
                         <input
                           type="text"
                           placeholder="Search saved templates…"
                           value={savedTemplateSearch}
                           onChange={(e) => setSavedTemplateSearch(e.target.value)}
-                          style={{
-                            padding: '6px 10px 6px 28px',
-                            fontSize: '12.5px',
-                            border: '1px solid #cbd5e1',
-                            borderRadius: '7px',
-                            minWidth: '190px',
-                          }}
+                          className="pt-1.5 pr-2.5 pb-1.5 pl-7 text-[12.5px] border border-solid border-[#cbd5e1] dark:border-[#475569] rounded-[7px] min-w-[190px]"
                         />
                       </div>
 
@@ -1840,13 +1674,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                         onChange={(e) =>
                           setSavedTemplateKindFilter(e.target.value as 'all' | 'marketing' | 'transactional')
                         }
-                        style={{
-                          padding: '6px 10px',
-                          fontSize: '12.5px',
-                          border: '1px solid #cbd5e1',
-                          borderRadius: '7px',
-                          backgroundColor: '#ffffff',
-                        }}
+                        className="py-1.5 px-2.5 text-[12.5px] border border-solid border-[#cbd5e1] dark:border-[#475569] rounded-[7px] bg-[#ffffff] dark:bg-[#111827]"
                       >
                         <option value="all">All categories</option>
                         <option value="marketing">Marketing</option>
@@ -1868,15 +1696,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                     <CardsGridSkeleton count={3} columns={3} cardHeight={110} />
                   ) : filteredSavedTemplates.length === 0 ? (
                     <div
-                      style={{
-                        padding: '20px',
-                        textAlign: 'center',
-                        backgroundColor: '#f8fafc',
-                        borderRadius: '8px',
-                        border: '1px dashed #cbd5e1',
-                        color: '#64748b',
-                        fontSize: '13px',
-                      }}
+                      className="p-5 text-center bg-[#f8fafc] dark:bg-[#0f172a] rounded-[8px] border border-dashed border-[#cbd5e1] dark:border-[#475569] text-[#64748b] dark:text-[#94a3b8] text-[13px]"
                     >
                       {savedTemplates.length === 0
                         ? 'No saved templates yet. Create templates in the Templates section or design directly below.'
@@ -1884,14 +1704,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                     </div>
                   ) : (
                     <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                        gap: '10px',
-                        maxHeight: '240px',
-                        overflowY: 'auto',
-                        paddingRight: '2px',
-                      }}
+                      className="grid grid-cols-[repeat(auto-fill,_minmax(240px,_1fr))] gap-2.5 max-h-[240px] overflow-y-auto pr-0.5"
                     >
                       {filteredSavedTemplates.map((tpl) => {
                         const isSelected = selectedSavedTemplateId === tpl.id
@@ -1900,87 +1713,35 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                             key={tpl.id}
                             type="button"
                             onClick={() => handleSelectSavedTemplate(tpl)}
-                            style={{
-                              display: 'flex',
-                              flexDirection: 'column',
-                              justifyContent: 'space-between',
-                              gap: '8px',
-                              padding: '12px 14px',
-                              borderRadius: '9px',
-                              border: isSelected ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
-                              backgroundColor: isSelected ? '#eff6ff' : '#ffffff',
-                              cursor: 'pointer',
-                              textAlign: 'left',
-                              transition: 'border-color 0.15s ease, background-color 0.15s ease',
-                            }}
+                            className={`flex flex-col justify-between gap-2 py-3 px-3.5 rounded-[9px] cursor-pointer text-left transition-colors duration-150 ${(isSelected) ? "border-[1.5px] border-solid border-[#2563eb]" : "border border-solid border-[#e2e8f0] dark:border-[#475569]"} ${(isSelected) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#ffffff] dark:bg-[#111827]"}`} 
                           >
-                            <div style={{ width: '100%' }}>
+                            <div className="w-full">
                               <div
-                                style={{
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'space-between',
-                                  gap: '6px',
-                                  marginBottom: '4px',
-                                }}
+                                className="flex items-center justify-between gap-1.5 mb-1"
                               >
                                 <span
-                                  style={{
-                                    fontSize: '10.5px',
-                                    fontWeight: 700,
-                                    textTransform: 'uppercase',
-                                    padding: '2px 7px',
-                                    borderRadius: '999px',
-                                    backgroundColor:
-                                      tpl.kind === 'transactional' ? '#f0fdf4' : '#eef2ff',
-                                    color: tpl.kind === 'transactional' ? '#15803d' : '#4338ca',
-                                  }}
+                                  className={`text-[10.5px] font-bold uppercase py-0.5 px-[7px] rounded-full ${(tpl.kind === 'transactional') ? "bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)]" : "bg-[#eef2ff] dark:bg-[rgba(59,130,246,0.15)]"} ${(tpl.kind === 'transactional') ? "text-[#15803d] dark:text-[#6ee7b7]" : "text-[#4338ca]"}`} 
                                 >
                                   {tpl.kind || 'marketing'}
                                 </span>
-                                <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
+                                <span className="text-[11px] text-[#94a3b8] font-semibold">
                                   v{tpl.version || 1}
                                 </span>
                               </div>
                               <strong
-                                style={{
-                                  display: 'block',
-                                  fontSize: '13.5px',
-                                  color: '#0f172a',
-                                  overflow: 'hidden',
-                                  textOverflow: 'ellipsis',
-                                  whiteSpace: 'nowrap',
-                                }}
+                                className="block text-[13.5px] text-[#0f172a] dark:text-[#f8fafc] overflow-hidden text-ellipsis whitespace-nowrap"
                               >
                                 {tpl.name}
                               </strong>
                               <small
-                                style={{
-                                  display: 'block',
-                                  fontSize: '12px',
-                                  color: '#64748b',
-                                  overflow: 'hidden',
-                                  textOverflow: 'ellipsis',
-                                  whiteSpace: 'nowrap',
-                                  marginTop: '2px',
-                                }}
+                                className="block text-[12px] text-[#64748b] dark:text-[#94a3b8] overflow-hidden text-ellipsis whitespace-nowrap mt-0.5"
                               >
                                 {tpl.subject || 'No subject line'}
                               </small>
                             </div>
 
                             <div
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                width: '100%',
-                                paddingTop: '6px',
-                                borderTop: '1px solid #f1f5f9',
-                                fontSize: '12px',
-                                fontWeight: 600,
-                                color: isSelected ? '#1d4ed8' : '#2563eb',
-                              }}
+                              className={`flex items-center justify-between w-full pt-1.5 border-t border-t-[#f1f5f9] text-[12px] font-semibold ${(isSelected) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#2563eb]"}`} 
                             >
                               <span>{isSelected ? 'Loaded in Editor' : 'Use & Edit Template'}</span>
                               {isSelected ? <Check size={13} /> : <ArrowRight size={13} />}
@@ -2026,7 +1787,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
 
           {/* STEP 3: REVIEW & LAUNCH */}
           {step === 3 && (
-            <div style={{ marginTop: '20px' }}>
+            <div className="mt-5">
               <div className="review-summary">
                 <div>
                   <span>Campaign Name</span>
@@ -2053,19 +1814,10 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
               </div>
 
               <div
-                style={{
-                  padding: '14px 16px',
-                  backgroundColor: '#f0fdf4',
-                  border: '1px solid #bbf7d0',
-                  borderRadius: '8px',
-                  marginTop: '16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                }}
+                className="py-3.5 px-4 bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)] border border-solid border-[#bbf7d0] dark:border-[rgba(16,185,129,0.35)] rounded-[8px] mt-4 flex items-center gap-2.5"
               >
                 <Check size={18} color="#15803d" />
-                <span style={{ color: '#15803d', fontSize: '13.5px', fontWeight: 500 }}>
+                <span className="text-[#15803d] dark:text-[#6ee7b7] text-[13.5px] font-medium">
                   All requirements verified. You can save this campaign as a draft or broadcast it immediately.
                 </span>
               </div>
@@ -2073,7 +1825,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
           )}
 
           {/* Wizard Actions Footer */}
-          <div className="builder-actions" style={{ marginTop: '24px' }}>
+          <div className="builder-actions mt-6" >
             {step > 0 && (
               <button
                 type="button"
@@ -2090,7 +1842,7 @@ function CampaignBuilderView({ onAction }: { onAction: (msg: string) => void }) 
                 Continue <ArrowRight size={15} />
               </button>
             ) : (
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className="flex gap-2.5">
                 <button
                   type="button"
                   className="button button-secondary"
@@ -2197,10 +1949,10 @@ function CampaignReportView({
 
   if (error || !campaign) {
     return (
-      <div style={{ padding: '40px', textAlign: 'center' }}>
-        <AlertCircle size={32} color="#dc2626" style={{ margin: '0 auto 12px' }} />
-        <h2 style={{ fontSize: '18px', color: '#0f172a' }}>Campaign Not Found</h2>
-        <p style={{ color: '#64748b', marginBottom: '20px' }}>
+      <div className="p-10 text-center">
+        <AlertCircle size={32} color="#dc2626" className="mt-0 mx-auto mb-3" />
+        <h2 className="text-[18px] text-[#0f172a] dark:text-[#f8fafc]">Campaign Not Found</h2>
+        <p className="text-[#64748b] dark:text-[#94a3b8] mb-5">
           {error?.message || 'The requested campaign could not be retrieved.'}
         </p>
         <Link href="/app/campaigns" className="button button-primary">
@@ -2225,7 +1977,7 @@ function CampaignReportView({
   return (
     <>
       <div className="page-heading-row">
-        <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="min-w-0 flex-1">
           <div className="page-eyebrow">
             <Link href="/app/campaigns">CAMPAIGNS</Link> <span>/</span> REPORT
           </div>
@@ -2235,8 +1987,8 @@ function CampaignReportView({
           </p>
         </div>
         <div
-          className="page-heading-actions"
-          style={{ flexShrink: 0, flexWrap: 'nowrap', whiteSpace: 'nowrap', alignItems: 'center' }}
+          className="page-heading-actions shrink-0 flex-nowrap whitespace-nowrap items-center"
+          
         >
           <Link href="/app/campaigns" className="button button-secondary">
             <ArrowLeft size={14} /> All campaigns
@@ -2266,73 +2018,66 @@ function CampaignReportView({
       </div>
 
       {/* KPI Stats Grid */}
-      <section className="analytics-metrics" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '24px' }}>
-        <article className="stat-card" style={{ padding: '16px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-          <div style={{ color: '#64748b', fontSize: '13px', marginBottom: '6px' }}>Total Sent</div>
-          <b style={{ fontSize: '24px', color: '#0f172a' }}>{totalSent.toLocaleString()}</b>
-          <div style={{ color: '#15803d', fontSize: '12px', marginTop: '4px' }}>
+      <section className="analytics-metrics grid grid-cols-[repeat(auto-fit,_minmax(200px,_1fr))] gap-3.5 mb-6" >
+        <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Total Sent</div>
+          <b className="text-[24px] text-[#0f172a] dark:text-[#f8fafc]">{totalSent.toLocaleString()}</b>
+          <div className="text-[#15803d] dark:text-[#6ee7b7] text-[12px] mt-1">
             {deliveryRate}% delivered
           </div>
         </article>
-        <article className="stat-card" style={{ padding: '16px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-          <div style={{ color: '#64748b', fontSize: '13px', marginBottom: '6px' }}>Delivered</div>
-          <b style={{ fontSize: '24px', color: '#059669' }}>{delivered.toLocaleString()}</b>
-          <div style={{ color: '#64748b', fontSize: '12px', marginTop: '4px' }}>
+        <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Delivered</div>
+          <b className="text-[24px] text-[#059669]">{delivered.toLocaleString()}</b>
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[12px] mt-1">
             {bounced} bounced
           </div>
         </article>
-        <article className="stat-card" style={{ padding: '16px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-          <div style={{ color: '#64748b', fontSize: '13px', marginBottom: '6px' }}>Opens (Rate)</div>
-          <b style={{ fontSize: '24px', color: '#2563eb' }}>{openRate}%</b>
-          <div style={{ color: '#64748b', fontSize: '12px', marginTop: '4px' }}>
+        <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Opens (Rate)</div>
+          <b className="text-[24px] text-[#2563eb]">{openRate}%</b>
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[12px] mt-1">
             {opened.toLocaleString()} total opens
           </div>
         </article>
-        <article className="stat-card" style={{ padding: '16px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-          <div style={{ color: '#64748b', fontSize: '13px', marginBottom: '6px' }}>Clicks (Rate)</div>
-          <b style={{ fontSize: '24px', color: '#7c3aed' }}>{clickRate}%</b>
-          <div style={{ color: '#64748b', fontSize: '12px', marginTop: '4px' }}>
+        <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Clicks (Rate)</div>
+          <b className="text-[24px] text-[#7c3aed]">{clickRate}%</b>
+          <div className="text-[#64748b] dark:text-[#94a3b8] text-[12px] mt-1">
             {clicked.toLocaleString()} link clicks
           </div>
         </article>
       </section>
 
       {/* Campaign Details & HTML Preview Card */}
-      <section className="data-panel" style={{ padding: '24px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 16px', color: '#0f172a' }}>Message Preview</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '20px', fontSize: '13.5px' }}>
+      <section className="data-panel p-6 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[12px]" >
+        <h2 className="text-[16px] mt-0 mx-0 mb-4 text-[#0f172a] dark:text-[#f8fafc]">Message Preview</h2>
+        <div className="grid grid-cols-[repeat(auto-fit,_minmax(240px,_1fr))] gap-4 mb-5 text-[13.5px]">
           <div>
-            <span style={{ color: '#64748b' }}>From: </span>
+            <span className="text-[#64748b] dark:text-[#94a3b8]">From: </span>
             <b>{campaign.from_name ? `${campaign.from_name} <${campaign.from_email}>` : campaign.from_email || '—'}</b>
           </div>
           <div>
-            <span style={{ color: '#64748b' }}>Status: </span>
-            <b style={{ textTransform: 'capitalize' }}>{campaign.status}</b>
+            <span className="text-[#64748b] dark:text-[#94a3b8]">Status: </span>
+            <b className="capitalize">{campaign.status}</b>
           </div>
           <div>
-            <span style={{ color: '#64748b' }}>Subject: </span>
+            <span className="text-[#64748b] dark:text-[#94a3b8]">Subject: </span>
             <b>{campaign.subject || '—'}</b>
           </div>
           <div>
-            <span style={{ color: '#64748b' }}>Target Tags: </span>
+            <span className="text-[#64748b] dark:text-[#94a3b8]">Target Tags: </span>
             <b>{Array.isArray(campaign.tags) && campaign.tags.length > 0 ? campaign.tags.join(', ') : 'All audience'}</b>
           </div>
         </div>
 
         {campaign.html ? (
           <div
-            style={{
-              border: '1px solid #e2e8f0',
-              borderRadius: '8px',
-              padding: '24px',
-              backgroundColor: '#f8fafc',
-              maxHeight: '500px',
-              overflowY: 'auto',
-            }}
+            className="border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px] p-6 bg-[#f8fafc] dark:bg-[#0f172a] max-h-[500px] overflow-y-auto"
             dangerouslySetInnerHTML={{ __html: campaign.html }}
           />
         ) : (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#64748b', background: '#f8fafc', borderRadius: '8px' }}>
+          <div className="p-6 text-center text-[#64748b] dark:text-[#94a3b8] bg-[#f8fafc] dark:bg-[#0f172a] rounded-[8px]">
             No HTML content preview available for this campaign.
           </div>
         )}

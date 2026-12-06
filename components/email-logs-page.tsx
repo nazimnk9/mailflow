@@ -331,7 +331,7 @@ export function EmailLogsPage({
 
       {/* Error state */}
       {isError && (
-        <div className="transactional-error-banner" style={{ margin: '12px 0' }} role="alert">
+        <div className="transactional-error-banner my-3 mx-0"  role="alert">
           <AlertCircle size={18} />
           <div className="error-body">
             <strong>Error loading logs:</strong>
@@ -448,7 +448,7 @@ export function EmailLogsPage({
                     {/* <th>Node</th> */}
                     <th>Events</th>
                     <th>Created At</th>
-                    <th style={{ textAlign: 'right', width: '60px' }}>Actions</th>
+                    <th className="text-right w-[60px]">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -471,13 +471,8 @@ export function EmailLogsPage({
                     return (
                       <tr
                         key={mail.id}
-                        className={isExpanded ? 'row-action-active' : ''}
-                        style={{
-                          cursor: 'pointer',
-                          position: 'relative',
-                          zIndex: isExpanded ? 100 : 1,
-                          backgroundColor: isExpanded ? '#f8fafc' : undefined,
-                        }}
+                        className={`${`${isExpanded ? 'row-action-active' : ''} cursor-pointer relative`} ${(isExpanded) ? "z-[100]" : "z-[1]"}`}
+                        style={{ backgroundColor: isExpanded ? '#f8fafc' : undefined }}
                         onClick={(e) => {
                           const target = e.target as HTMLElement
                           if (target.closest('a') || target.closest('button')) return
@@ -488,7 +483,7 @@ export function EmailLogsPage({
                           <div className="table-name-cell">
                             <span className="table-row-avatar">{avatarInitial}</span>
                             <span>
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                              <span className="inline-flex items-center gap-1.5">
                                 <b>{mail.subject || '(No subject)'}</b>
                                 {mailAttachments.length > 0 && (
                                   <button
@@ -525,12 +520,12 @@ export function EmailLogsPage({
                             {eventsCount} {eventsCount === 1 ? 'event' : 'events'}
                           </span>
                         </td>
-                        <td style={{ color: '#64748b', fontSize: '13px' }}>
+                        <td className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                           {dateDisplay}
                         </td>
                         <td
-                          className="row-action-cell"
-                          style={{ textAlign: 'right', position: 'relative' }}
+                          className="row-action-cell text-right relative"
+                          
                           onClick={(e) => e.stopPropagation()}
                         >
                           <button
@@ -620,13 +615,13 @@ export function EmailLogsPage({
                     <div className="mobile-card-top">
                       <div>
                         <b>{toDisplay}</b>
-                        <div className="log-subject-row" style={{ marginTop: '3px' }}>
+                        <div className="log-subject-row mt-[3px]" >
                           <small>{mail.subject || '(No subject)'}</small>
                           {mailAttachments.length > 0 && (
                             <button
                               type="button"
-                              className="log-attachments-pill"
-                              style={{ padding: '1px 6px', fontSize: '11px' }}
+                              className="log-attachments-pill py-[1px] px-1.5 text-[11px]"
+                              
                               title={`Preview ${mailAttachments.length} attachment${mailAttachments.length > 1 ? 's' : ''}`}
                               onClick={(e) => {
                                 e.stopPropagation()

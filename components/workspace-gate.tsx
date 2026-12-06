@@ -86,28 +86,14 @@ export function WorkspaceGate({
 
   return (
     <div
-      className="dashboard-layout"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '24px',
-      }}
+      className="dashboard-layout min-h-[100vh] flex flex-col justify-between p-6"
+      
     >
       <header
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '16px',
-          maxWidth: '960px',
-          width: '100%',
-          margin: '0 auto',
-        }}
+        className="flex items-center justify-between gap-4 max-w-[960px] w-full my-0 mx-auto"
       >
         <BrandMark productLabel="Email Cloud" />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="flex items-center gap-2.5">
           <ThemeToggle variant="icon" />
           <button type="button" className="button button-secondary" onClick={onSignOut}>
             <LogOut size={15} />
@@ -117,39 +103,26 @@ export function WorkspaceGate({
       </header>
 
       <main
-        style={{
-          maxWidth: '560px',
-          width: '100%',
-          margin: '32px auto',
-        }}
+        className="max-w-[560px] w-full my-8 mx-auto"
       >
-        <div className="dashboard-panel" style={{ padding: '28px 30px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
+        <div className="dashboard-panel py-7 px-[30px]" >
+          <div className="flex items-center gap-3 mb-3.5">
             <div
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
-                backgroundColor: '#1374f8',
-                color: '#ffffff',
-                display: 'grid',
-                placeItems: 'center',
-                flexShrink: 0,
-              }}
+              className="w-11 h-11 rounded-[11px] bg-[#1374f8] text-[#ffffff] grid place-items-center shrink-0"
             >
               <Building2 size={21} />
             </div>
             <div>
-              <div className="page-eyebrow" style={{ marginBottom: '2px' }}>
+              <div className="page-eyebrow mb-0.5" >
                 WORKSPACE SETUP REQUIRED
               </div>
-              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 750, color: '#0f172a' }}>
+              <h1 className="m-0 text-[22px] font-[750] text-[#0f172a] dark:text-[#f8fafc]">
                 Create or join a workspace
               </h1>
             </div>
           </div>
 
-          <p style={{ margin: '0 0 20px', fontSize: '14px', lineHeight: 1.6, color: '#64748b' }}>
+          <p className="mt-0 mx-0 mb-5 text-[14px] leading-[1.6] text-[#64748b] dark:text-[#94a3b8]">
             {userEmail ? (
               <>
                 Signed in as <strong>{userEmail}</strong>.{' '}
@@ -160,7 +133,7 @@ export function WorkspaceGate({
           </p>
 
           {errorMsg && (
-            <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+            <div className="transactional-error-banner mb-4"  role="alert">
               <AlertCircle size={17} />
               <div className="error-body">
                 <strong>Unable to proceed:</strong>
@@ -170,40 +143,24 @@ export function WorkspaceGate({
           )}
 
           {invitations.length > 0 && (
-            <div style={{ marginBottom: '22px' }}>
+            <div className="mb-[22px]">
               <div
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: '#64748b',
-                  marginBottom: '10px',
-                }}
+                className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#64748b] dark:text-[#94a3b8] mb-2.5"
               >
                 Pending Invitations ({invitations.length})
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="flex flex-col gap-2.5">
                 {invitations.map((inv) => (
                   <div
                     key={inv.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '12px',
-                      padding: '12px 14px',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '10px',
-                      backgroundColor: '#f8fafc',
-                    }}
+                    className="flex items-center justify-between gap-3 py-3 px-3.5 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a]"
                   >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 650, fontSize: '14px', color: '#0f172a' }}>
+                    <div className="min-w-0">
+                      <div className="font-[650] text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
                         {inv.name}
                       </div>
-                      <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-                        Role: <strong style={{ textTransform: 'capitalize' }}>{inv.access}</strong> ·
+                      <div className="text-[12.5px] text-[#64748b] dark:text-[#94a3b8] mt-0.5">
+                        Role: <strong className="capitalize">{inv.access}</strong> ·
                         Expires {new Date(inv.expires_at).toLocaleDateString()}
                       </div>
                     </div>
@@ -226,7 +183,7 @@ export function WorkspaceGate({
             </div>
           )}
 
-          <form onSubmit={handleCreateWorkspace} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <form onSubmit={handleCreateWorkspace} className="flex flex-col gap-3.5">
             <label className="form-field">
               Workspace name
               <input
@@ -239,11 +196,11 @@ export function WorkspaceGate({
               />
             </label>
 
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="flex gap-2.5 flex-wrap">
               <button
                 type="submit"
-                className="button button-primary"
-                style={{ flex: 1 }}
+                className="button button-primary flex-1"
+                
                 disabled={createWorkspaceMutation.isPending}
               >
                 {createWorkspaceMutation.isPending ? (
@@ -272,19 +229,10 @@ export function WorkspaceGate({
       </main>
 
       <footer
-        style={{
-          maxWidth: '960px',
-          width: '100%',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '13px',
-          color: '#64748b',
-        }}
+        className="max-w-[960px] w-full my-0 mx-auto flex items-center justify-between text-[13px] text-[#64748b] dark:text-[#94a3b8]"
       >
         <span>© 2026 NanoMailer</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        <span className="inline-flex items-center gap-1.5">
           <ShieldCheck size={14} /> Workspace access protected
         </span>
       </footer>

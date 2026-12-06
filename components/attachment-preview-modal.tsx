@@ -372,11 +372,8 @@ export function AttachmentPreviewModal({
                 <img
                   src={previewSource}
                   alt={currentAttachment.filename}
-                  style={{
-                    transform: `scale(${zoom}) rotate(${rotation}deg)`,
-                    transition: 'transform 0.15s ease-out',
-                  }}
-                  className="attachment-preview-img"
+                  style={{ transform: `scale(${zoom}) rotate(${rotation}deg)` }}
+                  className="attachment-preview-img transition-all duration-150"
                 />
               </div>
             ) : category === 'pdf' ? (

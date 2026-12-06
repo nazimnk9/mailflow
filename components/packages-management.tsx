@@ -224,7 +224,7 @@ export function PackagesManagement({
 
       {/* API Error Alert */}
       {(packagesIsError || subscriptionIsError) && (
-        <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+        <div className="transactional-error-banner mb-4"  role="alert">
           <AlertCircle size={18} />
           <div className="error-body">
             <strong>Could not load package details:</strong>
@@ -246,11 +246,11 @@ export function PackagesManagement({
       )}
 
       {isInitialLoading ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <div className="skeleton-card" style={{ padding: '20px 24px' }}>
+        <div className="flex flex-col gap-[18px]">
+          <div className="skeleton-card py-5 px-6" >
             <Skeleton width="32%" height={18} borderRadius={6} />
-            <Skeleton width="55%" height={13} borderRadius={4} style={{ marginTop: 8 }} />
-            <Skeleton width="100%" height={12} borderRadius={999} style={{ marginTop: 16 }} />
+            <Skeleton width="55%" height={13} borderRadius={4} className="mt-2" />
+            <Skeleton width="100%" height={12} borderRadius={999} className="mt-4" />
           </div>
           <CardsGridSkeleton count={3} columns={3} cardHeight={240} />
         </div>
@@ -261,77 +261,42 @@ export function PackagesManagement({
           {/* ================================================================ */}
           {currentPackage && (
             <section
-              className="dashboard-panel active-subscription-card"
-              style={{
-                padding: '22px 24px',
-                marginBottom: '18px',
-                background:
-                  'linear-gradient(135deg, rgba(239, 246, 255, 0.75) 0%, rgba(255, 255, 255, 1) 60%)',
-                border: '1px solid #dbeafe',
-              }}
+              className="dashboard-panel active-subscription-card py-[22px] px-6 mb-[18px] bg-[linear-gradient(135deg,_rgba(239,_246,_255,_0.75)_0%,_rgba(255,_255,_255,_1)_60%)] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)]"
+              
             >
               <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                  gap: '18px',
-                }}
+                className="flex flex-wrap items-start justify-between gap-[18px]"
               >
-                <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                <div className="flex gap-3.5 items-start">
                   <div
-                    style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '11px',
-                      backgroundColor: '#1374f8',
-                      color: '#ffffff',
-                      display: 'grid',
-                      placeItems: 'center',
-                      flexShrink: 0,
-                      boxShadow: '0 4px 12px rgba(19, 116, 248, 0.25)',
-                    }}
+                    className="w-11 h-11 rounded-[11px] bg-[#1374f8] text-[#ffffff] grid place-items-center shrink-0 shadow-[0_4px_12px_rgba(19,_116,_248,_0.25)]"
                   >
                     <Package size={21} />
                   </div>
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span
-                        style={{
-                          fontSize: '11px',
-                          fontWeight: 750,
-                          letterSpacing: '0.06em',
-                          textTransform: 'uppercase',
-                          color: '#1d4ed8',
-                        }}
+                        className="text-[11px] font-[750] tracking-[0.06em] uppercase text-[#1d4ed8] dark:text-[#93c5fd]"
                       >
                         ACTIVE SUBSCRIPTION
                       </span>
                       <StatusBadge status="Active" />
                     </div>
-                    <h2 style={{ margin: '4px 0 4px', fontSize: '22px', color: '#0f172a', fontWeight: 750 }}>
+                    <h2 className="mt-1 mx-0 mb-1 text-[22px] text-[#0f172a] dark:text-[#f8fafc] font-[750]">
                       {currentPackage.name} Plan{' '}
-                      <span style={{ fontSize: '15px', fontWeight: 600, color: '#64748b' }}>
+                      <span className="text-[15px] font-semibold text-[#64748b] dark:text-[#94a3b8]">
                         · {formatPrice(currentPackage.price)}
                         {currentPackage.price > 0 ? '/mo' : ''}
                       </span>
                     </h2>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '6px' }}>
+                    <div className="flex flex-wrap gap-3 mt-1.5">
                       {Array.isArray(currentPackage.features) &&
                         currentPackage.features.map((feat) => (
                           <span
                             key={feat}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '5px',
-                              fontSize: '12.5px',
-                              color: '#334155',
-                              fontWeight: 500,
-                            }}
+                            className="inline-flex items-center gap-[5px] text-[12.5px] text-[#334155] dark:text-[#cbd5e1] font-medium"
                           >
-                            <CheckCircle2 size={13} style={{ color: '#10b981' }} />
+                            <CheckCircle2 size={13} className="text-[#10b981]" />
                             {feat}
                           </span>
                         ))}
@@ -341,90 +306,50 @@ export function PackagesManagement({
 
                 {/* Quota Stats */}
                 <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-                    gap: '12px',
-                    minWidth: 'min(420px, 100%)',
-                  }}
+                  className="grid grid-cols-[repeat(auto-fit,_minmax(190px,_1fr))] gap-3 min-w-[min(420px,_100%)]"
                 >
                   <div
-                    style={{
-                      padding: '12px 14px',
-                      backgroundColor: '#ffffff',
-                      borderRadius: '10px',
-                      border: '1px solid #e2e8f0',
-                    }}
+                    className="py-3 px-3.5 bg-[#ffffff] dark:bg-[#111827] rounded-[10px] border border-solid border-[#e2e8f0] dark:border-[#475569]"
                   >
                     <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        fontSize: '12px',
-                        color: '#64748b',
-                        marginBottom: '6px',
-                      }}
+                      className="flex items-center justify-between text-[12px] text-[#64748b] dark:text-[#94a3b8] mb-1.5"
                     >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <span className="inline-flex items-center gap-[5px]">
                         <Globe2 size={13} /> Sending Domains
                       </span>
-                      <strong style={{ color: '#0f172a' }}>
+                      <strong className="text-[#0f172a] dark:text-[#f8fafc]">
                         {domainsUsed} / {currentPackage.domain_limit}
                       </strong>
                     </div>
                     <div
-                      className="active-subscription-track"
-                      style={{
-                        height: '6px',
-                        borderRadius: '999px',
-                        backgroundColor: '#f1f5f9',
-                        overflow: 'hidden',
-                      }}
+                      className="active-subscription-track h-1.5 rounded-full bg-[#f1f5f9] dark:bg-[#0f172a] overflow-hidden"
+                      
                     >
                       <div
-                        style={{
-                          height: '100%',
-                          width: `${domainUsagePct}%`,
-                          backgroundColor:
+                        className="h-full rounded-full transition-all duration-150" style={{ width: `${domainUsagePct}%`, backgroundColor:
                             domainUsagePct >= 100
                               ? '#ef4444'
                               : domainUsagePct >= 75
                               ? '#f59e0b'
-                              : '#1374f8',
-                          borderRadius: '999px',
-                          transition: 'width 0.3s ease',
-                        }}
+                              : '#1374f8' }}
                       />
                     </div>
                   </div>
 
                   <div
-                    style={{
-                      padding: '12px 14px',
-                      backgroundColor: '#ffffff',
-                      borderRadius: '10px',
-                      border: '1px solid #e2e8f0',
-                    }}
+                    className="py-3 px-3.5 bg-[#ffffff] dark:bg-[#111827] rounded-[10px] border border-solid border-[#e2e8f0] dark:border-[#475569]"
                   >
                     <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        fontSize: '12px',
-                        color: '#64748b',
-                        marginBottom: '4px',
-                      }}
+                      className="flex items-center justify-between text-[12px] text-[#64748b] dark:text-[#94a3b8] mb-1"
                     >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <span className="inline-flex items-center gap-[5px]">
                         <Mail size={13} /> Monthly Email Quota
                       </span>
                     </div>
-                    <strong style={{ fontSize: '18px', color: '#0f172a' }}>
+                    <strong className="text-[18px] text-[#0f172a] dark:text-[#f8fafc]">
                       {currentPackage.monthly_emails.toLocaleString()}
                     </strong>
-                    <small style={{ display: 'block', fontSize: '11.5px', color: '#64748b' }}>
+                    <small className="block text-[11.5px] text-[#64748b] dark:text-[#94a3b8]">
                       emails / month
                     </small>
                   </div>
@@ -438,29 +363,17 @@ export function PackagesManagement({
           {/* ================================================================ */}
           {pendingRequest && (
             <section
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '14px',
-                padding: '14px 18px',
-                marginBottom: '20px',
-                backgroundColor: '#fffbeb',
-                border: '1px solid #fde68a',
-                borderRadius: '11px',
-                color: '#92400e',
-              }}
+              className="flex flex-wrap items-center justify-between gap-3.5 py-3.5 px-[18px] mb-5 bg-[#fffbeb] dark:bg-[rgba(245,158,11,0.14)] border border-solid border-[#fde68a] dark:border-[rgba(245,158,11,0.35)] rounded-[11px] text-[#92400e] dark:text-[#fbbf24]"
             >
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '11px' }}>
-                <Clock3 size={19} style={{ color: '#d97706', marginTop: '2px', flexShrink: 0 }} />
+              <div className="flex items-start gap-[11px]">
+                <Clock3 size={19} className="text-[#d97706] mt-0.5 shrink-0" />
                 <div>
-                  <div style={{ fontSize: '14px', fontWeight: 700, color: '#78350f' }}>
+                  <div className="text-[14px] font-bold text-[#78350f] dark:text-[#fbbf24]">
                     Pending switch to {pendingRequest.package?.name} Plan (
                     {formatPrice(pendingRequest.package?.price || 0)}
                     {(pendingRequest.package?.price || 0) > 0 ? '/mo' : ''})
                   </div>
-                  <div style={{ fontSize: '12.5px', marginTop: '2px', color: '#92400e' }}>
+                  <div className="text-[12.5px] mt-0.5 text-[#92400e] dark:text-[#fbbf24]">
                     Submitted on {formatDateTime(pendingRequest.created_at)}
                     {pendingRequest.note ? ` · Note: “${pendingRequest.note}”` : ''}
                   </div>
@@ -469,8 +382,8 @@ export function PackagesManagement({
 
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ color: '#b91c1c', borderColor: '#fecaca', backgroundColor: '#ffffff' }}
+                className="button button-secondary text-[#b91c1c] dark:text-[#fca5a5] border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] bg-[#ffffff] dark:bg-[#111827]"
+                
                 onClick={() => {
                   setCancelError(null)
                   setCancelTarget(pendingRequest)
@@ -485,30 +398,26 @@ export function PackagesManagement({
           {/* ================================================================ */}
           {/* AVAILABLE PACKAGES GRID                                          */}
           {/* ================================================================ */}
-          <section style={{ marginBottom: '24px' }}>
-            <div style={{ marginBottom: '12px' }}>
-              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#0f172a' }}>
+          <section className="mb-6">
+            <div className="mb-3">
+              <h2 className="m-0 text-[18px] font-bold text-[#0f172a] dark:text-[#f8fafc]">
                 Available Packages
               </h2>
-              <p style={{ margin: '3px 0 0', fontSize: '13.5px', color: '#64748b' }}>
+              <p className="mt-[3px] mx-0 mb-0 text-[13.5px] text-[#64748b] dark:text-[#94a3b8]">
                 Choose the plan that fits your sending volume and domain requirements.
               </p>
             </div>
 
             {packagesList.length === 0 ? (
               <div
-                className="dashboard-panel"
-                style={{ padding: '40px 20px', textAlign: 'center', color: '#64748b' }}
+                className="dashboard-panel py-10 px-5 text-center text-[#64748b] dark:text-[#94a3b8]"
+                
               >
                 No packages available at the moment.
               </div>
             ) : (
               <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-                  gap: '16px',
-                }}
+                className="grid grid-cols-[repeat(auto-fit,_minmax(290px,_1fr))] gap-4"
               >
                 {packagesList.map((pkg) => {
                   const isCurrent = currentPackage?.id === pkg.id
@@ -518,94 +427,45 @@ export function PackagesManagement({
                   return (
                     <article
                       key={pkg.id}
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        padding: '22px',
-                        borderRadius: '14px',
-                        backgroundColor: '#ffffff',
-                        border: isCurrent
+                      className={`flex flex-col justify-between p-[22px] rounded-[14px] bg-[#ffffff] dark:bg-[#111827] relative ${(isCurrent) ? "shadow-[0_8px_24px_rgba(19,_116,_248,_0.10)]" : "shadow-[0_2px_10px_rgba(15,_23,_42,_0.03)]"}`} style={{ border: isCurrent
                           ? '2px solid #1374f8'
                           : isPendingForThis
                           ? '2px solid #f59e0b'
-                          : '1px solid #e2e8f0',
-                        boxShadow: isCurrent
-                          ? '0 8px 24px rgba(19, 116, 248, 0.10)'
-                          : '0 2px 10px rgba(15, 23, 42, 0.03)',
-                        position: 'relative',
-                      }}
+                          : '1px solid #e2e8f0' }}
                     >
                       <div>
                         {/* Card Top Badges */}
                         <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '8px',
-                            marginBottom: '10px',
-                          }}
+                          className="flex items-center justify-between gap-2 mb-2.5"
                         >
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <CreditCard size={17} style={{ color: '#1374f8' }} />
-                            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 750, color: '#0f172a' }}>
+                          <div className="flex items-center gap-2">
+                            <CreditCard size={17} className="text-[#1374f8]" />
+                            <h3 className="m-0 text-[18px] font-[750] text-[#0f172a] dark:text-[#f8fafc]">
                               {pkg.name}
                             </h3>
                           </div>
 
                           {isCurrent ? (
                             <span
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: 700,
-                                padding: '3px 9px',
-                                borderRadius: '999px',
-                                backgroundColor: '#eff6ff',
-                                color: '#1d4ed8',
-                                border: '1px solid #bfdbfe',
-                              }}
+                              className="text-[11px] font-bold py-[3px] px-[9px] rounded-full bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#1d4ed8] dark:text-[#93c5fd] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)]"
                             >
                               Current Plan
                             </span>
                           ) : isPendingForThis ? (
                             <span
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: 700,
-                                padding: '3px 9px',
-                                borderRadius: '999px',
-                                backgroundColor: '#fffbeb',
-                                color: '#b45309',
-                                border: '1px solid #fde68a',
-                              }}
+                              className="text-[11px] font-bold py-[3px] px-[9px] rounded-full bg-[#fffbeb] dark:bg-[rgba(245,158,11,0.14)] text-[#b45309] dark:text-[#fbbf24] border border-solid border-[#fde68a] dark:border-[rgba(245,158,11,0.35)]"
                             >
                               Pending Approval
                             </span>
                           ) : pkg.is_default ? (
                             <span
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: 600,
-                                padding: '3px 9px',
-                                borderRadius: '999px',
-                                backgroundColor: '#f1f5f9',
-                                color: '#475569',
-                              }}
+                              className="text-[11px] font-semibold py-[3px] px-[9px] rounded-full bg-[#f1f5f9] dark:bg-[#0f172a] text-[#475569] dark:text-[#cbd5e1]"
                             >
                               Default
                             </span>
                           ) : (
                             <span
-                              style={{
-                                fontSize: '11px',
-                                fontWeight: 700,
-                                padding: '3px 9px',
-                                borderRadius: '999px',
-                                backgroundColor: '#f0fdf4',
-                                color: '#15803d',
-                                border: '1px solid #bbf7d0',
-                              }}
+                              className="text-[11px] font-bold py-[3px] px-[9px] rounded-full bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)] text-[#15803d] dark:text-[#6ee7b7] border border-solid border-[#bbf7d0] dark:border-[rgba(16,185,129,0.35)]"
                             >
                               Upgrade
                             </span>
@@ -613,12 +473,12 @@ export function PackagesManagement({
                         </div>
 
                         {/* Price */}
-                        <div style={{ margin: '10px 0 16px', display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-                          <strong style={{ fontSize: '30px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+                        <div className="mt-2.5 mx-0 mb-4 flex items-baseline gap-1">
+                          <strong className="text-[30px] font-extrabold text-[#0f172a] dark:text-[#f8fafc] tracking-[-0.02em]">
                             {formatPrice(pkg.price)}
                           </strong>
                           {pkg.price > 0 && (
-                            <span style={{ fontSize: '13.5px', color: '#64748b', fontWeight: 500 }}>
+                            <span className="text-[13.5px] text-[#64748b] dark:text-[#94a3b8] font-medium">
                               / month
                             </span>
                           )}
@@ -626,30 +486,21 @@ export function PackagesManagement({
 
                         {/* Limits Highlight */}
                         <div
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1fr 1fr',
-                            gap: '8px',
-                            padding: '10px 12px',
-                            borderRadius: '10px',
-                            backgroundColor: '#f8fafc',
-                            border: '1px solid #e2e8f0',
-                            marginBottom: '16px',
-                          }}
+                          className="grid grid-cols-[1fr_1fr] gap-2 py-2.5 px-3 rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] mb-4"
                         >
                           <div>
-                            <small style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                            <small className="block text-[11px] text-[#64748b] dark:text-[#94a3b8]">
                               Domains
                             </small>
-                            <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                            <strong className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
                               Up to {pkg.domain_limit}
                             </strong>
                           </div>
                           <div>
-                            <small style={{ display: 'block', fontSize: '11px', color: '#64748b' }}>
+                            <small className="block text-[11px] text-[#64748b] dark:text-[#94a3b8]">
                               Monthly Emails
                             </small>
-                            <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                            <strong className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
                               {pkg.monthly_emails.toLocaleString()}
                             </strong>
                           </div>
@@ -657,28 +508,15 @@ export function PackagesManagement({
 
                         {/* Features Checklist */}
                         <ul
-                          style={{
-                            listStyle: 'none',
-                            padding: 0,
-                            margin: '0 0 20px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '8px',
-                          }}
+                          className="p-0 mt-0 mx-0 mb-5 flex flex-col gap-2" style={{ listStyle: 'none' }}
                         >
                           {Array.isArray(pkg.features) &&
                             pkg.features.map((feature) => (
                               <li
                                 key={feature}
-                                style={{
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '8px',
-                                  fontSize: '13.5px',
-                                  color: '#334155',
-                                }}
+                                className="flex items-center gap-2 text-[13.5px] text-[#334155] dark:text-[#cbd5e1]"
                               >
-                                <Check size={15} style={{ color: '#10b981', flexShrink: 0 }} />
+                                <Check size={15} className="text-[#10b981] shrink-0" />
                                 <span>{feature}</span>
                               </li>
                             ))}
@@ -689,8 +527,8 @@ export function PackagesManagement({
                       {isCurrent ? (
                         <button
                           type="button"
-                          className="button button-secondary"
-                          style={{ width: '100%', justifyContent: 'center' }}
+                          className="button button-secondary w-full justify-center"
+                          
                           disabled
                         >
                           <ShieldCheck size={15} />
@@ -699,13 +537,8 @@ export function PackagesManagement({
                       ) : isPendingForThis && pendingRequest ? (
                         <button
                           type="button"
-                          className="button button-secondary"
-                          style={{
-                            width: '100%',
-                            justifyContent: 'center',
-                            color: '#b91c1c',
-                            borderColor: '#fecaca',
-                          }}
+                          className="button button-secondary w-full justify-center text-[#b91c1c] dark:text-[#fca5a5] border-[#fecaca] dark:border-[rgba(239,68,68,0.35)]"
+                          
                           onClick={() => {
                             setCancelError(null)
                             setCancelTarget(pendingRequest)
@@ -717,8 +550,8 @@ export function PackagesManagement({
                       ) : (
                         <button
                           type="button"
-                          className="button button-primary"
-                          style={{ width: '100%', justifyContent: 'center' }}
+                          className="button button-primary w-full justify-center"
+                          
                           disabled={hasOtherPending}
                           title={
                             hasOtherPending
@@ -766,13 +599,13 @@ export function PackagesManagement({
                     <th>Admin Note</th>
                     <th>Requested At</th>
                     <th>Decided At</th>
-                    <th style={{ textAlign: 'right', width: '100px' }}>Action</th>
+                    <th className="text-right w-[100px]">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {requestsLoading ? (
                     <tr>
-                      <td colSpan={7} style={{ padding: 0 }}>
+                      <td colSpan={7} className="p-0">
                         <TableSkeleton rows={4} columns={6} showHeader={false} />
                       </td>
                     </tr>
@@ -787,13 +620,13 @@ export function PackagesManagement({
                       <tr key={req.id}>
                         <td>
                           <div>
-                            <strong style={{ display: 'block', color: '#0f172a' }}>
+                            <strong className="block text-[#0f172a] dark:text-[#f8fafc]">
                               {req.package?.name || 'Package'}{' '}
-                              <small style={{ color: '#64748b', fontWeight: 500 }}>
+                              <small className="text-[#64748b] dark:text-[#94a3b8] font-medium">
                                 ({formatPrice(req.package?.price || 0)})
                               </small>
                             </strong>
-                            <small style={{ color: '#64748b', fontSize: '12px' }}>
+                            <small className="text-[#64748b] dark:text-[#94a3b8] text-[12px]">
                               {req.package?.domain_limit} domains ·{' '}
                               {req.package?.monthly_emails?.toLocaleString()} emails/mo
                             </small>
@@ -802,24 +635,24 @@ export function PackagesManagement({
                         <td>
                           <StatusBadge status={req.status} />
                         </td>
-                        <td style={{ color: '#334155', fontSize: '13px' }}>
-                          {req.note || <span style={{ color: '#94a3b8' }}>—</span>}
+                        <td className="text-[#334155] dark:text-[#cbd5e1] text-[13px]">
+                          {req.note || <span className="text-[#94a3b8]">—</span>}
                         </td>
-                        <td style={{ color: '#334155', fontSize: '13px' }}>
-                          {req.admin_note || <span style={{ color: '#94a3b8' }}>—</span>}
+                        <td className="text-[#334155] dark:text-[#cbd5e1] text-[13px]">
+                          {req.admin_note || <span className="text-[#94a3b8]">—</span>}
                         </td>
-                        <td style={{ color: '#64748b', fontSize: '12.5px' }}>
+                        <td className="text-[#64748b] dark:text-[#94a3b8] text-[12.5px]">
                           {formatDateTime(req.created_at)}
                         </td>
-                        <td style={{ color: '#64748b', fontSize: '12.5px' }}>
+                        <td className="text-[#64748b] dark:text-[#94a3b8] text-[12.5px]">
                           {formatDateTime(req.decided_at)}
                         </td>
-                        <td style={{ textAlign: 'right' }}>
+                        <td className="text-right">
                           {req.status === 'pending' ? (
                             <button
                               type="button"
-                              className="button button-secondary button-sm"
-                              style={{ color: '#dc2626', borderColor: '#fecaca' }}
+                              className="button button-secondary button-sm text-[#dc2626] border-[#fecaca] dark:border-[rgba(239,68,68,0.35)]"
+                              
                               onClick={() => {
                                 setCancelError(null)
                                 setCancelTarget(req)
@@ -828,7 +661,7 @@ export function PackagesManagement({
                               Cancel
                             </button>
                           ) : (
-                            <span style={{ color: '#94a3b8', fontSize: '12px' }}>—</span>
+                            <span className="text-[#94a3b8] text-[12px]">—</span>
                           )}
                         </td>
                       </tr>
@@ -864,19 +697,19 @@ export function PackagesManagement({
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(480px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-pkg-title"
-            style={{ width: 'min(480px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={requestPackageMutation.isPending}
               onClick={() => setRequestTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -895,20 +728,9 @@ export function PackagesManagement({
 
             {requestFormError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '14px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mb-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{requestFormError}</span>
               </div>
             )}
@@ -925,11 +747,11 @@ export function PackagesManagement({
                 />
               </label>
 
-              <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+              <div className="flex gap-2 mt-2.5">
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ flex: 1 }}
+                  className="button button-secondary flex-1"
+                  
                   disabled={requestPackageMutation.isPending}
                   onClick={() => setRequestTarget(null)}
                 >
@@ -937,8 +759,8 @@ export function PackagesManagement({
                 </button>
                 <button
                   type="submit"
-                  className="button button-primary"
-                  style={{ flex: 1 }}
+                  className="button button-primary flex-1"
+                  
                   disabled={requestPackageMutation.isPending}
                 >
                   {requestPackageMutation.isPending ? (
@@ -970,27 +792,27 @@ export function PackagesManagement({
           }}
         >
           <section
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm w-[min(420px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="cancel-req-title"
-            style={{ width: 'min(420px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={cancelRequestMutation.isPending}
               onClick={() => setCancelTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
 
-            <div className="dialog-icon" style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}>
+            <div className="dialog-icon bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626]" >
               <XCircle size={19} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               CANCEL REQUEST
             </div>
             <h2 id="cancel-req-title">Cancel package request</h2>
@@ -1001,29 +823,18 @@ export function PackagesManagement({
 
             {cancelError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginTop: '12px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mt-3 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{cancelError}</span>
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 disabled={cancelRequestMutation.isPending}
                 onClick={() => setCancelTarget(null)}
               >
@@ -1031,13 +842,8 @@ export function PackagesManagement({
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{
-                  flex: 1,
-                  backgroundColor: '#dc2626',
-                  borderColor: '#dc2626',
-                  color: '#fff',
-                }}
+                className="button button-primary flex-1 bg-[#dc2626] border-[#dc2626] text-[#fff]"
+                
                 disabled={cancelRequestMutation.isPending}
                 onClick={handleConfirmCancelRequest}
               >

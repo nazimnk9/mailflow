@@ -395,8 +395,8 @@ export function AuthScreen({ page = 'login' }: { page?: string }) {
 
       <section className="auth-form-panel">
         <div className="auth-form-wrap">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '26px' }}>
-            <Link className="auth-back" href="/" style={{ marginBottom: 0 }}>
+          <div className="flex items-center justify-between gap-3 mb-[26px]">
+            <Link className="auth-back mb-0" href="/" >
               <ArrowLeft size={14} /> Back to NanoMailer
             </Link>
             <ThemeToggle variant="icon" />

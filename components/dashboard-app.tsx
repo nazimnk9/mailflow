@@ -383,15 +383,10 @@ export function DashboardApp({ route }: { route: string }) {
   if (workspacesLoading && !workspacesRes) {
     return (
       <div
-        className="dashboard-layout"
-        style={{
-          minHeight: '100vh',
-          display: 'grid',
-          placeItems: 'center',
-          padding: '24px',
-        }}
+        className="dashboard-layout min-h-[100vh] grid place-items-center p-6"
+        
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#64748b', fontSize: '14px' }}>
+        <div className="flex items-center gap-2.5 text-[#64748b] dark:text-[#94a3b8] text-[14px]">
           <Loader2 size={18} className="animate-spin" />
           <span>Loading your workspace…</span>
         </div>
@@ -441,22 +436,22 @@ export function DashboardApp({ route }: { route: string }) {
           onClick={() => setWorkspaceOpen(!workspaceOpen)}
           aria-expanded={workspaceOpen}
         >
-          <span className="workspace-avatar" style={{ overflow: 'hidden' }}>
+          <span className="workspace-avatar overflow-hidden" >
             {activeWorkspace?.image_url ? (
               <img
                 src={activeWorkspace.image_url}
                 alt={activeWorkspace.name}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                className="w-full h-full object-cover"
               />
             ) : (
               (activeWorkspace?.name || 'M').slice(0, 1).toUpperCase()
             )}
           </span>
           <span className="workspace-details">
-            <b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <b className="overflow-hidden text-ellipsis whitespace-nowrap">
               {activeWorkspace?.name || 'Workspace'}
             </b>
-            <small style={{ textTransform: 'capitalize' }}>
+            <small className="capitalize">
               {activeWorkspace?.access || 'owner'} access
             </small>
           </span>
@@ -472,22 +467,22 @@ export function DashboardApp({ route }: { route: string }) {
                   key={ws.id}
                   onClick={() => handleSwitchWorkspace(ws.id, ws.name)}
                 >
-                  <span className="workspace-avatar" style={{ overflow: 'hidden' }}>
+                  <span className="workspace-avatar overflow-hidden" >
                     {ws.image_url ? (
                       <img
                         src={ws.image_url}
                         alt={ws.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       (ws.name || 'W').slice(0, 1).toUpperCase()
                     )}
                   </span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span className="flex-1 min-w-0">
+                    <span className="block overflow-hidden text-ellipsis whitespace-nowrap">
                       {ws.name}
                     </span>
-                    <small style={{ textTransform: 'capitalize' }}>
+                    <small className="capitalize">
                       {isCurrent ? `Current · ${ws.access}` : `${ws.access} access`}
                     </small>
                   </span>
@@ -497,7 +492,7 @@ export function DashboardApp({ route }: { route: string }) {
             })}
             {workspaceInvitations.length > 0 && (
               <>
-                <b style={{ marginTop: '6px' }}>Pending Invitations</b>
+                <b className="mt-1.5">Pending Invitations</b>
                 {workspaceInvitations.map((inv) => (
                   <button
                     key={inv.id}
@@ -619,9 +614,9 @@ export function DashboardApp({ route }: { route: string }) {
             aria-haspopup="menu"
             title={displayEmail ? `${displayName} · ${displayEmail}` : displayName}
           >
-            <span className="user-avatar" style={{ overflow: 'hidden' }}>
+            <span className="user-avatar overflow-hidden" >
               {avatarUrl ? (
-                <img src={avatarUrl} alt={displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
               ) : (
                 userInitials
               )}
@@ -647,9 +642,9 @@ export function DashboardApp({ route }: { route: string }) {
               aria-label="User account menu"
             >
               <div className="profile-popover-header">
-                <span className="user-avatar user-avatar-lg" style={{ overflow: 'hidden' }}>
+                <span className="user-avatar user-avatar-lg overflow-hidden" >
                   {avatarUrl ? (
-                    <img src={avatarUrl} alt={displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
                   ) : (
                     userInitials
                   )}
@@ -777,9 +772,9 @@ export function DashboardApp({ route }: { route: string }) {
               aria-haspopup="menu"
               title={displayEmail ? `${displayName} (${displayEmail})` : displayName}
             >
-              <span className="user-avatar" style={{ overflow: 'hidden' }}>
+              <span className="user-avatar overflow-hidden" >
                 {avatarUrl ? (
-                  <img src={avatarUrl} alt={displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
                 ) : (
                   userInitials
                 )}
@@ -789,9 +784,9 @@ export function DashboardApp({ route }: { route: string }) {
             {profileOpen && (
               <div className="topbar-popover profile-popover" role="menu" aria-label="User account menu">
                 <div className="profile-popover-header">
-                  <span className="user-avatar user-avatar-lg" style={{ overflow: 'hidden' }}>
+                  <span className="user-avatar user-avatar-lg overflow-hidden" >
                     {avatarUrl ? (
-                      <img src={avatarUrl} alt={displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" />
                     ) : (
                       userInitials
                     )}
@@ -808,7 +803,7 @@ export function DashboardApp({ route }: { route: string }) {
                 <div className="profile-popover-divider" />
 
                 <div className="profile-popover-menu">
-                  <div style={{ padding: '4px 0 8px' }}>
+                  <div className="pt-1 px-0 pb-2">
                     <ThemeToggle variant="segmented" />
                   </div>
                   <Link

@@ -42,59 +42,15 @@ import {
   X,
 } from '@/components/solar-icons'
 
-interface ContactsManagementProps {
-  route?: string
-  onAction: (message: string) => void
-}
-
-type ContactTab = 'contacts' | 'tags'
-
-interface AttributePair {
-  id: string
-  key: string
-  value: string
-}
-
-function safeRenderText(val: unknown, fallback = ''): string {
-  if (val === null || val === undefined) return fallback
-  if (typeof val === 'string') return val
-  if (typeof val === 'number' || typeof val === 'boolean') return String(val)
-  if (typeof val === 'object') {
-    const obj = val as Record<string, unknown>
-    if (typeof obj.name === 'string') return obj.name
-    if (typeof obj.title === 'string') return obj.title
-    if (typeof obj.email === 'string') return obj.email
-    if (typeof obj.message === 'string') return obj.message
-    return fallback
-  }
-  return fallback
-}
-
-function attributesToPairs(attrs?: Record<string, unknown> | null): AttributePair[] {
-  if (!attrs || typeof attrs !== 'object' || Array.isArray(attrs)) return []
-  return Object.entries(attrs).map(([key, val], idx) => ({
-    id: `attr_${idx}_${Date.now()}`,
-    key,
-    value: val === null || val === undefined ? '' : typeof val === 'object' ? JSON.stringify(val) : String(val),
-  }))
-}
-
-function pairsToAttributes(pairs: AttributePair[]): Record<string, unknown> {
-  const result: Record<string, unknown> = {}
-  pairs.forEach((p) => {
-    const k = p.key.trim()
-    if (!k) return
-    const raw = p.value.trim()
-    if (raw === 'true') result[k] = true
-    else if (raw === 'false') result[k] = false
-    else if (raw !== '' && !Number.isNaN(Number(raw)) && /^-?\d+(\.\d+)?$/.test(raw)) {
-      result[k] = Number(raw)
-    } else {
-      result[k] = p.value
-    }
-  })
-  return result
-}
+import { ContactTagsPanel } from '@/components/contacts/contact-tags-panel'
+import {
+  type AttributePair,
+  type ContactTab,
+  type ContactsManagementProps,
+  attributesToPairs,
+  pairsToAttributes,
+  safeRenderText,
+} from '@/components/contacts/contacts-helpers'
 
 function formatDate(dateStr?: string | null): string {
   if (!dateStr) return '—'
@@ -214,27 +170,13 @@ function TagMultiSelectInput({
   return (
     <div
       ref={containerRef}
-      style={{
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '6px',
-        width: '100%',
-      }}
+      className="relative flex flex-col gap-1.5 w-full"
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '13px', fontWeight: 650, color: '#4b5d73' }}>{label}</span>
+      <div className="flex items-center justify-between">
+        <span className="text-[13px] font-[650] text-[#4b5d73] dark:text-[#cbd5e1]">{label}</span>
         {selectedTags.length > 0 && (
           <span
-            style={{
-              fontSize: '11.5px',
-              fontWeight: 600,
-              color: '#1d4ed8',
-              backgroundColor: '#eff6ff',
-              padding: '1px 8px',
-              borderRadius: '999px',
-              border: '1px solid #bfdbfe',
-            }}
+            className="text-[11.5px] font-semibold text-[#1d4ed8] dark:text-[#93c5fd] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] py-[1px] px-2 rounded-full border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)]"
           >
             {selectedTags.length} selected
           </span>
@@ -255,41 +197,16 @@ function TagMultiSelectInput({
             if (!disabled) setIsOpen((prev) => !prev)
           }
         }}
-        style={{
-          minHeight: '42px',
-          padding: '6px 12px',
-          border: isOpen ? '1px solid #2563eb' : '1px solid #cbd5e1',
-          boxShadow: isOpen ? '0 0 0 3px rgba(37, 99, 235, 0.14)' : 'none',
-          borderRadius: '8px',
-          backgroundColor: disabled ? '#f8fafc' : '#ffffff',
-          cursor: disabled ? 'not-allowed' : 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px',
-          width: '100%',
-          boxSizing: 'border-box',
-        }}
+        className={`min-h-[42px] py-1.5 px-3 rounded-[8px] flex items-center justify-between gap-2 w-full ${(isOpen) ? "border border-solid border-[#2563eb]" : "border border-solid border-[#cbd5e1] dark:border-[#475569]"} ${(isOpen) ? "shadow-[0_0_0_3px_rgba(37,_99,_235,_0.14)]" : "shadow-none"} ${(disabled) ? "bg-[#f8fafc] dark:bg-[#0f172a]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(disabled) ? "cursor-not-allowed" : "cursor-pointer"}`} style={{ boxSizing: 'border-box' }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', flex: 1 }}>
+        <div className="flex flex-wrap gap-1.5 items-center flex-1">
           {selectedTags.length === 0 ? (
-            <span style={{ color: '#94a3b8', fontSize: '13.5px' }}>{placeholder}</span>
+            <span className="text-[#94a3b8] text-[13.5px]">{placeholder}</span>
           ) : (
             selectedTags.map((tag) => (
               <span
                 key={tag}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '2px 8px',
-                  borderRadius: '6px',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  backgroundColor: '#eff6ff',
-                  color: '#1d4ed8',
-                  border: '1px solid #bfdbfe',
-                }}
+                className="inline-flex items-center gap-[5px] py-0.5 px-2 rounded-[6px] text-[12px] font-semibold bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#1d4ed8] dark:text-[#93c5fd] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)]"
               >
                 <Tag size={11} />
                 <span>{tag}</span>
@@ -298,14 +215,7 @@ function TagMultiSelectInput({
                     type="button"
                     aria-label={`Remove ${tag}`}
                     onClick={(e) => removeTag(tag, e)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 0,
-                      display: 'inline-flex',
-                      color: '#3b82f6',
-                      cursor: 'pointer',
-                    }}
+                    className="bg-transparent border-0 p-0 inline-flex text-[#3b82f6] cursor-pointer"
                   >
                     <X size={12} />
                   </button>
@@ -316,31 +226,15 @@ function TagMultiSelectInput({
         </div>
         <ChevronDown
           size={15}
-          style={{
-            color: '#64748b',
-            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.15s ease',
-            flexShrink: 0,
-          }}
+          className="text-[#64748b] dark:text-[#94a3b8] shrink-0 transition-all duration-150" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
         />
       </div>
 
       {isOpen && (
         <div
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 4px)',
-            left: 0,
-            right: 0,
-            zIndex: 50,
-            backgroundColor: '#ffffff',
-            border: '1px solid #cbd5e1',
-            borderRadius: '10px',
-            boxShadow: '0 10px 28px rgba(15, 23, 42, 0.14)',
-            overflow: 'hidden',
-          }}
+          className="absolute top-[calc(100%_+_4px)] left-0 right-0 z-[50] bg-[#ffffff] dark:bg-[#111827] border border-solid border-[#cbd5e1] dark:border-[#475569] rounded-[10px] shadow-[0_10px_28px_rgba(15,_23,_42,_0.14)] overflow-hidden"
         >
-          <div style={{ padding: '8px', borderBottom: '1px solid #f1f5f9', display: 'flex', gap: '6px' }}>
+          <div className="p-2 border-b border-b-[#f1f5f9] flex gap-1.5">
             <input
               type="text"
               placeholder="Search or create new tag…"
@@ -353,39 +247,22 @@ function TagMultiSelectInput({
                 }
               }}
               autoFocus
-              style={{
-                flex: 1,
-                padding: '6px 10px',
-                fontSize: '13px',
-                border: '1px solid #e2e8f0',
-                borderRadius: '6px',
-                outline: 'none',
-              }}
+              className="flex-1 py-1.5 px-2.5 text-[13px] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[6px]" style={{ outline: 'none' }}
             />
             {canCreateNew && (
               <button
                 type="button"
                 onClick={() => addNewTag(tagInput)}
-                style={{
-                  padding: '6px 10px',
-                  fontSize: '12px',
-                  fontWeight: 600,
-                  backgroundColor: '#2563eb',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                }}
+                className="py-1.5 px-2.5 text-[12px] font-semibold bg-[#2563eb] text-[#ffffff] border-0 rounded-[6px] cursor-pointer whitespace-nowrap"
               >
                 + Add
               </button>
             )}
           </div>
 
-          <div style={{ maxHeight: '180px', overflowY: 'auto', padding: '4px' }}>
+          <div className="max-h-[180px] overflow-y-auto p-1">
             {filteredTags.length === 0 && !canCreateNew ? (
-              <div style={{ padding: '12px', textAlign: 'center', fontSize: '12.5px', color: '#94a3b8' }}>
+              <div className="p-3 text-center text-[12.5px] text-[#94a3b8]">
                 Type a tag name and press Enter to add
               </div>
             ) : (
@@ -396,23 +273,9 @@ function TagMultiSelectInput({
                     key={tag}
                     type="button"
                     onClick={() => toggleTag(tag)}
-                    style={{
-                      width: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '7px 10px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      backgroundColor: checked ? '#eff6ff' : 'transparent',
-                      color: checked ? '#1d4ed8' : '#334155',
-                      fontSize: '13px',
-                      fontWeight: checked ? 600 : 500,
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                    }}
+                    className={`w-full flex items-center justify-between py-[7px] px-2.5 rounded-[6px] border-0 text-[13px] cursor-pointer text-left ${(checked) ? "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-transparent"} ${(checked) ? "text-[#1d4ed8] dark:text-[#93c5fd]" : "text-[#334155] dark:text-[#cbd5e1]"} ${(checked) ? "font-semibold" : "font-medium"}`} 
                   >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                    <span className="flex items-center gap-[7px]">
                       <Tag size={13} />
                       <span>{tag}</span>
                     </span>
@@ -424,41 +287,19 @@ function TagMultiSelectInput({
           </div>
 
           <div
-            style={{
-              padding: '6px 10px',
-              borderTop: '1px solid #f1f5f9',
-              backgroundColor: '#f8fafc',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}
+            className="py-1.5 px-2.5 border-t border-t-[#f1f5f9] bg-[#f8fafc] dark:bg-[#0f172a] flex justify-between items-center"
           >
             <button
               type="button"
               onClick={() => onChange([])}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                fontSize: '12px',
-                color: '#64748b',
-                cursor: 'pointer',
-              }}
+              className="bg-transparent border-0 text-[12px] text-[#64748b] dark:text-[#94a3b8] cursor-pointer"
             >
               Clear all
             </button>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              style={{
-                padding: '3px 10px',
-                borderRadius: '5px',
-                fontSize: '12px',
-                fontWeight: 600,
-                color: '#ffffff',
-                backgroundColor: '#2563eb',
-                border: 'none',
-                cursor: 'pointer',
-              }}
+              className="py-[3px] px-2.5 rounded-[5px] text-[12px] font-semibold text-[#ffffff] bg-[#2563eb] border-0 cursor-pointer"
             >
               Done
             </button>
@@ -500,7 +341,7 @@ function AttributesKeyValueEditor({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
+    <div className="flex flex-col gap-2 w-full">
       {/* <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ fontSize: '13px', fontWeight: 650, color: '#4b5d73' }}>
           Custom Attributes (JSON)
@@ -984,7 +825,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       </div>
 
       {/* Navigation Tabs */}
-      <div className="section-tabs" style={{ marginBottom: '22px' }}>
+      <div className="section-tabs mb-[22px]" >
         <button
           type="button"
           className={activeTab === 'contacts' ? 'active' : ''}
@@ -1009,21 +850,10 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           {/* Active Tag Filter Banner */}
           {selectedTagFilter && (
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px 16px',
-                marginBottom: '14px',
-                backgroundColor: '#eff6ff',
-                border: '1px solid #bfdbfe',
-                borderRadius: '9px',
-                color: '#1e40af',
-                fontSize: '13.5px',
-              }}
+              className="flex items-center justify-between py-2.5 px-4 mb-3.5 bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)] rounded-[9px] text-[#1e40af] dark:text-[#93c5fd] text-[13.5px]"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Tag size={15} style={{ color: '#2563eb' }} />
+              <div className="flex items-center gap-2">
+                <Tag size={15} className="text-[#2563eb]" />
                 <span>
                   Filtered by tag: <b>{selectedTagFilter}</b> ({totalContacts.toLocaleString()}{' '}
                   {totalContacts === 1 ? 'contact' : 'contacts'})
@@ -1032,17 +862,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               <button
                 type="button"
                 onClick={handleClearTagFilter}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#2563eb',
-                  fontWeight: 600,
-                  fontSize: '13px',
-                  cursor: 'pointer',
-                }}
+                className="inline-flex items-center gap-1 bg-transparent border-0 text-[#2563eb] font-semibold text-[13px] cursor-pointer"
               >
                 <span>Clear tag filter</span>
                 <X size={14} />
@@ -1146,13 +966,13 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                     <th>Tags</th>
                     <th>Attributes</th>
                     <th>Created</th>
-                    <th style={{ textAlign: 'right', width: '60px' }}>Actions</th>
+                    <th className="text-right w-[60px]">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {contactsLoading ? (
                     <tr>
-                      <td colSpan={6} style={{ padding: 0 }}>
+                      <td colSpan={6} className="p-0">
                         <TableSkeleton rows={6} columns={5} showHeader={false} />
                       </td>
                     </tr>
@@ -1182,13 +1002,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                       return (
                         <tr
                           key={contact.id || idx}
-                          className={isExpanded ? 'row-action-active' : ''}
-                          style={{
-                            position: 'relative',
-                            zIndex: isExpanded ? 100 : 1,
-                            backgroundColor: isExpanded ? '#f8fafc' : undefined,
-                            cursor: 'pointer',
-                          }}
+                          className={`${`${isExpanded ? 'row-action-active' : ''} relative cursor-pointer`} ${(isExpanded) ? "z-[100]" : "z-[1]"}`}
+                          style={{ backgroundColor: isExpanded ? '#f8fafc' : undefined }}
                           onClick={() => {
                             setViewContactSnapshot(contact)
                             setViewContactId(contact.id)
@@ -1207,7 +1022,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                             <StatusBadge status={contact.status || 'subscribed'} />
                           </td>
                           <td onClick={(e) => e.stopPropagation()}>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                            <div className="flex flex-wrap gap-1">
                               {Array.isArray(contact.tags) && contact.tags.length > 0 ? (
                                 contact.tags.map((tag) => (
                                   <button
@@ -1215,62 +1030,43 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                                     type="button"
                                     onClick={() => handleSelectTagFilter(tag)}
                                     title={`Filter by ${tag}`}
-                                    style={{
-                                      display: 'inline-flex',
-                                      alignItems: 'center',
-                                      gap: '4px',
-                                      padding: '2px 8px',
-                                      borderRadius: '6px',
-                                      fontSize: '12px',
-                                      fontWeight: 500,
-                                      backgroundColor: '#eff6ff',
-                                      color: '#1d4ed8',
-                                      border: '1px solid #dbeafe',
-                                      cursor: 'pointer',
-                                    }}
+                                    className="inline-flex items-center gap-1 py-0.5 px-2 rounded-[6px] text-[12px] font-medium bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#1d4ed8] dark:text-[#93c5fd] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)] cursor-pointer"
                                   >
                                     {tag}
                                   </button>
                                 ))
                               ) : (
-                                <span style={{ color: '#94a3b8', fontSize: '12.5px' }}>No tags</span>
+                                <span className="text-[#94a3b8] text-[12.5px]">No tags</span>
                               )}
                             </div>
                           </td>
                           <td>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                            <div className="flex flex-wrap gap-1">
                               {attrEntries.length > 0 ? (
                                 attrEntries.slice(0, 3).map(([k, v]) => (
                                   <span
                                     key={k}
-                                    style={{
-                                      padding: '2px 7px',
-                                      borderRadius: '5px',
-                                      fontSize: '11.5px',
-                                      backgroundColor: '#f1f5f9',
-                                      color: '#334155',
-                                      border: '1px solid #e2e8f0',
-                                    }}
+                                    className="py-0.5 px-[7px] rounded-[5px] text-[11.5px] bg-[#f1f5f9] dark:bg-[#0f172a] text-[#334155] dark:text-[#cbd5e1] border border-solid border-[#e2e8f0] dark:border-[#475569]"
                                   >
                                     <b>{k}:</b> {String(v)}
                                   </span>
                                 ))
                               ) : (
-                                <span style={{ color: '#94a3b8', fontSize: '12.5px' }}>—</span>
+                                <span className="text-[#94a3b8] text-[12.5px]">—</span>
                               )}
                               {attrEntries.length > 3 && (
-                                <span style={{ fontSize: '11.5px', color: '#64748b' }}>
+                                <span className="text-[11.5px] text-[#64748b] dark:text-[#94a3b8]">
                                   +{attrEntries.length - 3}
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td style={{ color: '#64748b', fontSize: '13px' }}>
+                          <td className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                             {formatDate(contact.created_at)}
                           </td>
                           <td
-                            className="row-action-cell"
-                            style={{ textAlign: 'right', position: 'relative' }}
+                            className="row-action-cell text-right relative"
+                            
                             onClick={(e) => e.stopPropagation()}
                           >
                             <button
@@ -1366,112 +1162,15 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       {/* TAB 2: TAGS DIRECTORY                                    */}
       {/* ======================================================== */}
       {activeTab === 'tags' && (
-        <section className="data-panel">
-          <div className="data-panel-top">
-            <div>
-              <h2>Contact Tags</h2>
-              <p>
-                {availableTags.length} {availableTags.length === 1 ? 'tag' : 'tags'} synced from your
-                contacts. Click any tag to view matching contacts.
-              </p>
-            </div>
-          </div>
-
-          <div className="table-filter-bar">
-            <label className="table-search-control">
-              <Search size={15} aria-hidden="true" />
-              <input
-                aria-label="Search tags"
-                placeholder="Search tags…"
-                value={tagSearch}
-                onChange={(e) => setTagSearch(e.target.value)}
-              />
-              {tagSearch && (
-                <button type="button" aria-label="Clear search" onClick={() => setTagSearch('')}>
-                  ×
-                </button>
-              )}
-            </label>
-          </div>
-
-          {tagsLoading ? (
-            <CardsGridSkeleton count={6} columns={3} cardHeight={120} />
-          ) : filteredTags.length === 0 ? (
-            <div style={{ padding: '48px', textAlign: 'center', color: '#64748b' }}>
-              <Tag size={32} className="mx-auto mb-2 text-slate-300" />
-              <p style={{ margin: '0 0 12px' }}>
-                {tagSearch
-                  ? 'No tags match your search.'
-                  : 'No tags created yet. Add tags when creating, editing, or importing contacts.'}
-              </p>
-              <button type="button" className="button button-primary" onClick={handleOpenCreateContact}>
-                <Plus size={14} /> Add Contact with Tag
-              </button>
-            </div>
-          ) : (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                gap: '12px',
-                padding: '16px',
-              }}
-            >
-              {filteredTags.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => handleSelectTagFilter(tag)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '14px 16px',
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '10px',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                    <span
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '8px',
-                        backgroundColor: '#eff6ff',
-                        color: '#2563eb',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Tag size={15} />
-                    </span>
-                    <div style={{ minWidth: 0 }}>
-                      <strong
-                        style={{
-                          display: 'block',
-                          fontSize: '14px',
-                          color: '#0f172a',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {tag}
-                      </strong>
-                      <small style={{ fontSize: '12px', color: '#64748b' }}>View contacts →</small>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
+        <ContactTagsPanel
+          availableTags={availableTags}
+          filteredTags={filteredTags}
+          tagSearch={tagSearch}
+          tagsLoading={tagsLoading}
+          onTagSearchChange={setTagSearch}
+          onOpenCreateContact={handleOpenCreateContact}
+          onSelectTagFilter={handleSelectTagFilter}
+        />
       )}
 
       {/* ======================================================== */}
@@ -1488,19 +1187,19 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(540px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-contact-title"
-            style={{ width: 'min(540px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={createContactMutation.isPending}
               onClick={() => setCreateContactOpen(false)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -1514,20 +1213,9 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
             {contactFormError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '14px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mb-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{safeRenderText(contactFormError)}</span>
               </div>
             )}
@@ -1535,7 +1223,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
             <form onSubmit={handleSubmitCreateContact} className="dialog-form">
               <label>
                 <span>
-                  Email address <strong style={{ color: '#ef4444' }}>*</strong>
+                  Email address <strong className="text-[#ef4444]">*</strong>
                 </span>
                 <input
                   type="email"
@@ -1586,9 +1274,9 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
               <button
                 type="submit"
-                className="button button-primary dialog-submit"
+                className="button button-primary dialog-submit mt-2.5"
                 disabled={createContactMutation.isPending}
-                style={{ marginTop: '10px' }}
+                
               >
                 {createContactMutation.isPending ? (
                   <>
@@ -1618,19 +1306,19 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(540px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-contact-title"
-            style={{ width: 'min(540px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={patchContactMutation.isPending}
               onClick={() => setEditContactTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -1644,20 +1332,9 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
             {contactFormError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '14px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mb-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{safeRenderText(contactFormError)}</span>
               </div>
             )}
@@ -1666,7 +1343,7 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               <div className="modal-two-col-grid">
                 <label>
                   <span>
-                    Email address <strong style={{ color: '#ef4444' }}>*</strong>
+                    Email address <strong className="text-[#ef4444]">*</strong>
                   </span>
                   <input
                     type="email"
@@ -1729,9 +1406,9 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
               <button
                 type="submit"
-                className="button button-primary dialog-submit"
+                className="button button-primary dialog-submit mt-2.5"
                 disabled={patchContactMutation.isPending}
-                style={{ marginTop: '10px' }}
+                
               >
                 {patchContactMutation.isPending ? (
                   <>
@@ -1761,19 +1438,19 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(520px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="import-contacts-title"
-            style={{ width: 'min(520px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={importContactsMutation.isPending}
               onClick={() => setImportModalOpen(false)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -1790,54 +1467,36 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
             {importError && (
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 12px',
-                  marginBottom: '14px',
-                  backgroundColor: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: '8px',
-                  color: '#b91c1c',
-                  fontSize: '13px',
-                }}
+                className="flex items-center gap-2 py-[9px] px-3 mb-3.5 bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] rounded-[8px] text-[#b91c1c] dark:text-[#fca5a5] text-[13px]"
               >
-                <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                <AlertCircle size={15} className="shrink-0" />
                 <span>{safeRenderText(importError)}</span>
               </div>
             )}
 
             {importResult && (
               <div
-                style={{
-                  padding: '12px 14px',
-                  marginBottom: '14px',
-                  backgroundColor: '#f0fdf4',
-                  border: '1px solid #bbf7d0',
-                  borderRadius: '8px',
-                  color: '#166534',
-                }}
+                className="py-3 px-3.5 mb-3.5 bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)] border border-solid border-[#bbf7d0] dark:border-[rgba(16,185,129,0.35)] rounded-[8px] text-[#166534] dark:text-[#6ee7b7]"
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 700, marginBottom: '8px' }}>
+                <div className="flex items-center gap-[7px] font-bold mb-2">
                   <CheckCircle2 size={16} />
                   <span>Import completed!</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '13px' }}>
-                  <div style={{ background: '#ffffff', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid #dcfce7' }}>
-                    <strong style={{ display: 'block', fontSize: '16px', color: '#15803d' }}>
+                <div className="grid grid-cols-[repeat(3,_1fr)] gap-2 text-[13px]">
+                  <div className="bg-[#ffffff] dark:bg-[#111827] p-2 rounded-[6px] text-center border border-solid border-[#dcfce7] dark:border-[rgba(16,185,129,0.35)]">
+                    <strong className="block text-[16px] text-[#15803d] dark:text-[#6ee7b7]">
                       {importResult.created}
                     </strong>
                     <span>Created</span>
                   </div>
-                  <div style={{ background: '#ffffff', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid #dcfce7' }}>
-                    <strong style={{ display: 'block', fontSize: '16px', color: '#0369a1' }}>
+                  <div className="bg-[#ffffff] dark:bg-[#111827] p-2 rounded-[6px] text-center border border-solid border-[#dcfce7] dark:border-[rgba(16,185,129,0.35)]">
+                    <strong className="block text-[16px] text-[#0369a1] dark:text-[#93c5fd]">
                       {importResult.existing}
                     </strong>
                     <span>Existing</span>
                   </div>
-                  <div style={{ background: '#ffffff', padding: '8px', borderRadius: '6px', textAlign: 'center', border: '1px solid #dcfce7' }}>
-                    <strong style={{ display: 'block', fontSize: '16px', color: '#b91c1c' }}>
+                  <div className="bg-[#ffffff] dark:bg-[#111827] p-2 rounded-[6px] text-center border border-solid border-[#dcfce7] dark:border-[rgba(16,185,129,0.35)]">
+                    <strong className="block text-[16px] text-[#b91c1c] dark:text-[#fca5a5]">
                       {importResult.invalid}
                     </strong>
                     <span>Invalid</span>
@@ -1848,14 +1507,14 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
 
             <form onSubmit={handleSubmitImportCsv} className="dialog-form">
               <div>
-                <span style={{ display: 'block', fontSize: '13px', fontWeight: 650, color: '#4b5d73', marginBottom: '6px' }}>
-                  CSV File <strong style={{ color: '#ef4444' }}>*</strong>
+                <span className="block text-[13px] font-[650] text-[#4b5d73] dark:text-[#cbd5e1] mb-1.5">
+                  CSV File <strong className="text-[#ef4444]">*</strong>
                 </span>
                 <input
                   ref={fileInputRef}
                   type="file"
                   accept=".csv,text/csv"
-                  style={{ display: 'none' }}
+                  className="hidden"
                   onChange={(e) => {
                     const f = e.target.files?.[0] || null
                     setImportFile(f)
@@ -1875,31 +1534,24 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                       setImportResult(null)
                     }
                   }}
-                  style={{
-                    border: '1.5px dashed #cbd5e1',
-                    borderRadius: '10px',
-                    padding: '20px 16px',
-                    textAlign: 'center',
-                    backgroundColor: '#f8fafc',
-                    cursor: 'pointer',
-                  }}
+                  className="border-[1.5px] border-dashed border-[#cbd5e1] dark:border-[#475569] rounded-[10px] py-5 px-4 text-center bg-[#f8fafc] dark:bg-[#0f172a] cursor-pointer"
                 >
                   <Upload size={22} className="mx-auto mb-2 text-blue-600" />
                   {importFile ? (
                     <div>
-                      <strong style={{ display: 'block', fontSize: '13.5px', color: '#0f172a' }}>
+                      <strong className="block text-[13.5px] text-[#0f172a] dark:text-[#f8fafc]">
                         {importFile.name}
                       </strong>
-                      <small style={{ color: '#64748b' }}>
+                      <small className="text-[#64748b] dark:text-[#94a3b8]">
                         {(importFile.size / 1024).toFixed(1)} KB · Click to change file
                       </small>
                     </div>
                   ) : (
                     <div>
-                      <strong style={{ display: 'block', fontSize: '13.5px', color: '#334155' }}>
+                      <strong className="block text-[13.5px] text-[#334155] dark:text-[#cbd5e1]">
                         Click to choose or drag & drop CSV file
                       </strong>
-                      <small style={{ color: '#64748b' }}>UTF-8 CSV with an email column</small>
+                      <small className="text-[#64748b] dark:text-[#94a3b8]">UTF-8 CSV with an email column</small>
                     </div>
                   )}
                 </div>
@@ -1914,11 +1566,11 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                 placeholder="Select or add tags for imported contacts…"
               />
 
-              <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+              <div className="flex gap-2 mt-2.5">
                 <button
                   type="button"
-                  className="button button-secondary"
-                  style={{ flex: 1 }}
+                  className="button button-secondary flex-1"
+                  
                   disabled={importContactsMutation.isPending}
                   onClick={() => setImportModalOpen(false)}
                 >
@@ -1926,8 +1578,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                 </button>
                 <button
                   type="submit"
-                  className="button button-primary"
-                  style={{ flex: 1 }}
+                  className="button button-primary flex-1"
+                  
                   disabled={importContactsMutation.isPending || !importFile}
                 >
                   {importContactsMutation.isPending ? (
@@ -1960,21 +1612,21 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           }}
         >
           <section
-            className="action-dialog action-dialog-lg"
+            className="action-dialog action-dialog-lg w-[min(540px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-details-title"
-            style={{ width: 'min(540px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               onClick={() => {
                 setViewContactId(null)
                 setViewContactSnapshot(null)
               }}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
@@ -1987,137 +1639,84 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               {`${activeContactDetail.first_name || ''} ${activeContactDetail.last_name || ''}`.trim() ||
                 activeContactDetail.email}
             </h2>
-            <p style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <p className="flex items-center gap-2">
               <span>{activeContactDetail.email}</span>
               {contactDetailLoading && <Loader2 size={13} className="animate-spin text-blue-500" />}
             </p>
 
             <div className="modal-details-body">
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Contact ID</span>
-                <code style={{ fontSize: '12px', color: '#0f172a', wordBreak: 'break-all' }}>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Contact ID</span>
+                <code className="text-[12px] text-[#0f172a] dark:text-[#f8fafc] break-all">
                   {activeContactDetail.id}
                 </code>
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between items-center py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Status</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Status</span>
                 <StatusBadge status={activeContactDetail.status || 'subscribed'} />
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex flex-col gap-1.5 py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Tags</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Tags</span>
+                <div className="flex flex-wrap gap-[5px]">
                   {Array.isArray(activeContactDetail.tags) && activeContactDetail.tags.length > 0 ? (
                     activeContactDetail.tags.map((tag) => (
                       <span
                         key={tag}
-                        style={{
-                          padding: '2px 8px',
-                          borderRadius: '6px',
-                          fontSize: '12px',
-                          backgroundColor: '#eff6ff',
-                          color: '#1d4ed8',
-                          border: '1px solid #dbeafe',
-                        }}
+                        className="py-0.5 px-2 rounded-[6px] text-[12px] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] text-[#1d4ed8] dark:text-[#93c5fd] border border-solid border-[#dbeafe] dark:border-[rgba(59,130,246,0.35)]"
                       >
                         {tag}
                       </span>
                     ))
                   ) : (
-                    <span style={{ color: '#94a3b8' }}>None</span>
+                    <span className="text-[#94a3b8]">None</span>
                   )}
                 </div>
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '4px',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex flex-col gap-1 py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Attributes</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Attributes</span>
                 {activeContactDetail.attributes &&
                 Object.keys(activeContactDetail.attributes).length > 0 ? (
                   <pre
-                    style={{
-                      margin: 0,
-                      padding: '8px',
-                      backgroundColor: '#f1f5f9',
-                      borderRadius: '6px',
-                      fontSize: '12px',
-                      overflowX: 'auto',
-                    }}
+                    className="m-0 p-2 bg-[#f1f5f9] dark:bg-[#0f172a] rounded-[6px] text-[12px] overflow-x-auto"
                   >
                     {JSON.stringify(activeContactDetail.attributes, null, 2)}
                   </pre>
                 ) : (
-                  <span style={{ color: '#94a3b8', fontSize: '13px' }}>No attributes</span>
+                  <span className="text-[#94a3b8] text-[13px]">No attributes</span>
                 )}
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Created</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Created</span>
                 <span>{formatDateTime(activeContactDetail.created_at)}</span>
               </div>
 
               <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '8px 12px',
-                  backgroundColor: '#f8fafc',
-                  borderRadius: '7px',
-                }}
+                className="flex justify-between py-2 px-3 bg-[#f8fafc] dark:bg-[#0f172a] rounded-[7px]"
               >
-                <span style={{ color: '#64748b' }}>Last Updated</span>
+                <span className="text-[#64748b] dark:text-[#94a3b8]">Last Updated</span>
                 <span>{formatDateTime(activeContactDetail.updated_at)}</span>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 onClick={() => {
                   setViewContactId(null)
                   setViewContactSnapshot(null)
@@ -2127,8 +1726,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               </button>
               <button
                 type="button"
-                className="button button-primary"
-                style={{ flex: 1 }}
+                className="button button-primary flex-1"
+                
                 onClick={() => {
                   const target = activeContactDetail
                   setViewContactId(null)
@@ -2157,27 +1756,27 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
           }}
         >
           <section
-            className="action-dialog action-dialog-sm"
+            className="action-dialog action-dialog-sm w-[min(420px,_100%)] relative"
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-contact-title"
-            style={{ width: 'min(420px, 100%)', position: 'relative' }}
+            
           >
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-3 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={deleteContactMutation.isPending}
               onClick={() => setDeleteContactTarget(null)}
-              style={{ top: '12px', right: '14px', zIndex: 10 }}
+              
             >
               <X size={18} />
             </button>
 
-            <div className="dialog-icon" style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}>
+            <div className="dialog-icon bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626]" >
               <Trash2 size={19} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               DANGER ZONE
             </div>
             <h2 id="delete-contact-title">Delete contact</h2>
@@ -2186,11 +1785,11 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               be undone.
             </p>
 
-            <div style={{ display: 'flex', gap: '9px', marginTop: '18px' }}>
+            <div className="flex gap-[9px] mt-[18px]">
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ flex: 1 }}
+                className="button button-secondary flex-1"
+                
                 disabled={deleteContactMutation.isPending}
                 onClick={() => setDeleteContactTarget(null)}
               >
@@ -2198,8 +1797,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
               </button>
               <button
                 type="button"
-                className="button button-danger"
-                style={{ flex: 1 }}
+                className="button button-danger flex-1"
+                
                 disabled={deleteContactMutation.isPending}
                 onClick={handleDeleteContact}
               >

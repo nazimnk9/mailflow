@@ -13,7 +13,7 @@ import {
   Sparkles,
   Zap,
 } from '@/components/solar-icons'
-import { SectionAccent3DScene } from '@/components/marketing/three-scenes'
+import { SectionAccent3DScene } from '@/components/marketing/lazy-3d'
 
 gsap.registerPlugin(ScrollTrigger)
 

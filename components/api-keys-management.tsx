@@ -39,27 +39,20 @@ import { formatApiErrorMessage } from '@/lib/api-client'
 import { TableSkeleton } from '@/components/skeleton-loader'
 import { TablePagination } from '@/components/table-pagination'
 
-interface ApiKeysManagementProps {
-  route?: string
-  onAction: (message: string) => void
-  initialCreateOpen?: boolean
-}
-
-type ExpiryOption = '30d' | '90d' | '1y' | 'never'
-type SectionTab = 'keys' | 'smtp' | 'quickstart'
-type CodeLanguage = 'cURL' | 'Node.js' | 'Python'
+import {
+  type ApiKeysManagementProps,
+  type CodeLanguage,
+  type ExpiryOption,
+  type SectionTab,
+  getInitialApiKeysTab,
+} from '@/components/api-keys/api-keys.types'
 
 export function ApiKeysManagement({
   route = 'api-keys',
   onAction,
   initialCreateOpen = false,
 }: ApiKeysManagementProps) {
-  // Determine initial active tab based on route
-  const getInitialTab = (r: string): SectionTab => {
-    if (r.includes('smtp')) return 'smtp'
-    if (r.includes('quickstart') || r.includes('docs')) return 'quickstart'
-    return 'keys'
-  }
+  const getInitialTab = getInitialApiKeysTab
 
   const [activeTab, setActiveTab] = useState<SectionTab>(getInitialTab(route))
 
@@ -430,7 +423,7 @@ requests.post(
       </div>
 
       {/* Persistent Section Navigation Tabs: NEVER HIDDEN ACROSS ALL 3 TABS */}
-      <div className="section-tabs" style={{ marginBottom: '22px' }}>
+      <div className="section-tabs mb-[22px]" >
         <button
           type="button"
           className={activeTab === 'keys' ? 'active' : ''}
@@ -462,27 +455,17 @@ requests.post(
           {/* Global Query Error Banner if GET fails */}
           {isError && (
             <div
-              style={{
-                marginBottom: '20px',
-                padding: '14px 16px',
-                borderRadius: '10px',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#991b1b',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-              }}
+              className="mb-5 py-3.5 px-4 rounded-[10px] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] text-[#991b1b] dark:text-[#fca5a5] flex items-center gap-3"
             >
-              <AlertCircle size={18} style={{ flexShrink: 0, color: '#dc2626' }} />
-              <div style={{ flex: 1, fontSize: '13.5px' }}>
+              <AlertCircle size={18} className="shrink-0 text-[#dc2626]" />
+              <div className="flex-1 text-[13.5px]">
                 <strong>Unable to load API keys:</strong>{' '}
                 {formatApiErrorMessage(error, 'Failed to connect to backend server.')}
               </div>
               <button
                 type="button"
-                className="button button-secondary"
-                style={{ height: '30px', fontSize: '12px' }}
+                className="button button-secondary h-[30px] text-[12px]"
+                
                 onClick={() => refetch()}
               >
                 Try again
@@ -492,14 +475,9 @@ requests.post(
 
           {/* Metric summary banner */}
           <section
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '14px',
-              marginBottom: '20px',
-            }}
+            className="grid grid-cols-[repeat(auto-fit,_minmax(200px,_1fr))] gap-3.5 mb-5"
           >
-            <article className="metric-card" style={{ padding: '16px 20px' }}>
+            <article className="metric-card py-4 px-5" >
               <div className="metric-card-head">
                 <span>Total API Keys</span>
                 <span className="metric-icon metric-icon-0">
@@ -507,8 +485,8 @@ requests.post(
                 </span>
               </div>
               <div
-                className="metric-number"
-                style={{ fontSize: '26px', marginTop: '6px' }}
+                className="metric-number text-[26px] mt-1.5"
+                
               >
                 {totalKeys}
               </div>
@@ -517,7 +495,7 @@ requests.post(
               </div>
             </article>
 
-            <article className="metric-card" style={{ padding: '16px 20px' }}>
+            <article className="metric-card py-4 px-5" >
               <div className="metric-card-head">
                 <span>Read &amp; Write Keys</span>
                 <span className="metric-icon metric-icon-1">
@@ -525,8 +503,8 @@ requests.post(
                 </span>
               </div>
               <div
-                className="metric-number"
-                style={{ fontSize: '26px', marginTop: '6px' }}
+                className="metric-number text-[26px] mt-1.5"
+                
               >
                 {readWriteCount}
               </div>
@@ -535,7 +513,7 @@ requests.post(
               </div>
             </article>
 
-            <article className="metric-card" style={{ padding: '16px 20px' }}>
+            <article className="metric-card py-4 px-5" >
               <div className="metric-card-head">
                 <span>Read-Only Keys</span>
                 <span className="metric-icon metric-icon-2">
@@ -543,8 +521,8 @@ requests.post(
                 </span>
               </div>
               <div
-                className="metric-number"
-                style={{ fontSize: '26px', marginTop: '6px' }}
+                className="metric-number text-[26px] mt-1.5"
+                
               >
                 {readOnlyCount}
               </div>
@@ -622,12 +600,12 @@ requests.post(
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th style={{ width: '28%' }}>Name &amp; Token</th>
-                      <th style={{ width: '16%' }}>Access</th>
-                      <th style={{ width: '18%' }}>Created</th>
-                      <th style={{ width: '18%' }}>Expires</th>
-                      <th style={{ width: '14%' }}>Last Used</th>
-                      <th style={{ width: '6%', textAlign: 'right' }}>
+                      <th className="w-[28%]">Name &amp; Token</th>
+                      <th className="w-[16%]">Access</th>
+                      <th className="w-[18%]">Created</th>
+                      <th className="w-[18%]">Expires</th>
+                      <th className="w-[14%]">Last Used</th>
+                      <th className="w-[6%] text-right">
                         <span className="sr-only">Actions</span>
                       </th>
                     </tr>
@@ -637,40 +615,21 @@ requests.post(
                       <tr>
                         <td
                           colSpan={6}
-                          className="table-empty-state"
-                          style={{ padding: '48px 20px', textAlign: 'center' }}
+                          className="table-empty-state py-12 px-5 text-center"
+                          
                         >
                           <div
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              width: '48px',
-                              height: '48px',
-                              borderRadius: '12px',
-                              backgroundColor: '#f1f5f9',
-                              color: '#64748b',
-                              marginBottom: '12px',
-                            }}
+                            className="inline-flex items-center justify-center w-12 h-12 rounded-[12px] bg-[#f1f5f9] dark:bg-[#0f172a] text-[#64748b] dark:text-[#94a3b8] mb-3"
                           >
                             <Braces size={22} />
                           </div>
                           <h4
-                            style={{
-                              margin: '0 0 6px',
-                              fontSize: '15px',
-                              fontWeight: 650,
-                              color: '#1e293b',
-                            }}
+                            className="mt-0 mx-0 mb-1.5 text-[15px] font-[650] text-[#1e293b] dark:text-[#f8fafc]"
                           >
                             No API keys found
                           </h4>
                           <p
-                            style={{
-                              margin: '0 0 16px',
-                              fontSize: '13.5px',
-                              color: '#64748b',
-                            }}
+                            className="mt-0 mx-0 mb-4 text-[13.5px] text-[#64748b] dark:text-[#94a3b8]"
                           >
                             {searchQuery || accessFilter !== 'all'
                               ? 'No keys match your search criteria. Try resetting the filters.'
@@ -698,46 +657,22 @@ requests.post(
                             <td>
                               <div className="table-name-cell">
                                 <span
-                                  className="table-row-avatar"
-                                  style={{
-                                    backgroundColor: isWrite ? '#ecfdf5' : '#eff6ff',
-                                    color: isWrite ? '#059669' : '#2563eb',
-                                    display: 'grid',
-                                    placeItems: 'center',
-                                    width: '32px',
-                                    height: '32px',
-                                    borderRadius: '8px',
-                                  }}
+                                  className={`table-row-avatar grid place-items-center w-8 h-8 rounded-[8px] ${(isWrite) ? "bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)]" : "bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]"} ${(isWrite) ? "text-[#059669]" : "text-[#2563eb]"}`}
+                                  
                                 >
                                   <Key size={15} />
                                 </span>
                                 <div
-                                  style={{
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '3px',
-                                  }}
+                                  className="flex flex-col gap-[3px]"
                                 >
-                                  <b style={{ color: '#0f172a', fontSize: '13.5px' }}>
+                                  <b className="text-[#0f172a] dark:text-[#f8fafc] text-[13.5px]">
                                     {item.name}
                                   </b>
                                   <div
-                                    style={{
-                                      display: 'inline-flex',
-                                      alignItems: 'center',
-                                      gap: '6px',
-                                    }}
+                                    className="inline-flex items-center gap-1.5"
                                   >
                                     <code
-                                      style={{
-                                        fontFamily: 'var(--font-mono)',
-                                        fontSize: '12px',
-                                        color: '#475569',
-                                        backgroundColor: '#f1f5f9',
-                                        padding: '1px 6px',
-                                        borderRadius: '4px',
-                                        letterSpacing: '0.02em',
-                                      }}
+                                      className="font-mono text-[12px] text-[#475569] dark:text-[#cbd5e1] bg-[#f1f5f9] dark:bg-[#0f172a] py-[1px] px-1.5 rounded-[4px] tracking-[0.02em]"
                                       title="Token Prefix (Full key is masked for security)"
                                     >
                                       {item.prefix}••••••••
@@ -772,20 +707,9 @@ requests.post(
                             {/* Access */}
                             <td>
                               <span
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '5px',
-                                  padding: '3px 9px',
-                                  borderRadius: '6px',
-                                  fontSize: '12px',
-                                  fontWeight: 600,
-                                  backgroundColor: isWrite ? '#eef2ff' : '#f0fdf4',
-                                  color: isWrite ? '#4338ca' : '#15803d',
-                                  border: `1px solid ${
+                                className={`inline-flex items-center gap-[5px] py-[3px] px-[9px] rounded-[6px] text-[12px] font-semibold ${(isWrite) ? "bg-[#eef2ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)]"} ${(isWrite) ? "text-[#4338ca]" : "text-[#15803d] dark:text-[#6ee7b7]"}`} style={{ border: `1px solid ${
                                     isWrite ? '#c7d2fe' : '#bbf7d0'
-                                  }`,
-                                }}
+                                  }` }}
                               >
                                 {isWrite ? <ShieldAlert size={12} /> : <Lock size={12} />}
                                 {isWrite ? 'Read and Write' : 'Read only'}
@@ -794,7 +718,7 @@ requests.post(
 
                             {/* Created */}
                             <td>
-                              <span style={{ fontSize: '13px', color: '#475569' }}>
+                              <span className="text-[13px] text-[#475569] dark:text-[#cbd5e1]">
                                 {formatDate(item.created_at)}
                               </span>
                             </td>
@@ -803,34 +727,17 @@ requests.post(
                             <td>
                               {expired ? (
                                 <span
-                                  style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '4px',
-                                    fontSize: '12px',
-                                    fontWeight: 600,
-                                    color: '#b91c1c',
-                                    backgroundColor: '#fef2f2',
-                                    padding: '2px 7px',
-                                    borderRadius: '4px',
-                                  }}
+                                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#b91c1c] dark:text-[#fca5a5] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] py-0.5 px-[7px] rounded-[4px]"
                                 >
                                   <AlertCircle size={12} /> Expired
                                 </span>
                               ) : item.expires_at ? (
-                                <span style={{ fontSize: '13px', color: '#475569' }}>
+                                <span className="text-[13px] text-[#475569] dark:text-[#cbd5e1]">
                                   {formatDate(item.expires_at)}
                                 </span>
                               ) : (
                                 <span
-                                  style={{
-                                    fontSize: '12px',
-                                    color: '#059669',
-                                    fontWeight: 600,
-                                    backgroundColor: '#f0fdf4',
-                                    padding: '2px 7px',
-                                    borderRadius: '4px',
-                                  }}
+                                  className="text-[12px] text-[#059669] font-semibold bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)] py-0.5 px-[7px] rounded-[4px]"
                                 >
                                   Never
                                 </span>
@@ -840,10 +747,7 @@ requests.post(
                             {/* Last Used */}
                             <td>
                               <span
-                                style={{
-                                  fontSize: '13px',
-                                  color: item.last_used_at ? '#334155' : '#94a3b8',
-                                }}
+                                className={`text-[13px] ${(item.last_used_at) ? "text-[#334155] dark:text-[#cbd5e1]" : "text-[#94a3b8]"}`} 
                               >
                                 {item.last_used_at
                                   ? formatDate(item.last_used_at)
@@ -852,20 +756,12 @@ requests.post(
                             </td>
 
                             {/* Actions */}
-                            <td style={{ textAlign: 'right' }}>
+                            <td className="text-right">
                               <button
                                 type="button"
                                 onClick={() => setKeyToDelete(item)}
                                 title={`Revoke ${item.name}`}
-                                style={{
-                                  border: 'none',
-                                  backgroundColor: 'transparent',
-                                  color: '#94a3b8',
-                                  cursor: 'pointer',
-                                  padding: '6px',
-                                  borderRadius: '6px',
-                                  transition: 'color 0.15s, background-color 0.15s',
-                                }}
+                                className="border-0 bg-transparent text-[#94a3b8] cursor-pointer p-1.5 rounded-[6px] transition-colors duration-150" 
                                 onMouseEnter={(e) => {
                                   e.currentTarget.style.color = '#ef4444'
                                   e.currentTarget.style.backgroundColor = '#fee2e2'
@@ -899,19 +795,12 @@ requests.post(
                       <div className="mobile-card-top">
                         <div>
                           <b>{item.name}</b>
-                          <small style={{ fontFamily: 'var(--font-mono)' }}>
+                          <small className="font-mono">
                             {item.prefix}••••••••
                           </small>
                         </div>
                         <span
-                          style={{
-                            padding: '2px 8px',
-                            borderRadius: '6px',
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            backgroundColor: isWrite ? '#eef2ff' : '#f0fdf4',
-                            color: isWrite ? '#4338ca' : '#15803d',
-                          }}
+                          className={`py-0.5 px-2 rounded-[6px] text-[11px] font-semibold ${(isWrite) ? "bg-[#eef2ff] dark:bg-[rgba(59,130,246,0.15)]" : "bg-[#f0fdf4] dark:bg-[rgba(16,185,129,0.14)]"} ${(isWrite) ? "text-[#4338ca]" : "text-[#15803d] dark:text-[#6ee7b7]"}`} 
                         >
                           {isWrite ? 'Read & Write' : 'Read only'}
                         </span>
@@ -929,11 +818,11 @@ requests.post(
                       </div>
                       <button
                         type="button"
-                        className="mobile-card-action"
-                        style={{ color: '#dc2626' }}
+                        className="mobile-card-action text-[#dc2626]"
+                        
                         onClick={() => setKeyToDelete(item)}
                       >
-                        <Trash2 size={13} style={{ marginRight: '5px' }} /> Revoke key
+                        <Trash2 size={13} className="mr-[5px]" /> Revoke key
                       </button>
                     </article>
                   )
@@ -958,7 +847,7 @@ requests.post(
           </section>
 
           {/* Security Best Practice Callout */}
-          <section className="inline-callout" style={{ marginTop: '24px' }}>
+          <section className="inline-callout mt-6" >
             <ShieldCheck size={18} />
             <div>
               <b>Keep credentials secure &amp; private</b>
@@ -970,18 +859,9 @@ requests.post(
             </div>
             <button
               type="button"
-              className="text-link"
+              className="text-link bg-transparent border-0 cursor-pointer inline-flex items-center gap-[5px] text-[#176ce6] font-[650]"
               onClick={() => handleTabChange('quickstart')}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                color: '#176ce6',
-                fontWeight: 650,
-              }}
+              
             >
               <span>Explore Quick start</span>
               <ArrowRight size={14} />
@@ -1377,34 +1257,17 @@ requests.post(
       {/* ======================================================== */}
       {activeTab === 'quickstart' && (
         <section
-          style={{
-            maxWidth: '920px',
-            backgroundColor: '#ffffff',
-            borderRadius: '14px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
-            padding: '28px 32px',
-          }}
+          className="max-w-[920px] bg-[#ffffff] dark:bg-[#111827] rounded-[14px] border border-solid border-[#e2e8f0] dark:border-[#475569] shadow-[0_2px_10px_rgba(15,_23,_42,_0.03)] py-7 px-8"
         >
           {/* Header */}
-          <div style={{ marginBottom: '20px' }}>
+          <div className="mb-5">
             <h2
-              style={{
-                margin: 0,
-                fontSize: '20px',
-                fontWeight: 650,
-                color: '#0f172a',
-                letterSpacing: '-0.02em',
-              }}
+              className="m-0 text-[20px] font-[650] text-[#0f172a] dark:text-[#f8fafc] tracking-[-0.02em]"
             >
               Send your first email
             </h2>
             <p
-              style={{
-                margin: '4px 0 0',
-                fontSize: '14px',
-                color: '#64748b',
-              }}
+              className="mt-1 mx-0 mb-0 text-[14px] text-[#64748b] dark:text-[#94a3b8]"
             >
               Create a key with read &amp; write access, then set API_URL and MAILER_API_KEY.
             </p>
@@ -1412,12 +1275,7 @@ requests.post(
 
           {/* Language Selector Sub-tabs (with underline indicator matching image) */}
           <div
-            style={{
-              display: 'flex',
-              gap: '24px',
-              borderBottom: '1px solid #e2e8f0',
-              marginBottom: '16px',
-            }}
+            className="flex gap-6 border-b border-b-[#e2e8f0] dark:border-b-[#475569] mb-4"
           >
             {(['cURL', 'Node.js', 'Python'] as CodeLanguage[]).map((lang) => {
               const isActive = activeCodeLang === lang
@@ -1426,19 +1284,7 @@ requests.post(
                   key={lang}
                   type="button"
                   onClick={() => setActiveCodeLang(lang)}
-                  style={{
-                    padding: '8px 4px 10px',
-                    border: 'none',
-                    background: 'transparent',
-                    fontSize: '14px',
-                    fontWeight: 650,
-                    color: isActive ? '#0f172a' : '#64748b',
-                    borderBottom: isActive
-                      ? '2.5px solid #0f172a'
-                      : '2.5px solid transparent',
-                    cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                  }}
+                  className={`pt-2 px-1 pb-2.5 border-0 bg-transparent text-[14px] font-[650] cursor-pointer transition-all duration-150 ${(isActive) ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"} ${(isActive) ? "border-b-[2.5px] border-b-[#0f172a]" : "border-b-[2.5px] border-b-[transparent]"}`} 
                 >
                   {lang}
                 </button>
@@ -1448,37 +1294,14 @@ requests.post(
 
           {/* Dark Code Block Container */}
           <div
-            style={{
-              position: 'relative',
-              backgroundColor: '#090d16',
-              borderRadius: '12px',
-              padding: '20px 24px',
-              border: '1px solid #1e293b',
-              boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.05)',
-            }}
+            className="relative bg-[#090d16] rounded-[12px] py-5 px-6 border border-solid border-[#1e293b] shadow-[inset_0_1px_1px_rgba(255,_255,_255,_0.05)]"
           >
             {/* Top Right Copy Code Button */}
             <button
               type="button"
               onClick={handleCopyCodeSnippet}
               title={`Copy ${activeCodeLang} code snippet`}
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                border: '1px solid #1e293b',
-                backgroundColor: '#131b2c',
-                color: copiedCode ? '#10b981' : '#94a3b8',
-                borderRadius: '8px',
-                padding: '6px 10px',
-                fontSize: '12px',
-                fontWeight: 500,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                transition: 'all 0.15s ease',
-              }}
+              className={`absolute top-4 right-4 border border-solid border-[#1e293b] bg-[#131b2c] rounded-[8px] py-1.5 px-2.5 text-[12px] font-medium cursor-pointer inline-flex items-center gap-1.5 transition-all duration-150 ${(copiedCode) ? "text-[#10b981]" : "text-[#94a3b8]"}`} 
             >
               {copiedCode ? <Check size={14} /> : <Copy size={14} />}
               <span>{copiedCode ? 'Copied!' : 'Copy'}</span>
@@ -1486,15 +1309,7 @@ requests.post(
 
             {/* Code Pre & Code element */}
             <pre
-              style={{
-                margin: 0,
-                overflowX: 'auto',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '13.5px',
-                lineHeight: 1.7,
-                color: '#e2e8f0',
-                paddingRight: '60px',
-              }}
+              className="m-0 overflow-x-auto font-mono text-[13.5px] leading-[1.7] text-[#e2e8f0] pr-[60px]"
             >
               <code>{codeSnippets[activeCodeLang]}</code>
             </pre>
@@ -1502,29 +1317,18 @@ requests.post(
 
           {/* Helper Callout below code */}
           <div
-            style={{
-              marginTop: '22px',
-              padding: '14px 18px',
-              borderRadius: '10px',
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px',
-              flexWrap: 'wrap',
-            }}
+            className="mt-[22px] py-3.5 px-[18px] rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] flex items-center justify-between gap-4 flex-wrap"
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Key size={16} style={{ color: '#2563eb' }} />
-              <span style={{ fontSize: '13px', color: '#475569' }}>
+            <div className="flex items-center gap-2.5">
+              <Key size={16} className="text-[#2563eb]" />
+              <span className="text-[13px] text-[#475569] dark:text-[#cbd5e1]">
                 Need a new API key? Create a key with <strong>Read &amp; write</strong> access.
               </span>
             </div>
             <button
               type="button"
-              className="button button-primary"
-              style={{ height: '32px', fontSize: '12.5px', padding: '0 12px' }}
+              className="button button-primary h-8 text-[12.5px] py-0 px-3"
+              
               onClick={() => handleOpenCreateModal('write')}
             >
               <Plus size={13} />
@@ -1550,63 +1354,37 @@ requests.post(
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(500px,_100%)] pt-8"
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-api-key-modal-title"
-            style={{ width: 'min(500px, 100%)', paddingTop: '32px' }}
+            
           >
             {/* Modal Close Button (Positioned comfortably above stepper text) */}
             <button
               type="button"
-              className="dialog-close"
+              className="dialog-close top-2.5 right-3.5 z-[10]"
               aria-label="Close dialog"
               disabled={createApiKeyMutation.isPending}
               onClick={handleCloseCreateModal}
-              style={{
-                top: '10px',
-                right: '14px',
-                zIndex: 10,
-              }}
+              
             >
               <X size={18} />
             </button>
 
             {/* Stepper Progress Bar */}
             <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '18px',
-                paddingBottom: '14px',
-                paddingRight: '36px',
-                borderBottom: '1px solid #f1f5f9',
-              }}
+              className="flex items-center gap-2 mb-[18px] pb-3.5 pr-9 border-b border-b-[#f1f5f9]"
             >
               {/* Step 1 Pill */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div className="flex items-center gap-1.5">
                 <span
-                  style={{
-                    width: '22px',
-                    height: '22px',
-                    borderRadius: '50%',
-                    backgroundColor: createStep === 2 ? '#10b981' : '#176ef5',
-                    color: '#ffffff',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                  }}
+                  className={`w-[22px] h-[22px] rounded-full text-[#ffffff] grid place-items-center text-[11px] font-bold ${(createStep === 2) ? "bg-[#10b981]" : "bg-[#176ef5]"}`} 
                 >
                   {createStep === 2 ? <Check size={12} /> : '1'}
                 </span>
                 <span
-                  style={{
-                    fontSize: '12.5px',
-                    fontWeight: 650,
-                    color: createStep === 1 ? '#0f172a' : '#64748b',
-                  }}
+                  className={`text-[12.5px] font-[650] ${(createStep === 1) ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"}`} 
                 >
                   Configure Key
                 </span>
@@ -1614,39 +1392,18 @@ requests.post(
 
               {/* Connecting Line */}
               <div
-                style={{
-                  flex: 1,
-                  height: '2px',
-                  backgroundColor: createStep === 2 ? '#10b981' : '#e2e8f0',
-                  borderRadius: '2px',
-                  transition: 'background-color 0.25s ease',
-                }}
+                className={`flex-1 h-0.5 rounded-[2px] transition-colors duration-150 ${(createStep === 2) ? "bg-[#10b981]" : "bg-[#e2e8f0] dark:bg-[#1e293b]"}`} 
               />
 
               {/* Step 2 Pill */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div className="flex items-center gap-1.5">
                 <span
-                  style={{
-                    width: '22px',
-                    height: '22px',
-                    borderRadius: '50%',
-                    backgroundColor: createStep === 2 ? '#176ef5' : '#e2e8f0',
-                    color: createStep === 2 ? '#ffffff' : '#64748b',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    transition: 'all 0.25s ease',
-                  }}
+                  className={`w-[22px] h-[22px] rounded-full grid place-items-center text-[11px] font-bold transition-all duration-150 ${(createStep === 2) ? "bg-[#176ef5]" : "bg-[#e2e8f0] dark:bg-[#1e293b]"} ${(createStep === 2) ? "text-[#ffffff]" : "text-[#64748b] dark:text-[#94a3b8]"}`} 
                 >
                   2
                 </span>
                 <span
-                  style={{
-                    fontSize: '12.5px',
-                    fontWeight: 650,
-                    color: createStep === 2 ? '#0f172a' : '#94a3b8',
-                  }}
+                  className={`text-[12.5px] font-[650] ${(createStep === 2) ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#94a3b8]"}`} 
                 >
                   Save Secret Key
                 </span>
@@ -1668,20 +1425,9 @@ requests.post(
                 {/* Error Banner */}
                 {formError && (
                   <div
-                    style={{
-                      marginBottom: '14px',
-                      padding: '10px 14px',
-                      borderRadius: '8px',
-                      backgroundColor: '#fef2f2',
-                      border: '1px solid #fecaca',
-                      color: '#b91c1c',
-                      fontSize: '13px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                    }}
+                    className="mb-3.5 py-2.5 px-3.5 rounded-[8px] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] text-[#b91c1c] dark:text-[#fca5a5] text-[13px] flex items-center gap-2"
                   >
-                    <AlertCircle size={15} style={{ flexShrink: 0 }} />
+                    <AlertCircle size={15} className="shrink-0" />
                     <span>{formError}</span>
                   </div>
                 )}
@@ -1689,9 +1435,9 @@ requests.post(
                 <form onSubmit={handleCreateSubmit} className="dialog-form">
                   {/* Field 1: Key Name */}
                   <label>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <span className="inline-flex items-center gap-1">
                       <span>Key Name</span>
-                      <span style={{ color: '#ef4444', fontWeight: 700 }}>*</span>
+                      <span className="text-[#ef4444] font-bold">*</span>
                     </span>
                     <input
                       type="text"
@@ -1706,48 +1452,31 @@ requests.post(
                         if (formError) setFormError(null)
                       }}
                     />
-                    <small style={{ color: '#94a3b8', fontSize: '11.5px', marginTop: '2px' }}>
+                    <small className="text-[#94a3b8] text-[11.5px] mt-0.5">
                       A recognizable label for identifying where this key is used.
                     </small>
                   </label>
 
                   {/* Field 2: Access Level (Read only & Read and Write) */}
-                  <label style={{ marginTop: '4px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <label className="mt-1">
+                    <span className="inline-flex items-center gap-1">
                       <span>Access Level</span>
-                      <span style={{ color: '#ef4444', fontWeight: 700 }}>*</span>
+                      <span className="text-[#ef4444] font-bold">*</span>
                     </span>
                     <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: '1fr 1fr',
-                        gap: '10px',
-                        marginTop: '4px',
-                      }}
+                      className="grid grid-cols-[1fr_1fr] gap-2.5 mt-1"
                     >
                       <button
                         type="button"
                         onClick={() => setKeyAccess('read')}
                         disabled={createApiKeyMutation.isPending}
-                        style={{
-                          padding: '10px 12px',
-                          borderRadius: '8px',
-                          border: `1.5px solid ${keyAccess === 'read' ? '#176ef5' : '#e2e8f0'}`,
-                          backgroundColor: keyAccess === 'read' ? '#f0f6ff' : '#ffffff',
-                          color: keyAccess === 'read' ? '#0f172a' : '#64748b',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          transition: 'all 0.15s ease',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '3px',
-                        }}
+                        className={`py-2.5 px-3 rounded-[8px] cursor-pointer text-left flex flex-col gap-[3px] transition-all duration-150 ${(keyAccess === 'read') ? "bg-[#f0f6ff]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(keyAccess === 'read') ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"}`} style={{ border: `1.5px solid ${keyAccess === 'read' ? '#176ef5' : '#e2e8f0'}` }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 650, fontSize: '13px' }}>
-                          <Lock size={14} style={{ color: keyAccess === 'read' ? '#176ef5' : '#94a3b8' }} />
+                        <div className="flex items-center gap-1.5 font-[650] text-[13px]">
+                          <Lock size={14} className={(keyAccess === 'read') ? "text-[#176ef5]" : "text-[#94a3b8]"} />
                           <span>Read only</span>
                         </div>
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>
+                        <span className="text-[11px] text-[#64748b] dark:text-[#94a3b8]">
                           View logs &amp; records
                         </span>
                       </button>
@@ -1756,25 +1485,13 @@ requests.post(
                         type="button"
                         onClick={() => setKeyAccess('write')}
                         disabled={createApiKeyMutation.isPending}
-                        style={{
-                          padding: '10px 12px',
-                          borderRadius: '8px',
-                          border: `1.5px solid ${keyAccess === 'write' ? '#176ef5' : '#e2e8f0'}`,
-                          backgroundColor: keyAccess === 'write' ? '#f0f6ff' : '#ffffff',
-                          color: keyAccess === 'write' ? '#0f172a' : '#64748b',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          transition: 'all 0.15s ease',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '3px',
-                        }}
+                        className={`py-2.5 px-3 rounded-[8px] cursor-pointer text-left flex flex-col gap-[3px] transition-all duration-150 ${(keyAccess === 'write') ? "bg-[#f0f6ff]" : "bg-[#ffffff] dark:bg-[#111827]"} ${(keyAccess === 'write') ? "text-[#0f172a] dark:text-[#f8fafc]" : "text-[#64748b] dark:text-[#94a3b8]"}`} style={{ border: `1.5px solid ${keyAccess === 'write' ? '#176ef5' : '#e2e8f0'}` }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 650, fontSize: '13px' }}>
-                          <ShieldCheck size={14} style={{ color: keyAccess === 'write' ? '#176ef5' : '#94a3b8' }} />
+                        <div className="flex items-center gap-1.5 font-[650] text-[13px]">
+                          <ShieldCheck size={14} className={(keyAccess === 'write') ? "text-[#176ef5]" : "text-[#94a3b8]"} />
                           <span>Read and Write</span>
                         </div>
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>
+                        <span className="text-[11px] text-[#64748b] dark:text-[#94a3b8]">
                           Send emails &amp; modify
                         </span>
                       </button>
@@ -1782,43 +1499,29 @@ requests.post(
                   </label>
 
                   {/* Field 3: Expires After (4 options: 30 days, 90 days, 1 year, Never) */}
-                  <label style={{ marginTop: '6px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                  <label className="mt-1.5">
+                    <span className="inline-flex items-center">
                       <span>Expires After</span>
                     </span>
                     <select
                       value={keyExpiry}
                       disabled={createApiKeyMutation.isPending}
                       onChange={(e) => setKeyExpiry(e.target.value as ExpiryOption)}
-                      style={{
-                        height: '38px',
-                        padding: '0 10px',
-                        border: '1px solid #e0e6ed',
-                        borderRadius: '7px',
-                        color: '#40526a',
-                        fontSize: '13.5px',
-                        backgroundColor: '#fff',
-                        marginTop: '4px',
-                      }}
+                      className="h-[38px] py-0 px-2.5 border border-solid border-[#e0e6ed] dark:border-[#475569] rounded-[7px] text-[#40526a] dark:text-[#cbd5e1] text-[13.5px] bg-[#fff] dark:bg-[#111827] mt-1"
                     >
                       <option value="30d">30 days</option>
                       <option value="90d">90 days</option>
                       <option value="1y">1 year</option>
                       <option value="never">Never</option>
                     </select>
-                    <small style={{ color: '#94a3b8', fontSize: '11.5px', marginTop: '2px' }}>
+                    <small className="text-[#94a3b8] text-[11.5px] mt-0.5">
                       Recommended: set an expiration policy for automated key rotation.
                     </small>
                   </label>
 
                   {/* Form Footer Buttons */}
                   <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'flex-end',
-                      gap: '10px',
-                      marginTop: '16px',
-                    }}
+                    className="flex justify-end gap-2.5 mt-4"
                   >
                     <button
                       type="button"
@@ -1830,9 +1533,9 @@ requests.post(
                     </button>
                     <button
                       type="submit"
-                      className="button button-primary"
+                      className="button button-primary min-w-[135px]"
                       disabled={createApiKeyMutation.isPending || !keyName.trim()}
-                      style={{ minWidth: '135px' }}
+                      
                     >
                       {createApiKeyMutation.isPending ? (
                         <>
@@ -1855,12 +1558,12 @@ requests.post(
             {createStep === 2 && createdKeyData && (
               <>
                 <div
-                  className="dialog-icon"
-                  style={{ backgroundColor: '#ecfdf5', color: '#059669' }}
+                  className="dialog-icon bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.14)] text-[#059669]"
+                  
                 >
                   <CheckCircle2 size={22} />
                 </div>
-                <div className="eyebrow" style={{ color: '#059669' }}>
+                <div className="eyebrow text-[#059669]" >
                   STEP 2 OF 2 · SAVE YOUR API KEY
                 </div>
                 <h2 id="create-api-key-modal-title">API key generated</h2>
@@ -1871,23 +1574,11 @@ requests.post(
 
                 {/* Important Security Warning */}
                 <div
-                  style={{
-                    padding: '12px 14px',
-                    borderRadius: '8px',
-                    backgroundColor: '#fffbeb',
-                    border: '1px solid #fde68a',
-                    color: '#92400e',
-                    fontSize: '13px',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '10px',
-                    marginBottom: '16px',
-                    lineHeight: '1.5',
-                  }}
+                  className="py-3 px-3.5 rounded-[8px] bg-[#fffbeb] dark:bg-[rgba(245,158,11,0.14)] border border-solid border-[#fde68a] dark:border-[rgba(245,158,11,0.35)] text-[#92400e] dark:text-[#fbbf24] text-[13px] flex items-start gap-2.5 mb-4 leading-[1.5]"
                 >
                   <AlertTriangle
                     size={17}
-                    style={{ flexShrink: 0, marginTop: '2px', color: '#d97706' }}
+                    className="shrink-0 mt-0.5 text-[#d97706]"
                   />
                   <div>
                     <strong>Important:</strong> Store this key in a secure location. Once you close this window, the raw key will never be visible again (in the API key table, only the prefix is shown).
@@ -1896,27 +1587,10 @@ requests.post(
 
                 {/* Raw Secret Key Display Box */}
                 <div
-                  style={{
-                    position: 'relative',
-                    display: 'flex',
-                    alignItems: 'center',
-                    backgroundColor: '#0f172a',
-                    borderRadius: '9px',
-                    padding: '10px 14px',
-                    border: '1px solid #1e293b',
-                    gap: '10px',
-                    marginBottom: '18px',
-                  }}
+                  className="relative flex items-center bg-[#0f172a] rounded-[9px] py-2.5 px-3.5 border border-solid border-[#1e293b] gap-2.5 mb-[18px]"
                 >
                   <code
-                    style={{
-                      flex: 1,
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '13px',
-                      color: '#f8fafc',
-                      wordBreak: 'break-all',
-                      letterSpacing: '0.04em',
-                    }}
+                    className="flex-1 font-mono text-[13px] text-[#f8fafc] break-all tracking-[0.04em]"
                   >
                     {showKeySecret
                       ? createdKeyData.key
@@ -1928,16 +1602,7 @@ requests.post(
                     type="button"
                     onClick={() => setShowKeySecret(!showKeySecret)}
                     title={showKeySecret ? 'Hide secret key' : 'Show secret key'}
-                    style={{
-                      border: 'none',
-                      backgroundColor: '#1e293b',
-                      color: '#94a3b8',
-                      borderRadius: '6px',
-                      padding: '7px',
-                      cursor: 'pointer',
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}
+                    className="border-0 bg-[#1e293b] text-[#94a3b8] rounded-[6px] p-[7px] cursor-pointer grid place-items-center"
                   >
                     {showKeySecret ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -1946,21 +1611,7 @@ requests.post(
                   <button
                     type="button"
                     onClick={() => copyRawKey(createdKeyData.key)}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '7px 12px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      backgroundColor: copiedKey ? '#10b981' : '#2563eb',
-                      color: '#ffffff',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      transition: 'background-color 0.15s ease',
-                      flexShrink: 0,
-                    }}
+                    className={`inline-flex items-center gap-1.5 py-[7px] px-3 rounded-[6px] border-0 text-[#ffffff] text-[12.5px] font-semibold cursor-pointer shrink-0 transition-colors duration-150 ${(copiedKey) ? "bg-[#10b981]" : "bg-[#2563eb]"}`} 
                   >
                     {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                     <span>{copiedKey ? 'Copied!' : 'Copy Key'}</span>
@@ -1969,41 +1620,27 @@ requests.post(
 
                 {/* Key Summary Details */}
                 <div
-                  style={{
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '8px',
-                    padding: '12px 14px',
-                    fontSize: '12.5px',
-                    color: '#475569',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
-                    marginBottom: '20px',
-                    border: '1px solid #e2e8f0',
-                  }}
+                  className="bg-[#f8fafc] dark:bg-[#0f172a] rounded-[8px] py-3 px-3.5 text-[12.5px] text-[#475569] dark:text-[#cbd5e1] flex flex-col gap-2 mb-5 border border-solid border-[#e2e8f0] dark:border-[#475569]"
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div className="flex justify-between">
                     <span>Key name</span>
-                    <strong style={{ color: '#0f172a' }}>{createdKeyData.name}</strong>
+                    <strong className="text-[#0f172a] dark:text-[#f8fafc]">{createdKeyData.name}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div className="flex justify-between">
                     <span>Access permissions</span>
                     <span
-                      style={{
-                        fontWeight: 600,
-                        color: createdKeyData.access === 'write' ? '#4338ca' : '#15803d',
-                      }}
+                      className={`font-semibold ${(createdKeyData.access === 'write') ? "text-[#4338ca]" : "text-[#15803d] dark:text-[#6ee7b7]"}`} 
                     >
                       {createdKeyData.access === 'write' ? 'Read and Write' : 'Read only'}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div className="flex justify-between">
                     <span>Key prefix</span>
-                    <code style={{ fontFamily: 'var(--font-mono)', color: '#0f172a' }}>
+                    <code className="font-mono text-[#0f172a] dark:text-[#f8fafc]">
                       {createdKeyData.prefix}
                     </code>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <div className="flex justify-between">
                     <span>Expires on</span>
                     <span>{createdKeyData.expires_at ? formatDate(createdKeyData.expires_at) : 'Never'}</span>
                   </div>
@@ -2012,8 +1649,8 @@ requests.post(
                 {/* Done Button */}
                 <button
                   type="button"
-                  className="button button-primary"
-                  style={{ width: '100%', height: '38px', fontSize: '14px' }}
+                  className="button button-primary w-full h-[38px] text-[14px]"
+                  
                   onClick={handleCloseCreateModal}
                 >
                   <Check size={15} />
@@ -2039,11 +1676,11 @@ requests.post(
           }}
         >
           <section
-            className="action-dialog"
+            className="action-dialog w-[min(440px,_100%)]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="revoke-key-modal-title"
-            style={{ width: 'min(440px, 100%)' }}
+            
           >
             <button
               type="button"
@@ -2056,40 +1693,27 @@ requests.post(
             </button>
 
             <div
-              className="dialog-icon"
-              style={{ backgroundColor: '#fee2e2', color: '#dc2626' }}
+              className="dialog-icon bg-[#fee2e2] dark:bg-[rgba(239,68,68,0.14)] text-[#dc2626]"
+              
             >
               <Trash2 size={20} />
             </div>
-            <div className="eyebrow" style={{ color: '#dc2626' }}>
+            <div className="eyebrow text-[#dc2626]" >
               REVOKE CREDENTIAL
             </div>
             <h2 id="revoke-key-modal-title">Revoke API key?</h2>
-            <p style={{ marginBottom: '14px' }}>
+            <p className="mb-3.5">
               Are you sure you want to revoke <strong>&ldquo;{keyToDelete.name}&rdquo;</strong>?
             </p>
 
             <div
-              style={{
-                padding: '12px',
-                borderRadius: '8px',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#991b1b',
-                fontSize: '13px',
-                lineHeight: '1.5',
-                marginBottom: '20px',
-              }}
+              className="p-3 rounded-[8px] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] text-[#991b1b] dark:text-[#fca5a5] text-[13px] leading-[1.5] mb-5"
             >
               Any script, service, or server using this key will immediately receive <code>401 Unauthorized</code> errors and will be unable to send email or query the API. This action cannot be undone.
             </div>
 
             <div
-              style={{
-                display: 'flex',
-                justifyContent: 'flex-end',
-                gap: '10px',
-              }}
+              className="flex justify-end gap-2.5"
             >
               <button
                 type="button"
@@ -2101,8 +1725,8 @@ requests.post(
               </button>
               <button
                 type="button"
-                className="button button-danger"
-                style={{ minWidth: '120px' }}
+                className="button button-danger min-w-[120px]"
+                
                 disabled={deleteApiKeyMutation.isPending}
                 onClick={handleConfirmDelete}
               >

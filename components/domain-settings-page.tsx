@@ -95,25 +95,25 @@ export function DomainSettingsPage({ onAction }: Props) {
       </div>
 
       {/* Domain Switcher Card */}
-      <section className="dashboard-panel" style={{ padding: '16px 20px', marginBottom: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <section className="dashboard-panel py-4 px-5 mb-5" >
+        <div className="flex items-center justify-between flex-wrap gap-3.5">
+          <div className="flex items-center gap-3">
             <span
-              className={`table-row-avatar ${
+              className={`${`table-row-avatar ${
                 activeDomain?.is_verified ? 'avatar-domain' : 'avatar-suppression'
-              }`}
-              style={{ width: 36, height: 36 }}
+              }`} w-9 h-9`}
+              
             >
               <Globe2 size={18} />
             </span>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <b style={{ fontSize: 16, color: '#1e293b', fontFamily: 'var(--font-mono)' }}>
+              <div className="flex items-center gap-2">
+                <b className="text-[16px] text-[#1e293b] dark:text-[#f8fafc] font-mono">
                   {activeDomain?.name}
                 </b>
                 <StatusBadge status={activeDomain?.is_verified ? 'Verified' : 'Action needed'} />
               </div>
-              <small style={{ color: '#64748b', fontSize: 13 }}>
+              <small className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">
                 {activeDomain?.is_verified
                   ? 'Authenticated with SPF, DKIM & DMARC'
                   : 'DNS authentication verification in progress'}
@@ -121,13 +121,13 @@ export function DomainSettingsPage({ onAction }: Props) {
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 13, fontWeight: 650, color: '#475569' }}>Select Domain:</span>
+          <div className="flex items-center gap-2.5">
+            <span className="text-[13px] font-[650] text-[#475569] dark:text-[#cbd5e1]">Select Domain:</span>
             <select
               value={selectedDomainName}
               onChange={(e) => setSelectedDomainName(e.target.value)}
-              className="range-select"
-              style={{ minWidth: 220 }}
+              className="range-select min-w-[220px]"
+              
             >
               {availableDomains.map((d) => (
                 <option key={d.name} value={d.name}>
@@ -140,17 +140,17 @@ export function DomainSettingsPage({ onAction }: Props) {
       </section>
 
       {/* Settings Grid */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="flex flex-col gap-5">
         {/* Section 1: General Settings */}
-        <section className="dashboard-panel" style={{ padding: '22px 24px' }}>
-          <div className="panel-heading" style={{ marginBottom: 16 }}>
+        <section className="dashboard-panel py-[22px] px-6" >
+          <div className="panel-heading mb-4" >
             <div>
               <h2>General Domain Configuration</h2>
               <p>Routing infrastructure, DKIM selector, and custom tracking subdomain</p>
             </div>
           </div>
 
-          <div className="builder-fields" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+          <div className="builder-fields grid grid-cols-[repeat(2,_1fr)] gap-4" >
             <label>
               Sending Node &amp; Region
               <select
@@ -171,28 +171,28 @@ export function DomainSettingsPage({ onAction }: Props) {
                 onChange={(e) => setDkimSelector(e.target.value)}
                 placeholder="e.g. k1 or mail"
               />
-              <small style={{ color: '#64748b' }}>
+              <small className="text-[#64748b] dark:text-[#94a3b8]">
                 Used in DNS: <code>{dkimSelector}._domainkey.{selectedDomainName}</code>
               </small>
             </label>
 
             <label style={{ gridColumn: '1/-1' }}>
               Custom Tracking Subdomain
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div className="flex items-center gap-2">
                 <input
                   type="text"
                   value={customTrackingSubdomain}
                   onChange={(e) => setCustomTrackingSubdomain(e.target.value)}
-                  style={{ maxWidth: 180 }}
+                  className="max-w-[180px]"
                 />
-                <span style={{ fontFamily: 'var(--font-mono)', color: '#64748b', fontSize: 14 }}>
+                <span className="font-mono text-[#64748b] dark:text-[#94a3b8] text-[14px]">
                   .{selectedDomainName}
                 </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 8, fontSize: 13, color: '#15803d' }}>
+                <span className="inline-flex items-center gap-1 ml-2 text-[13px] text-[#15803d] dark:text-[#6ee7b7]">
                   <Check size={14} /> CNAME Configured
                 </span>
               </div>
-              <small style={{ color: '#64748b', marginTop: 4 }}>
+              <small className="text-[#64748b] dark:text-[#94a3b8] mt-1">
                 Branded link wrapping domain preserves recipient trust for opens and clicks.
               </small>
             </label>
@@ -200,15 +200,15 @@ export function DomainSettingsPage({ onAction }: Props) {
         </section>
 
         {/* Section 2: Delivery & Tracking Settings */}
-        <section className="dashboard-panel" style={{ padding: '22px 24px' }}>
-          <div className="panel-heading" style={{ marginBottom: 16 }}>
+        <section className="dashboard-panel py-[22px] px-6" >
+          <div className="panel-heading mb-4" >
             <div>
               <h2>Delivery &amp; Engagement Tracking</h2>
               <p>Configure message instrumentation, TLS policies, and DKIM signing</p>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="flex flex-col gap-3.5">
             {/* Open Tracking */}
             <div className="toggle-field">
               <span>
@@ -223,7 +223,7 @@ export function DomainSettingsPage({ onAction }: Props) {
             </div>
 
             {/* Click Tracking */}
-            <div className="toggle-field" style={{ alignItems: 'flex-start' }}>
+            <div className="toggle-field items-start" >
               <span>
                 <b>Click Tracking</b>
                 <small>Rewrite hyperlinks in emails to capture recipient engagement.</small>
@@ -231,7 +231,7 @@ export function DomainSettingsPage({ onAction }: Props) {
               <select
                 value={clickTracking}
                 onChange={(e) => setClickTracking(e.target.value as typeof clickTracking)}
-                style={{ width: 180, height: 36, borderRadius: 6, border: '1px solid #cbd5e1' }}
+                className="w-[180px] h-9 rounded-[6px] border border-solid border-[#cbd5e1] dark:border-[#475569]"
               >
                 <option value="all">HTML &amp; Plain Text</option>
                 <option value="html-only">HTML Messages Only</option>
@@ -266,7 +266,7 @@ export function DomainSettingsPage({ onAction }: Props) {
             </div>
 
             {/* TLS Enforcement */}
-            <div className="toggle-field" style={{ alignItems: 'flex-start' }}>
+            <div className="toggle-field items-start" >
               <span>
                 <b>TLS Connection Policy</b>
                 <small>Require encrypted transport when relaying mail to external MX hosts.</small>
@@ -274,7 +274,7 @@ export function DomainSettingsPage({ onAction }: Props) {
               <select
                 value={tlsEnforcement}
                 onChange={(e) => setTlsEnforcement(e.target.value as typeof tlsEnforcement)}
-                style={{ width: 180, height: 36, borderRadius: 6, border: '1px solid #cbd5e1' }}
+                className="w-[180px] h-9 rounded-[6px] border border-solid border-[#cbd5e1] dark:border-[#475569]"
               >
                 <option value="opportunistic">Opportunistic TLS</option>
                 <option value="mandatory">Enforce TLS Only</option>
@@ -284,15 +284,15 @@ export function DomainSettingsPage({ onAction }: Props) {
         </section>
 
         {/* Section 3: Domain Credentials & Webhook Key */}
-        <section className="dashboard-panel" style={{ padding: '22px 24px' }}>
-          <div className="panel-heading" style={{ marginBottom: 16 }}>
+        <section className="dashboard-panel py-[22px] px-6" >
+          <div className="panel-heading mb-4" >
             <div>
               <h2>Domain Credentials &amp; Webhook Key</h2>
               <p>Credentials dedicated to this sending domain for SMTP and Webhook verification</p>
             </div>
           </div>
 
-          <div className="smtp-configuration" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+          <div className="smtp-configuration grid-cols-[repeat(2,_1fr)]" >
             <div>
               <small>DOMAIN SMTP USERNAME</small>
               <b>postmaster@{selectedDomainName}</b>
@@ -307,7 +307,7 @@ export function DomainSettingsPage({ onAction }: Props) {
             <div>
               <small>SMTP PASSWORD</small>
               <b>{showPassword ? 'pass_live_8f93kd0923jsd' : '••••••••••••••••••••••••'}</b>
-              <div style={{ display: 'inline-flex', gap: 6 }}>
+              <div className="inline-flex gap-1.5">
                 <button
                   type="button"
                   title={showPassword ? 'Hide password' : 'Show password'}
@@ -326,8 +326,8 @@ export function DomainSettingsPage({ onAction }: Props) {
 
             <div style={{ gridColumn: '1/-1' }}>
               <small>WEBHOOK SIGNING KEY</small>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <code style={{ fontSize: 13, color: '#334155', fontFamily: 'var(--font-mono)' }}>
+              <div className="flex items-center justify-between">
+                <code className="text-[13px] text-[#334155] dark:text-[#cbd5e1] font-mono">
                   whsec_984f93a82e98124b893a710928e492b19283e740192834b7
                 </code>
                 <button
@@ -343,24 +343,20 @@ export function DomainSettingsPage({ onAction }: Props) {
 
         {/* Section 4: Danger Zone */}
         <section
-          className="dashboard-panel"
-          style={{
-            padding: '20px 24px',
-            border: '1.5px solid #fed7d7',
-            background: '#fffaf0',
-          }}
+          className="dashboard-panel py-5 px-6 border-[1.5px] border-solid border-[#fed7d7] dark:border-[rgba(239,68,68,0.35)] bg-[#fffaf0] dark:bg-[rgba(245,158,11,0.14)]"
+          
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14 }}>
+          <div className="flex items-center justify-between flex-wrap gap-3.5">
             <div>
-              <b style={{ color: '#991b1b', fontSize: 16 }}>Delete this sending domain</b>
-              <p style={{ margin: '4px 0 0', color: '#7f1d1d', fontSize: 13.5 }}>
+              <b className="text-[#991b1b] dark:text-[#fca5a5] text-[16px]">Delete this sending domain</b>
+              <p className="mt-1 mx-0 mb-0 text-[#7f1d1d] dark:text-[#fca5a5] text-[13.5px]">
                 Deleting {selectedDomainName} will revoke DKIM verification and reject queued messages for this domain.
               </p>
             </div>
             <button
               type="button"
-              className="button button-danger"
-              style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '0 16px', minHeight: 36 }}
+              className="button button-danger bg-[#ef4444] text-[#fff] border-0 py-0 px-4 min-h-9"
+              
               onClick={() => setIsDeleting(true)}
             >
               <Trash2 size={14} /> Delete domain
@@ -372,17 +368,17 @@ export function DomainSettingsPage({ onAction }: Props) {
       {/* Delete Confirmation Modal */}
       {isDeleting && (
         <div className="dialog-backdrop" onClick={() => setIsDeleting(false)}>
-          <div className="dialog-card" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+          <div className="dialog-card max-w-[460px]"  onClick={(e) => e.stopPropagation()}>
             <div className="dialog-head">
               <div>
                 <h2>Confirm domain deletion</h2>
                 <p>Are you sure you want to delete {selectedDomainName}?</p>
               </div>
             </div>
-            <p style={{ fontSize: 14, color: '#64748b', margin: '14px 0' }}>
+            <p className="text-[14px] text-[#64748b] dark:text-[#94a3b8] my-3.5 mx-0">
               This action cannot be undone. All configured records, webhooks, and routing rules tied to this domain will stop functioning immediately.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <div className="flex justify-end gap-2">
               <button
                 type="button"
                 className="button button-secondary"
@@ -392,8 +388,8 @@ export function DomainSettingsPage({ onAction }: Props) {
               </button>
               <button
                 type="button"
-                className="button button-danger"
-                style={{ background: '#ef4444', color: '#fff', border: 'none' }}
+                className="button button-danger bg-[#ef4444] text-[#fff] border-0"
+                
                 onClick={handleDeleteDomain}
               >
                 Yes, delete domain

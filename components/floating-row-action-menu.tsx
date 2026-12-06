@@ -81,31 +81,12 @@ export function FloatingRowActionMenu({
   return createPortal(
     <div
       ref={menuRef}
-      className={`row-action-menu floating-portal ${openUp ? 'open-up' : ''} ${className}`.trim()}
+      className={`${`row-action-menu floating-portal ${openUp ? 'open-up' : ''} ${className}`.trim()} fixed z-[999999] flex flex-col w-[max-content] max-w-[calc(100vw_-_24px)] p-1.5 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[9px] bg-[#ffffff] dark:bg-[#111827] shadow-[0_12px_30px_-4px_rgba(15,_23,_42,_0.22),_0_6px_14px_-3px_rgba(15,_23,_42,_0.12)]`}
       data-placement={openUp ? 'top' : 'bottom'}
       role="menu"
       aria-orientation="vertical"
       onClick={(e) => e.stopPropagation()}
-      style={{
-        position: 'fixed',
-        zIndex: 999999,
-        top: top !== undefined ? `${top}px` : undefined,
-        bottom: bottom !== undefined ? `${bottom}px` : undefined,
-        right: `${right}px`,
-        display: 'flex',
-        flexDirection: 'column',
-        minWidth: typeof minWidth === 'number' ? `${minWidth}px` : minWidth,
-        width: 'max-content',
-        maxWidth: 'calc(100vw - 24px)',
-        padding: '6px',
-        border: '1px solid #e2e8f0',
-        borderRadius: '9px',
-        backgroundColor: '#ffffff',
-        boxShadow:
-          '0 12px 30px -4px rgba(15, 23, 42, 0.22), 0 6px 14px -3px rgba(15, 23, 42, 0.12)',
-        animation: 'fadeInRowMenu 0.12s ease-out',
-        transformOrigin: openUp ? 'bottom right' : 'top right',
-      }}
+      style={{ top: top !== undefined ? `${top}px` : undefined, bottom: bottom !== undefined ? `${bottom}px` : undefined, right: `${right}px`, minWidth: typeof minWidth === 'number' ? `${minWidth}px` : minWidth, animation: 'fadeInRowMenu 0.12s ease-out', transformOrigin: openUp ? 'bottom right' : 'top right' }}
     >
       {children}
     </div>,
@@ -131,7 +112,7 @@ export function RowActionMenuItem({
   return (
     <button
       type="button"
-      className={`row-action-menu-item ${isDanger ? 'row-action-danger' : ''}`}
+      className={`${`${`row-action-menu-item ${isDanger ? 'row-action-danger' : ''}`} flex items-center gap-2.5 w-full py-2 px-3 border-0 rounded-[6px] text-[13.5px] font-medium text-left whitespace-nowrap select-none`} transition-colors duration-150 ${(disabled) ? "cursor-not-allowed" : "cursor-pointer"} ${(disabled) ? "opacity-[0.5]" : "opacity-[1]"}`}
       role="menuitem"
       disabled={disabled}
       onMouseEnter={() => setHovered(true)}
@@ -141,51 +122,29 @@ export function RowActionMenuItem({
         if (disabled) return
         onClick()
       }}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '10px',
-        width: '100%',
-        padding: '8px 12px',
-        border: 'none',
-        borderRadius: '6px',
-        fontSize: '13.5px',
-        fontWeight: 500,
-        textAlign: 'left',
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        whiteSpace: 'nowrap',
-        userSelect: 'none',
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: hovered && !disabled
+      style={{ backgroundColor: hovered && !disabled
           ? isDanger
             ? '#fef2f2'
             : '#eff6ff'
-          : '#ffffff',
-        color: isDanger
+          : '#ffffff', color: isDanger
           ? hovered
             ? '#b91c1c'
             : '#dc2626'
           : hovered
           ? '#1d4ed8'
-          : '#334155',
-        transition: 'background-color 0.15s ease, color 0.15s ease',
-      }}
+          : '#334155' }}
     >
       {Icon && (
         <Icon
           size={15}
-          className="row-action-icon"
-          style={{
-            flexShrink: 0,
-            color: isDanger
+          className="row-action-icon shrink-0 transition-colors duration-150"
+          style={{ color: isDanger
               ? hovered
                 ? '#b91c1c'
                 : '#ef4444'
               : hovered
               ? '#2563eb'
-              : '#64748b',
-            transition: 'color 0.15s ease',
-          }}
+              : '#64748b' }}
         />
       )}
       <span>{label}</span>
@@ -196,14 +155,9 @@ export function RowActionMenuItem({
 export function RowActionDivider() {
   return (
     <div
-      className="row-action-divider"
+      className="row-action-divider h-[1px] my-1 mx-0.5 bg-[#e2e8f0] dark:bg-[#1e293b] border-0"
       role="separator"
-      style={{
-        height: '1px',
-        margin: '4px 2px',
-        backgroundColor: '#e2e8f0',
-        border: 'none',
-      }}
+      
     />
   )
 }

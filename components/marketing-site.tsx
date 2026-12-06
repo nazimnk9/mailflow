@@ -43,7 +43,7 @@ import { authToken } from '@/lib/auth-token'
 import type { UserProfile } from '@/lib/api/auth'
 import { useLogoutMutation } from '@/lib/hooks/use-auth-mutations'
 import { useMarketingGsapScroll } from '@/components/marketing/gsap-scroll-stage'
-import { HeroOrbital3DScene, SectionAccent3DScene } from '@/components/marketing/three-scenes'
+import { HeroOrbital3DScene, SectionAccent3DScene } from '@/components/marketing/lazy-3d'
 import {
   CpaasCodeExplorer,
   CpaasWorkflowDocs,
@@ -578,10 +578,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 Products{' '}
                 <ChevronDown
                   size={14}
-                  style={{
-                    transition: 'transform 0.2s ease',
-                    transform: menu === 'products' ? 'rotate(180deg)' : 'none',
-                  }}
+                  className="transition-all duration-150" style={{ transform: menu === 'products' ? 'rotate(180deg)' : 'none' }}
                 />
               </button>
               {menu === 'products' && (
@@ -611,10 +608,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                 Resources{' '}
                 <ChevronDown
                   size={14}
-                  style={{
-                    transition: 'transform 0.2s ease',
-                    transform: menu === 'resources' ? 'rotate(180deg)' : 'none',
-                  }}
+                  className="transition-all duration-150" style={{ transform: menu === 'resources' ? 'rotate(180deg)' : 'none' }}
                 />
               </button>
               {menu === 'resources' && (
@@ -632,8 +626,8 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
               <>
                 <button
                   type="button"
-                  className="nav-login"
-                  style={{ background: 'transparent', border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                  className="nav-login bg-transparent border-0 cursor-pointer inline-flex items-center gap-[5px]"
+                  
                   disabled={logoutMutation.isPending}
                   onClick={handleMarketingSignOut}
                 >
@@ -645,7 +639,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                     <img
                       src={userProfile.avatar_url}
                       alt={userProfile.full_name || 'Account'}
-                      style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover' }}
+                      className="w-[18px] h-[18px] rounded-full object-cover"
                     />
                   ) : (
                     <LayoutDashboard size={15} />
@@ -697,19 +691,7 @@ export function MarketingSite({ page = 'home' }: { page?: string }) {
                   type="button"
                   onClick={handleMarketingSignOut}
                   disabled={logoutMutation.isPending}
-                  style={{
-                    background: 'transparent',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '10px 14px',
-                    color: '#dc2626',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                  }}
+                  className="bg-transparent border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px] py-2.5 px-3.5 text-[#dc2626] font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <LogOut size={15} />
                   <span>{logoutMutation.isPending ? 'Signing out…' : 'Sign out'}</span>

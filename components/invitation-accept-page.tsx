@@ -110,28 +110,14 @@ export function InvitationAcceptPage({
 
   return (
     <div
-      className="dashboard-layout"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '24px',
-      }}
+      className="dashboard-layout min-h-[100vh] flex flex-col justify-between p-6"
+      
     >
       <header
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '16px',
-          maxWidth: '960px',
-          width: '100%',
-          margin: '0 auto',
-        }}
+        className="flex items-center justify-between gap-4 max-w-[960px] w-full my-0 mx-auto"
       >
         <BrandMark productLabel="Email Cloud" />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="flex items-center gap-2.5">
           <ThemeToggle variant="icon" />
           {isAuthenticated ? (
             <button
@@ -153,33 +139,20 @@ export function InvitationAcceptPage({
       </header>
 
       <main
-        style={{
-          maxWidth: '520px',
-          width: '100%',
-          margin: '36px auto',
-        }}
+        className="max-w-[520px] w-full my-9 mx-auto"
       >
-        <div className="dashboard-panel" style={{ padding: '28px 30px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
+        <div className="dashboard-panel py-7 px-[30px]" >
+          <div className="flex items-center gap-3 mb-3.5">
             <div
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
-                backgroundColor: accepted ? '#10b981' : '#1374f8',
-                color: '#ffffff',
-                display: 'grid',
-                placeItems: 'center',
-                flexShrink: 0,
-              }}
+              className={`w-11 h-11 rounded-[11px] text-[#ffffff] grid place-items-center shrink-0 ${(accepted) ? "bg-[#10b981]" : "bg-[#1374f8]"}`} 
             >
               {accepted ? <CheckCircle2 size={22} /> : <MailCheck size={22} />}
             </div>
             <div>
-              <div className="page-eyebrow" style={{ marginBottom: '2px' }}>
+              <div className="page-eyebrow mb-0.5" >
                 WORKSPACE INVITATION
               </div>
-              <h1 style={{ margin: 0, fontSize: '22px', fontWeight: 750, color: '#0f172a' }}>
+              <h1 className="m-0 text-[22px] font-[750] text-[#0f172a] dark:text-[#f8fafc]">
                 {accepted
                   ? 'Invitation accepted!'
                   : matchingInvitation
@@ -191,16 +164,16 @@ export function InvitationAcceptPage({
 
           {!isAuthenticated ? (
             <>
-              <p style={{ margin: '0 0 20px', fontSize: '14px', lineHeight: 1.65, color: '#64748b' }}>
+              <p className="mt-0 mx-0 mb-5 text-[14px] leading-[1.65] text-[#64748b] dark:text-[#94a3b8]">
                 You’ve been invited to collaborate in a NanoMailer workspace. Sign in with the
                 invited email address or create a new account to accept and enter the workspace.
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="flex flex-col gap-2.5">
                 <Link
                   href={loginHref}
-                  className="button button-primary"
-                  style={{ width: '100%', justifyContent: 'center' }}
+                  className="button button-primary w-full justify-center"
+                  
                 >
                   <LogIn size={15} />
                   <span>Sign in to accept invitation</span>
@@ -208,8 +181,8 @@ export function InvitationAcceptPage({
                 </Link>
                 <Link
                   href={signupHref}
-                  className="button button-secondary"
-                  style={{ width: '100%', justifyContent: 'center' }}
+                  className="button button-secondary w-full justify-center"
+                  
                 >
                   <UserPlus size={15} />
                   <span>Create account to accept</span>
@@ -217,16 +190,16 @@ export function InvitationAcceptPage({
               </div>
             </>
           ) : accepted ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, color: '#64748b' }}>
+            <div className="flex flex-col gap-3.5">
+              <p className="m-0 text-[14px] leading-[1.6] text-[#64748b] dark:text-[#94a3b8]">
                 You now have access to{' '}
                 <strong>{matchingInvitation?.name || 'the workspace'}</strong>. Redirecting you to
                 the dashboard…
               </p>
               <Link
                 href="/app/overview"
-                className="button button-primary"
-                style={{ width: '100%', justifyContent: 'center' }}
+                className="button button-primary w-full justify-center"
+                
               >
                 <span>Open Dashboard</span>
                 <ArrowRight size={15} />
@@ -234,7 +207,7 @@ export function InvitationAcceptPage({
             </div>
           ) : (
             <>
-              <p style={{ margin: '0 0 18px', fontSize: '14px', lineHeight: 1.65, color: '#64748b' }}>
+              <p className="mt-0 mx-0 mb-[18px] text-[14px] leading-[1.65] text-[#64748b] dark:text-[#94a3b8]">
                 {currentEmail ? (
                   <>
                     Signed in as <strong>{currentEmail}</strong>.{' '}
@@ -245,56 +218,26 @@ export function InvitationAcceptPage({
 
               {workspacesLoading && !workspacesRes ? (
                 <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '14px',
-                    borderRadius: '10px',
-                    border: '1px solid #e2e8f0',
-                    backgroundColor: '#f8fafc',
-                    marginBottom: '18px',
-                    fontSize: '13.5px',
-                    color: '#64748b',
-                  }}
+                  className="flex items-center gap-2.5 p-3.5 rounded-[10px] border border-solid border-[#e2e8f0] dark:border-[#475569] bg-[#f8fafc] dark:bg-[#0f172a] mb-[18px] text-[13.5px] text-[#64748b] dark:text-[#94a3b8]"
                 >
                   <Loader2 size={16} className="animate-spin" />
                   <span>Checking invitation details…</span>
                 </div>
               ) : matchingInvitation ? (
                 <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    padding: '14px 16px',
-                    borderRadius: '10px',
-                    border: '1px solid #bfdbfe',
-                    backgroundColor: '#eff6ff',
-                    marginBottom: '18px',
-                  }}
+                  className="flex items-center justify-between gap-3 py-3.5 px-4 rounded-[10px] border border-solid border-[#bfdbfe] dark:border-[rgba(59,130,246,0.35)] bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)] mb-[18px]"
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '9px',
-                        backgroundColor: '#1374f8',
-                        color: '#ffffff',
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                      }}
+                      className="w-9 h-9 rounded-[9px] bg-[#1374f8] text-[#ffffff] grid place-items-center shrink-0"
                     >
                       <Building2 size={18} />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <b style={{ display: 'block', fontSize: '14px', color: '#0f172a' }}>
+                    <div className="min-w-0">
+                      <b className="block text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
                         {matchingInvitation.name}
                       </b>
-                      <small style={{ color: '#475569', fontSize: '12.5px' }}>
+                      <small className="text-[#475569] dark:text-[#cbd5e1] text-[12.5px]">
                         Expires {new Date(matchingInvitation.expires_at).toLocaleDateString()}
                       </small>
                     </div>
@@ -304,7 +247,7 @@ export function InvitationAcceptPage({
               ) : null}
 
               {errorMsg && (
-                <div className="transactional-error-banner" style={{ marginBottom: '16px' }} role="alert">
+                <div className="transactional-error-banner mb-4"  role="alert">
                   <AlertCircle size={17} />
                   <div className="error-body">
                     <strong>Unable to accept invitation:</strong>
@@ -313,11 +256,11 @@ export function InvitationAcceptPage({
                 </div>
               )}
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div className="flex gap-2.5 flex-wrap">
                 <button
                   type="button"
-                  className="button button-primary"
-                  style={{ flex: 1 }}
+                  className="button button-primary flex-1"
+                  
                   disabled={acceptInvitationMutation.isPending}
                   onClick={handleAccept}
                 >
@@ -345,10 +288,10 @@ export function InvitationAcceptPage({
               </div>
 
               {workspaces.length > 0 && (
-                <div style={{ marginTop: '14px', textAlign: 'center' }}>
+                <div className="mt-3.5 text-center">
                   <Link
                     href="/app/overview"
-                    style={{ fontSize: '13px', color: '#2563eb', fontWeight: 600 }}
+                    className="text-[13px] text-[#2563eb] font-semibold"
                   >
                     Go back to Dashboard →
                   </Link>
@@ -360,19 +303,10 @@ export function InvitationAcceptPage({
       </main>
 
       <footer
-        style={{
-          maxWidth: '960px',
-          width: '100%',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '13px',
-          color: '#64748b',
-        }}
+        className="max-w-[960px] w-full my-0 mx-auto flex items-center justify-between text-[13px] text-[#64748b] dark:text-[#94a3b8]"
       >
         <span>© 2026 NanoMailer</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        <span className="inline-flex items-center gap-1.5">
           <ShieldCheck size={14} /> Secure workspace invitation
         </span>
       </footer>

@@ -248,7 +248,7 @@ export function MailingListsPage({ onAction }: Props) {
       </div>
 
       {/* Metrics Row */}
-      <section className="metrics-grid" style={{ marginBottom: 18 }}>
+      <section className="metrics-grid mb-[18px]" >
         <article className="metric-card">
           <div className="metric-card-head">
             <span>Total Lists</span>
@@ -356,7 +356,7 @@ export function MailingListsPage({ onAction }: Props) {
                 <th>Members</th>
                 <th>Description</th>
                 <th>Created</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th className="text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -370,18 +370,18 @@ export function MailingListsPage({ onAction }: Props) {
                 paginatedLists.map((item) => (
                   <tr key={item.id}>
                     <td>
-                      <div className="table-name-cell" style={{ minWidth: 240 }}>
+                      <div className="table-name-cell min-w-[240px]" >
                         <span className="table-row-avatar avatar-contact">
                           <Mail size={15} />
                         </span>
                         <span>
-                          <b style={{ fontFamily: 'var(--font-mono)', fontSize: 14 }}>{item.address}</b>
+                          <b className="font-mono text-[14px]">{item.address}</b>
                           <small>{item.domain}</small>
                         </span>
                       </div>
                     </td>
                     <td>
-                      <b style={{ color: '#1e293b', fontSize: 14 }}>{item.name}</b>
+                      <b className="text-[#1e293b] dark:text-[#f8fafc] text-[14px]">{item.name}</b>
                     </td>
                     <td>
                       <StatusBadge
@@ -393,35 +393,35 @@ export function MailingListsPage({ onAction }: Props) {
                             : 'Pending'
                         }
                       />
-                      <small style={{ marginLeft: 6, color: '#64748b', fontSize: 12 }}>
+                      <small className="ml-1.5 text-[#64748b] dark:text-[#94a3b8] text-[12px]">
                         {item.accessLevel}
                       </small>
                     </td>
                     <td>
-                      <span style={{ fontWeight: 600, color: '#0f172a' }}>
+                      <span className="font-semibold text-[#0f172a] dark:text-[#f8fafc]">
                         {item.memberCount.toLocaleString()}
                       </span>
                     </td>
-                    <td style={{ maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.description}>
+                    <td className="max-w-[260px] overflow-hidden text-ellipsis whitespace-nowrap" title={item.description}>
                       {item.description}
                     </td>
                     <td>
-                      <span style={{ color: '#64748b', fontSize: 13 }}>{item.createdAt}</span>
+                      <span className="text-[#64748b] dark:text-[#94a3b8] text-[13px]">{item.createdAt}</span>
                     </td>
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+                    <td className="text-right">
+                      <div className="inline-flex gap-1.5 items-center">
                         <button
                           type="button"
-                          className="button button-secondary"
-                          style={{ minHeight: 28, padding: '0 10px', fontSize: 13 }}
+                          className="button button-secondary min-h-7 py-0 px-2.5 text-[13px]"
+                          
                           onClick={() => setActiveListForMembers(item)}
                         >
                           <Users size={13} /> Members
                         </button>
                         <button
                           type="button"
-                          className="topbar-icon-button"
-                          style={{ width: 28, height: 28 }}
+                          className="topbar-icon-button w-7 h-7"
+                          
                           title="Copy list address"
                           onClick={() => handleCopy(item.address, item.id)}
                         >
@@ -429,8 +429,8 @@ export function MailingListsPage({ onAction }: Props) {
                         </button>
                         <button
                           type="button"
-                          className="topbar-icon-button"
-                          style={{ width: 28, height: 28, color: '#ef4444' }}
+                          className="topbar-icon-button w-7 h-7 text-[#ef4444]"
+                          
                           title="Delete mailing list"
                           onClick={() => handleDeleteList(item.id, item.address)}
                         >
@@ -458,7 +458,7 @@ export function MailingListsPage({ onAction }: Props) {
       {/* Create Mailing List Modal */}
       {isCreateOpen && (
         <div className="dialog-backdrop" onClick={() => setIsCreateOpen(false)}>
-          <div className="dialog-card" style={{ maxWidth: 540 }} onClick={(e) => e.stopPropagation()}>
+          <div className="dialog-card max-w-[540px]"  onClick={(e) => e.stopPropagation()}>
             <div className="dialog-head">
               <div>
                 <h2>Create new mailing list</h2>
@@ -469,23 +469,23 @@ export function MailingListsPage({ onAction }: Props) {
               </button>
             </div>
 
-            <form onSubmit={handleCreateList} className="builder-fields" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <form onSubmit={handleCreateList} className="builder-fields flex flex-col gap-3.5" >
               <label>
                 List email address *
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div className="flex items-center gap-1.5">
                   <input
                     type="text"
                     required
                     placeholder="e.g. dev-team or newsletter"
                     value={newAlias}
                     onChange={(e) => setNewAlias(e.target.value)}
-                    style={{ flex: 1 }}
+                    className="flex-1"
                   />
-                  <span style={{ fontWeight: 700, color: '#64748b' }}>@</span>
+                  <span className="font-bold text-[#64748b] dark:text-[#94a3b8]">@</span>
                   <select
                     value={newDomain}
                     onChange={(e) => setNewDomain(e.target.value)}
-                    style={{ width: 210 }}
+                    className="w-[210px]"
                   >
                     {availableDomains.map((d) => (
                       <option key={d}>{d}</option>
@@ -515,52 +515,52 @@ export function MailingListsPage({ onAction }: Props) {
                 />
               </label>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <span style={{ fontSize: 13, fontWeight: 650, color: '#475569' }}>Access policy (Who can post):</span>
-                <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 8, cursor: 'pointer' }}>
+              <div className="flex flex-col gap-2">
+                <span className="text-[13px] font-[650] text-[#475569] dark:text-[#cbd5e1]">Access policy (Who can post):</span>
+                <label className="flex flex-row items-start gap-2.5 py-2.5 px-3 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px] cursor-pointer">
                   <input
                     type="radio"
                     name="accessLevel"
                     checked={newAccessLevel === 'Read only'}
                     onChange={() => setNewAccessLevel('Read only')}
-                    style={{ marginTop: 3 }}
+                    className="mt-[3px]"
                   />
                   <div>
-                    <b style={{ color: '#1e293b', fontSize: 14 }}>Read Only (Recommended for newsletters)</b>
-                    <p style={{ margin: '2px 0 0', fontSize: 12.5, color: '#64748b' }}>Only authenticated API keys and workspace admins can send messages to this list.</p>
+                    <b className="text-[#1e293b] dark:text-[#f8fafc] text-[14px]">Read Only (Recommended for newsletters)</b>
+                    <p className="mt-0.5 mx-0 mb-0 text-[12.5px] text-[#64748b] dark:text-[#94a3b8]">Only authenticated API keys and workspace admins can send messages to this list.</p>
                   </div>
                 </label>
 
-                <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 8, cursor: 'pointer' }}>
+                <label className="flex flex-row items-start gap-2.5 py-2.5 px-3 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px] cursor-pointer">
                   <input
                     type="radio"
                     name="accessLevel"
                     checked={newAccessLevel === 'Members only'}
                     onChange={() => setNewAccessLevel('Members only')}
-                    style={{ marginTop: 3 }}
+                    className="mt-[3px]"
                   />
                   <div>
-                    <b style={{ color: '#1e293b', fontSize: 14 }}>Members Only (Discussion group)</b>
-                    <p style={{ margin: '2px 0 0', fontSize: 12.5, color: '#64748b' }}>Only confirmed members of this list can send messages to everyone.</p>
+                    <b className="text-[#1e293b] dark:text-[#f8fafc] text-[14px]">Members Only (Discussion group)</b>
+                    <p className="mt-0.5 mx-0 mb-0 text-[12.5px] text-[#64748b] dark:text-[#94a3b8]">Only confirmed members of this list can send messages to everyone.</p>
                   </div>
                 </label>
 
-                <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 8, cursor: 'pointer' }}>
+                <label className="flex flex-row items-start gap-2.5 py-2.5 px-3 border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px] cursor-pointer">
                   <input
                     type="radio"
                     name="accessLevel"
                     checked={newAccessLevel === 'Everyone'}
                     onChange={() => setNewAccessLevel('Everyone')}
-                    style={{ marginTop: 3 }}
+                    className="mt-[3px]"
                   />
                   <div>
-                    <b style={{ color: '#1e293b', fontSize: 14 }}>Everyone (Public list)</b>
-                    <p style={{ margin: '2px 0 0', fontSize: 12.5, color: '#64748b' }}>Anyone on the internet can send messages to this list.</p>
+                    <b className="text-[#1e293b] dark:text-[#f8fafc] text-[14px]">Everyone (Public list)</b>
+                    <p className="mt-0.5 mx-0 mb-0 text-[12.5px] text-[#64748b] dark:text-[#94a3b8]">Anyone on the internet can send messages to this list.</p>
                   </div>
                 </label>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 12 }}>
+              <div className="flex justify-end gap-2 mt-3">
                 <button type="button" className="button button-secondary" onClick={() => setIsCreateOpen(false)}>
                   Cancel
                 </button>
@@ -576,11 +576,11 @@ export function MailingListsPage({ onAction }: Props) {
       {/* Members Management Modal/Drawer */}
       {activeListForMembers && (
         <div className="dialog-backdrop" onClick={() => setActiveListForMembers(null)}>
-          <div className="dialog-card" style={{ maxWidth: 720 }} onClick={(e) => e.stopPropagation()}>
+          <div className="dialog-card max-w-[720px]"  onClick={(e) => e.stopPropagation()}>
             <div className="dialog-head">
               <div>
                 <h2>Members: {activeListForMembers.name}</h2>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13 }}>
+                <p className="font-mono text-[13px]">
                   {activeListForMembers.address} · {currentMembers.length} active members
                 </p>
               </div>
@@ -589,14 +589,14 @@ export function MailingListsPage({ onAction }: Props) {
               </button>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <span style={{ fontSize: 13, color: '#64748b' }}>
+            <div className="flex justify-between items-center mb-3.5">
+              <span className="text-[13px] text-[#64748b] dark:text-[#94a3b8]">
                 Recipients subscribed to receive dispatches from this list.
               </span>
               <button
                 type="button"
-                className="button button-primary"
-                style={{ minHeight: 32 }}
+                className="button button-primary min-h-8"
+                
                 onClick={() => setIsAddMemberOpen(true)}
               >
                 <Plus size={14} /> Add member
@@ -604,7 +604,7 @@ export function MailingListsPage({ onAction }: Props) {
             </div>
 
             {/* Members table */}
-            <div style={{ maxHeight: 360, overflowY: 'auto', border: '1px solid #e2e8f0', borderRadius: 8 }}>
+            <div className="max-h-[360px] overflow-y-auto border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[8px]">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -612,13 +612,13 @@ export function MailingListsPage({ onAction }: Props) {
                     <th>Name</th>
                     <th>Status</th>
                     <th>Added</th>
-                    <th style={{ textAlign: 'right' }}>Remove</th>
+                    <th className="text-right">Remove</th>
                   </tr>
                 </thead>
                 <tbody>
                   {currentMembers.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="table-empty-state" style={{ height: 100 }}>
+                      <td colSpan={5} className="table-empty-state h-[100px]" >
                         No members in this list yet. Click &quot;Add member&quot; to subscribe someone.
                       </td>
                     </tr>
@@ -626,20 +626,20 @@ export function MailingListsPage({ onAction }: Props) {
                     currentMembers.map((m) => (
                       <tr key={m.id}>
                         <td>
-                          <b style={{ fontFamily: 'var(--font-mono)', fontSize: 13.5 }}>{m.address}</b>
+                          <b className="font-mono text-[13.5px]">{m.address}</b>
                         </td>
                         <td>{m.name}</td>
                         <td>
                           <StatusBadge status={m.subscribed ? 'Active' : 'Unsubscribed'} />
                         </td>
                         <td>
-                          <small style={{ color: '#64748b' }}>{m.createdAt}</small>
+                          <small className="text-[#64748b] dark:text-[#94a3b8]">{m.createdAt}</small>
                         </td>
-                        <td style={{ textAlign: 'right' }}>
+                        <td className="text-right">
                           <button
                             type="button"
-                            className="topbar-icon-button"
-                            style={{ width: 26, height: 26, color: '#ef4444' }}
+                            className="topbar-icon-button w-[26px] h-[26px] text-[#ef4444]"
+                            
                             title="Remove member"
                             onClick={() => handleDeleteMember(m.id, m.address)}
                           >
@@ -653,7 +653,7 @@ export function MailingListsPage({ onAction }: Props) {
               </table>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
+            <div className="flex justify-end mt-4">
               <button type="button" className="button button-secondary" onClick={() => setActiveListForMembers(null)}>
                 Close
               </button>
@@ -664,8 +664,8 @@ export function MailingListsPage({ onAction }: Props) {
 
       {/* Add Single Member Modal */}
       {isAddMemberOpen && (
-        <div className="dialog-backdrop" onClick={() => setIsAddMemberOpen(false)} style={{ zIndex: 60 }}>
-          <div className="dialog-card" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+        <div className="dialog-backdrop z-[60]" onClick={() => setIsAddMemberOpen(false)} >
+          <div className="dialog-card max-w-[460px]"  onClick={(e) => e.stopPropagation()}>
             <div className="dialog-head">
               <div>
                 <h2>Add list member</h2>
@@ -676,7 +676,7 @@ export function MailingListsPage({ onAction }: Props) {
               </button>
             </div>
 
-            <form onSubmit={handleAddMember} className="builder-fields" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <form onSubmit={handleAddMember} className="builder-fields flex flex-col gap-3" >
               <label>
                 Member email address *
                 <input
@@ -698,16 +698,16 @@ export function MailingListsPage({ onAction }: Props) {
                 />
               </label>
 
-              <label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+              <label className="flex flex-row items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={memberSubscribed}
                   onChange={(e) => setMemberSubscribed(e.target.checked)}
                 />
-                <span style={{ fontSize: 13.5, color: '#334155' }}>Subscribed (Receive incoming messages)</span>
+                <span className="text-[13.5px] text-[#334155] dark:text-[#cbd5e1]">Subscribed (Receive incoming messages)</span>
               </label>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 10 }}>
+              <div className="flex justify-end gap-2 mt-2.5">
                 <button type="button" className="button button-secondary" onClick={() => setIsAddMemberOpen(false)}>
                   Cancel
                 </button>

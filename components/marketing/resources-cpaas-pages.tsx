@@ -23,7 +23,7 @@ import {
   Sparkles,
   Zap,
 } from '@/components/solar-icons'
-import { HeroOrbital3DScene, SectionAccent3DScene } from '@/components/marketing/three-scenes'
+import { HeroOrbital3DScene, SectionAccent3DScene } from '@/components/marketing/lazy-3d'
 import { CpaasCodeExplorer, CpaasWorkflowDocs } from '@/components/marketing/cpaas-code-docs'
 
 gsap.registerPlugin(ScrollTrigger)

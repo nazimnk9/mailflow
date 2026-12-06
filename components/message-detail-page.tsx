@@ -96,7 +96,7 @@ export function MessageDetailPage({
             <p>{formatApiErrorMessage(error, `Message ID "${mailId}" could not be found or fetched from server.`)}</p>
           </div>
         </div>
-        <Link href="/app/logs" className="button button-secondary" style={{ marginTop: '16px' }}>
+        <Link href="/app/logs" className="button button-secondary mt-4" >
           <ArrowLeft size={14} /> Back to Email Logs
         </Link>
       </div>
@@ -117,30 +117,30 @@ export function MessageDetailPage({
   return (
     <>
       <div className="page-heading-row">
-        <div style={{ minWidth: 0, flex: 1 }}>
+        <div className="min-w-0 flex-1">
           <div className="page-eyebrow">
             <Link href="/app/logs">EMAIL LOGS</Link> <span>/</span> MESSAGE DETAIL
           </div>
-          <h1 style={{ wordBreak: 'break-word' }}>{mail.subject || '(No subject)'}</h1>
+          <h1 className="break-words">{mail.subject || '(No subject)'}</h1>
           <p>Delivery events, remote MTA response, and message metadata.</p>
         </div>
         <div
-          className="page-heading-actions"
-          style={{ flexShrink: 0, flexWrap: 'nowrap', whiteSpace: 'nowrap' }}
+          className="page-heading-actions shrink-0 flex-nowrap whitespace-nowrap"
+          
         >
           <button
             type="button"
-            className="button button-secondary"
-            style={{ whiteSpace: 'nowrap' }}
+            className="button button-secondary whitespace-nowrap"
+            
             onClick={copyId}
           >
             {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
             <span>{copied ? 'Copied ID' : 'Copy Message ID'}</span>
           </button>
           <Link
-            className="button button-secondary"
+            className="button button-secondary whitespace-nowrap"
             href="/app/logs"
-            style={{ whiteSpace: 'nowrap' }}
+            
           >
             <ArrowLeft size={14} /> Back to logs
           </Link>
@@ -226,8 +226,8 @@ export function MessageDetailPage({
           {/* Attachments preview list */}
           {attachments.length > 0 && (
             <div className="message-attachments-box">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <small style={{ fontWeight: 700, letterSpacing: '0.08em', color: '#64748b' }}>
+              <div className="flex items-center justify-between mb-2.5">
+                <small className="font-bold tracking-[0.08em] text-[#64748b] dark:text-[#94a3b8]">
                   ATTACHMENTS ({attachments.length})
                 </small>
                 <button
@@ -279,13 +279,13 @@ export function MessageDetailPage({
                         <div className="msg-attachment-meta">
                           <span>{formatBytes(att.size)}</span>
                           <span>•</span>
-                          <span style={{ textTransform: 'uppercase', fontSize: '10.5px', fontWeight: 600 }}>
+                          <span className="uppercase text-[10.5px] font-semibold">
                             {cat}
                           </span>
                         </div>
                       </div>
 
-                      <div className="msg-attachment-actions" style={{ display: 'flex', gap: '4px' }}>
+                      <div className="msg-attachment-actions flex gap-1" >
                         <button
                           type="button"
                           className="msg-attachment-action-btn"

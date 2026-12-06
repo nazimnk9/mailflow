@@ -90,6 +90,11 @@ const HIGHLIGHT_SWATCHES = [
   { name: 'Soft Pink', color: '#fce7f3' },
 ]
 
+function isFullEmailHtml(html: string): boolean {
+  if (!html) return false
+  return /<!doctype|<html|<head|<body|<table\b|<style\b/i.test(html)
+}
+
 export function EmailEditor({
   onAction = () => {},
   initialHtml,
@@ -223,6 +228,34 @@ export function EmailEditor({
   // Tiptap visual editor & HTML textarea ref
   const htmlTextareaRef = useRef<HTMLTextAreaElement>(null)
   const isSyncingFromEditorRef = useRef(false)
+  const visualIframeRef = useRef<HTMLIFrameElement>(null)
+  const isSyncingFromIframeRef = useRef(false)
+  const htmlContentRef = useRef(htmlContent)
+  htmlContentRef.current = htmlContent
+  const useRichFrame = isFullEmailHtml(htmlContent)
+
+  const syncIframeToHtml = () => {
+    const doc = visualIframeRef.current?.contentDocument
+    if (!doc || !doc.documentElement) return
+    const clone = doc.documentElement.cloneNode(true) as HTMLElement
+    clone.querySelectorAll('[data-nm-editor-cursor]').forEach((el) => el.remove())
+    const nextHtml = `<!DOCTYPE html>\n${clone.outerHTML}`
+    isSyncingFromIframeRef.current = true
+    setHtmlContent(nextHtml)
+    if (visualIframeRef.current) {
+      const h = Math.max(560, doc.documentElement.scrollHeight + 24)
+      visualIframeRef.current.style.height = `${h}px`
+    }
+  }
+
+  const execRichFrameCommand = (command: string, value?: string) => {
+    const iframe = visualIframeRef.current
+    const doc = iframe?.contentDocument
+    if (!doc) return
+    doc.body?.focus()
+    doc.execCommand(command, false, value)
+    syncIframeToHtml()
+  }
 
   const tiptapEditor = useEditor({
     immediatelyRender: false,
@@ -254,7 +287,7 @@ export function EmailEditor({
         placeholder: 'Click here and start typing your email content, or pick a template above...',
       }),
     ],
-    content: htmlContent || '',
+    content: isFullEmailHtml(htmlContent) ? '' : htmlContent || '',
     editorProps: {
       attributes: {
         class: 'tiptap-prose-canvas',
@@ -262,14 +295,15 @@ export function EmailEditor({
       },
     },
     onUpdate: ({ editor }) => {
+      if (isFullEmailHtml(htmlContentRef.current)) return
       isSyncingFromEditorRef.current = true
       setHtmlContent(editor.getHTML())
     },
   })
 
-  // Keep Tiptap editor in sync when switching back to visual mode or when html changes externally
+  // Keep Tiptap editor in sync when switching back to visual mode or when html changes externally (plain rich text only)
   useEffect(() => {
-    if (!tiptapEditor || editorMode !== 'visual') return
+    if (!tiptapEditor || editorMode !== 'visual' || useRichFrame) return
     if (isSyncingFromEditorRef.current) {
       isSyncingFromEditorRef.current = false
       return
@@ -278,7 +312,99 @@ export function EmailEditor({
     if (currentEditorHtml !== htmlContent) {
       tiptapEditor.commands.setContent(htmlContent || '', { emitUpdate: false })
     }
-  }, [tiptapEditor, editorMode, htmlContent])
+  }, [tiptapEditor, editorMode, htmlContent, useRichFrame])
+
+  // Render & sync full-design HTML templates inside an editable iframe so layout, tables, and inline CSS are never stripped
+  useEffect(() => {
+    if (editorMode !== 'visual' || !useRichFrame) return
+    if (isSyncingFromIframeRef.current) {
+      isSyncingFromIframeRef.current = false
+      return
+    }
+    const iframe = visualIframeRef.current
+    const doc = iframe?.contentDocument
+    if (!iframe || !doc) return
+
+    doc.open()
+    doc.write(htmlContent)
+    doc.close()
+
+    if (doc.head) {
+      const cursorStyle = doc.createElement('style')
+      cursorStyle.setAttribute('data-nm-editor-cursor', 'true')
+      cursorStyle.textContent = `
+        html, body, body * {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8 4h8M8 20h8M12 4v16' fill='none' stroke='%23ffffff' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M8 4h8M8 20h8M12 4v16' fill='none' stroke='%23000000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text !important;
+        }
+        a, button {
+          cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L19.5 11.5L12.2 13.4L9.2 20.5L4 2.5Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer !important;
+        }
+      `
+      doc.head.appendChild(cursorStyle)
+    }
+
+    const updateCaretForTarget = (target: EventTarget | null) => {
+      if (!doc.body) return
+      let el: HTMLElement | null = target instanceof HTMLElement ? target : (doc.getSelection()?.anchorNode?.parentElement ?? doc.body)
+      let isDarkBg = false
+      while (el) {
+        const win = doc.defaultView
+        if (win) {
+          const style = win.getComputedStyle(el)
+          const bg = style.backgroundColor
+          const bgImg = style.backgroundImage
+          if (bgImg && bgImg !== 'none' && bgImg.includes('gradient')) {
+            // Check text color fallback on gradient banners (light text => dark banner)
+            const tc = style.color.match(/\d+/g)?.map(Number)
+            if (tc && tc.length >= 3 && (tc[0] * 0.299 + tc[1] * 0.587 + tc[2] * 0.114) > 160) {
+              isDarkBg = true
+              break
+            }
+          }
+          const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/)
+          if (m) {
+            const alpha = m[4] !== undefined ? Number(m[4]) : 1
+            if (alpha > 0.2) {
+              const lum = Number(m[1]) * 0.299 + Number(m[2]) * 0.587 + Number(m[3]) * 0.114
+              isDarkBg = lum < 140
+              break
+            }
+          }
+        }
+        el = el.parentElement
+      }
+      doc.body.style.caretColor = isDarkBg ? '#ffffff' : '#000000'
+    }
+
+    const handlePointerOrKey = (e: Event) => {
+      updateCaretForTarget(e.target)
+    }
+
+    if (doc.body) {
+      doc.body.contentEditable = 'true'
+      doc.body.style.outline = 'none'
+      doc.body.style.caretColor = '#000000'
+      doc.body.addEventListener('input', syncIframeToHtml)
+      doc.body.addEventListener('mousedown', handlePointerOrKey)
+      doc.body.addEventListener('keyup', handlePointerOrKey)
+    }
+
+    const resize = () => {
+      if (iframe && doc.documentElement) {
+        const h = Math.max(560, doc.documentElement.scrollHeight + 24)
+        iframe.style.height = `${h}px`
+      }
+    }
+    resize()
+    const timer = window.setTimeout(resize, 120)
+
+    return () => {
+      window.clearTimeout(timer)
+      doc.body?.removeEventListener('input', syncIframeToHtml)
+      doc.body?.removeEventListener('mousedown', handlePointerOrKey)
+      doc.body?.removeEventListener('keyup', handlePointerOrKey)
+    }
+  }, [editorMode, useRichFrame, htmlContent])
 
   // Insert HTML into Tiptap visual editor or HTML textarea
   const insertHtmlAtCursor = (htmlSnippet: string) => {
@@ -298,6 +424,10 @@ export function EmailEditor({
       } else {
         setHtmlContent((prev) => prev + '\n' + htmlSnippet)
       }
+      return
+    }
+    if (useRichFrame) {
+      execRichFrameCommand('insertHTML', htmlSnippet)
       return
     }
     tiptapEditor?.chain().focus().insertContent(htmlSnippet).run()
@@ -351,7 +481,10 @@ export function EmailEditor({
     const radius = Number(imageBorderRadius) || 0
 
     if (editorMode === 'visual') {
-      if (link) {
+      if (useRichFrame) {
+        const htmlSnippet = `<div style="text-align:${imageAlign};margin:16px 0;">${link ? `<a href="${link}" target="_blank" style="text-decoration:none;display:inline-block;">` : ''}<img src="${imageUrl}" alt="${alt}" style="max-width:100%;width:${widthStyle};height:auto;border-radius:${radius}px;display:inline-block;border:0;" />${link ? '</a>' : ''}</div>`
+        insertHtmlAtCursor(htmlSnippet)
+      } else if (link) {
         insertHtmlAtCursor(
           `<p style="text-align:${imageAlign};"><a href="${link}" target="_blank" style="text-decoration:none;display:inline-block;"><img src="${imageUrl}" alt="${alt}" /></a></p>`
         )
@@ -391,7 +524,14 @@ export function EmailEditor({
     if (file && file.type.startsWith('image/')) {
       handleUploadImageFile(file).then((url) => {
         if (url) {
-          tiptapEditor?.chain().focus().setImage({ src: url, alt: 'Dropped Image' }).run()
+          if (useRichFrame) {
+            execRichFrameCommand(
+              'insertHTML',
+              `<img src="${url}" alt="Dropped Image" style="max-width:100%;height:auto;border-radius:8px;display:inline-block;border:0;" />`
+            )
+          } else {
+            tiptapEditor?.chain().focus().setImage({ src: url, alt: 'Dropped Image' }).run()
+          }
         }
       })
     }
@@ -422,7 +562,11 @@ export function EmailEditor({
       const linkHtml = `<a href="${linkUrl}" style="color:#1374f8;text-decoration:underline;" target="_blank">${linkText}</a>`
       insertHtmlAtCursor(linkHtml)
     } else if (editorMode === 'visual') {
-      tiptapEditor?.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run()
+      if (useRichFrame) {
+        execRichFrameCommand('createLink', linkUrl)
+      } else {
+        tiptapEditor?.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run()
+      }
     } else {
       insertHtmlAtCursor(`<a href="${linkUrl}" target="_blank">${linkUrl}</a>`)
     }
@@ -434,7 +578,7 @@ export function EmailEditor({
 
   // Insert Divider
   const handleInsertDivider = () => {
-    if (editorMode === 'visual') {
+    if (editorMode === 'visual' && !useRichFrame) {
       tiptapEditor?.chain().focus().setHorizontalRule().run()
     } else {
       insertHtmlAtCursor('<hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0;" />')
@@ -680,6 +824,10 @@ export function EmailEditor({
               }
               onChange={(e) => {
                 const val = e.target.value
+                if (useRichFrame) {
+                  execRichFrameCommand('formatBlock', val === 'p' ? 'P' : val.toUpperCase())
+                  return
+                }
                 if (val === 'p') tiptapEditor?.chain().focus().setParagraph().run()
                 else if (val === 'h1') tiptapEditor?.chain().focus().toggleHeading({ level: 1 }).run()
                 else if (val === 'h2') tiptapEditor?.chain().focus().toggleHeading({ level: 2 }).run()
@@ -703,7 +851,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('bold') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleBold().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('bold') : tiptapEditor?.chain().focus().toggleBold().run())}
               title="Bold (Ctrl+B)"
               aria-label="Bold"
             >
@@ -712,7 +860,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('italic') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleItalic().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('italic') : tiptapEditor?.chain().focus().toggleItalic().run())}
               title="Italic (Ctrl+I)"
               aria-label="Italic"
             >
@@ -721,7 +869,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('underline') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleUnderline().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('underline') : tiptapEditor?.chain().focus().toggleUnderline().run())}
               title="Underline (Ctrl+U)"
               aria-label="Underline"
             >
@@ -730,7 +878,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('strike') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleStrike().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('strikeThrough') : tiptapEditor?.chain().focus().toggleStrike().run())}
               title="Strikethrough"
               aria-label="Strikethrough"
             >
@@ -768,7 +916,8 @@ export function EmailEditor({
                       title={swatch.name}
                       onClick={() => {
                         setCustomTextColor(swatch.color)
-                        tiptapEditor?.chain().focus().setColor(swatch.color).run()
+                        if (useRichFrame) execRichFrameCommand('foreColor', swatch.color)
+                        else tiptapEditor?.chain().focus().setColor(swatch.color).run()
                         setTextColorOpen(false)
                       }}
                     />
@@ -780,7 +929,8 @@ export function EmailEditor({
                     value={customTextColor}
                     onChange={(e) => {
                       setCustomTextColor(e.target.value)
-                      tiptapEditor?.chain().focus().setColor(e.target.value).run()
+                      if (useRichFrame) execRichFrameCommand('foreColor', e.target.value)
+                      else tiptapEditor?.chain().focus().setColor(e.target.value).run()
                     }}
                   />
                   <span>Custom Hex</span>
@@ -814,7 +964,9 @@ export function EmailEditor({
                       title={swatch.name}
                       onClick={() => {
                         setCustomBgColor(swatch.color)
-                        if (swatch.color === 'transparent') {
+                        if (useRichFrame) {
+                          execRichFrameCommand('hiliteColor', swatch.color === 'transparent' ? 'transparent' : swatch.color)
+                        } else if (swatch.color === 'transparent') {
                           tiptapEditor?.chain().focus().unsetHighlight().run()
                         } else {
                           tiptapEditor?.chain().focus().toggleHighlight({ color: swatch.color }).run()
@@ -830,7 +982,8 @@ export function EmailEditor({
                     value={customBgColor === 'transparent' ? '#ffffff' : customBgColor}
                     onChange={(e) => {
                       setCustomBgColor(e.target.value)
-                      tiptapEditor?.chain().focus().toggleHighlight({ color: e.target.value }).run()
+                      if (useRichFrame) execRichFrameCommand('hiliteColor', e.target.value)
+                      else tiptapEditor?.chain().focus().toggleHighlight({ color: e.target.value }).run()
                     }}
                   />
                   <span>Custom Highlight</span>
@@ -846,7 +999,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'left' }) ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().setTextAlign('left').run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('justifyLeft') : tiptapEditor?.chain().focus().setTextAlign('left').run())}
               title="Align Left"
               aria-label="Align Left"
             >
@@ -855,7 +1008,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'center' }) ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().setTextAlign('center').run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('justifyCenter') : tiptapEditor?.chain().focus().setTextAlign('center').run())}
               title="Align Center"
               aria-label="Align Center"
             >
@@ -864,7 +1017,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'right' }) ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().setTextAlign('right').run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('justifyRight') : tiptapEditor?.chain().focus().setTextAlign('right').run())}
               title="Align Right"
               aria-label="Align Right"
             >
@@ -873,7 +1026,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive({ textAlign: 'justify' }) ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().setTextAlign('justify').run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('justifyFull') : tiptapEditor?.chain().focus().setTextAlign('justify').run())}
               title="Justify"
               aria-label="Justify"
             >
@@ -888,7 +1041,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('bulletList') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleBulletList().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('insertUnorderedList') : tiptapEditor?.chain().focus().toggleBulletList().run())}
               title="Bullet List"
               aria-label="Bullet List"
             >
@@ -897,7 +1050,7 @@ export function EmailEditor({
             <button
               type="button"
               className={`toolbar-btn ${tiptapEditor?.isActive('orderedList') ? 'active' : ''}`}
-              onClick={() => tiptapEditor?.chain().focus().toggleOrderedList().run()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('insertOrderedList') : tiptapEditor?.chain().focus().toggleOrderedList().run())}
               title="Numbered List"
               aria-label="Numbered List"
             >
@@ -992,8 +1145,8 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              disabled={!tiptapEditor?.can().undo()}
-              onClick={() => tiptapEditor?.chain().focus().undo().run()}
+              disabled={!useRichFrame && !tiptapEditor?.can().undo()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('undo') : tiptapEditor?.chain().focus().undo().run())}
               title="Undo (Ctrl+Z)"
               aria-label="Undo"
             >
@@ -1002,8 +1155,8 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              disabled={!tiptapEditor?.can().redo()}
-              onClick={() => tiptapEditor?.chain().focus().redo().run()}
+              disabled={!useRichFrame && !tiptapEditor?.can().redo()}
+              onClick={() => (useRichFrame ? execRichFrameCommand('redo') : tiptapEditor?.chain().focus().redo().run())}
               title="Redo (Ctrl+Y)"
               aria-label="Redo"
             >
@@ -1012,7 +1165,11 @@ export function EmailEditor({
             <button
               type="button"
               className="toolbar-btn"
-              onClick={() => tiptapEditor?.chain().focus().unsetAllMarks().clearNodes().run()}
+              onClick={() =>
+                useRichFrame
+                  ? execRichFrameCommand('removeFormat')
+                  : tiptapEditor?.chain().focus().unsetAllMarks().clearNodes().run()
+              }
               title="Clear Formatting"
               aria-label="Clear Formatting"
             >
@@ -1107,7 +1264,15 @@ export function EmailEditor({
               onDrop={handleCanvasDrop}
             >
               <div className={`visual-editable-canvas ${canvasDragOver ? 'canvas-drag-active' : ''}`}>
-                <EditorContent editor={tiptapEditor} />
+                {useRichFrame ? (
+                  <iframe
+                    ref={visualIframeRef}
+                    title="Visual Email Template Editor"
+                    className="w-full min-h-[560px] border-0 bg-transparent block"
+                  />
+                ) : (
+                  <EditorContent editor={tiptapEditor} />
+                )}
               </div>
             </div>
           )}
@@ -1474,15 +1639,7 @@ export function EmailEditor({
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg text-center mt-2">
                 <span className="text-xs text-slate-500 block mb-2 font-medium">Button Preview</span>
                 <span
-                  style={{
-                    display: 'inline-block',
-                    padding: '10px 24px',
-                    backgroundColor: ctaBgColor,
-                    color: ctaTextColor,
-                    borderRadius: '6px',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                  }}
+                  className="inline-block py-2.5 px-6 rounded-[6px] font-semibold text-[13px]" style={{ backgroundColor: ctaBgColor, color: ctaTextColor }}
                 >
                   {ctaText || 'Button Text'} &rarr;
                 </span>
@@ -1619,9 +1776,9 @@ export function EmailEditor({
       {imageModalOpen && (
         <div className="dialog-backdrop" onClick={() => setImageModalOpen(false)}>
           <div
-            className="action-dialog action-dialog-lg"
+            className="action-dialog action-dialog-lg max-w-[540px]"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '540px' }}
+            
           >
             <button
               type="button"
@@ -1715,7 +1872,7 @@ export function EmailEditor({
                   ref={editorImageFileInputRef}
                   onChange={handleImageFileChange}
                   accept="image/png,image/jpeg,image/webp,image/gif"
-                  style={{ display: 'none' }}
+                  className="hidden"
                 />
 
                 {/* Direct Image URL fallback */}
@@ -1816,14 +1973,7 @@ export function EmailEditor({
                     <img
                       src={imageUrl}
                       alt="Preview"
-                      style={{
-                        maxWidth: '100%',
-                        width: imageWidth === '100%' ? '100%' : imageWidth,
-                        maxHeight: '130px',
-                        objectFit: 'cover',
-                        borderRadius: `${imageBorderRadius}px`,
-                        display: 'inline-block',
-                      }}
+                      className="max-w-full max-h-[130px] object-cover inline-block" style={{ width: imageWidth === '100%' ? '100%' : imageWidth, borderRadius: `${imageBorderRadius}px` }}
                     />
                   </div>
                 </div>

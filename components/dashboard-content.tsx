@@ -187,7 +187,7 @@ export function DashboardContent(props: Props) {
 
   return <>
     <div className="page-heading-row"><div><div className="page-eyebrow">NANOMAILER WORKSPACE <span>/</span> {route.startsWith('contacts') ? 'CONTACTS & CRM' : title[0].toUpperCase()}</div><h1>{route.startsWith('contacts') ? 'Contacts & CRM' : title[0]}</h1><p>{title[1]}</p></div><div className="page-heading-actions">{allRows.length > 0 && <DataExportMenu rows={filteredRows.map((row) => ({ Name: row.name, Detail: row.detail, Status: row.status, Metric: row.metric, Date: row.date, Type: row.kind }))} fileName={title[0]} onAction={onAction} />}<button className="button button-primary" onClick={onPrimaryAction}><Plus size={15} />{primaryAction}</button></div></div>
-    {(route.startsWith('contacts') || route.startsWith('campaigns') || route.startsWith('logs') || route.startsWith('transactional') || route.startsWith('api-keys') || route.startsWith('suppressions') || route.startsWith('analytics') || route.startsWith('billing') || route.startsWith('support')) && <div className="section-tabs" style={{ marginBottom: '22px' }}>{getTabs(route).map(([label, href]) => <Link className={(route === href || (href === route.split('/')[0] && !route.includes('/')) ? 'active' : '')} href={`/app/${href}`} key={href}>{label}</Link>)}</div>}
+    {(route.startsWith('contacts') || route.startsWith('campaigns') || route.startsWith('logs') || route.startsWith('transactional') || route.startsWith('api-keys') || route.startsWith('suppressions') || route.startsWith('analytics') || route.startsWith('billing') || route.startsWith('support')) && <div className="section-tabs mb-[22px]" >{getTabs(route).map(([label, href]) => <Link className={(route === href || (href === route.split('/')[0] && !route.includes('/')) ? 'active' : '')} href={`/app/${href}`} key={href}>{label}</Link>)}</div>}
     {route.startsWith('domains') && route !== 'domains' ? <DomainPage route={route} onAction={onAction} onOpenAction={onOpenAction} copiedRecord={copiedRecord} copyText={copyText} /> : <section className="data-panel"><div className="data-panel-top"><div><h2>{route.includes('contact') ? route.includes('segment') ? 'Audience segments' : route.includes('list') ? 'Your lists' : route.includes('form') ? 'Signup forms' : route.includes('attribute') ? 'Contact attributes' : route.includes('unsubscribed') ? 'Unsubscribed contacts' : route.includes('blocklisted') ? 'Blocklisted contacts' : 'All contacts' : route.includes('campaign') ? 'Recent campaigns' : route.includes('domain') ? 'Sending domains' : route.includes('key') || route.includes('api') ? 'API credentials' : route.includes('suppress') ? 'Suppression list' : route.includes('automation') ? 'Active automations' : route.includes('support') ? 'Help articles' : route.includes('billing') ? 'Billing history' : route.includes('integration') ? 'Available integrations' : 'Recent email activity'}</h2><p>{filteredRows.length.toLocaleString()} {filteredRows.length === 1 ? 'item' : 'items'} in the selected view</p></div></div><div className="table-filter-bar"><label className="table-search-control"><Search size={15} aria-hidden="true" /><input aria-label="Search all table data" placeholder="Search all table data…" value={search} onChange={(event) => setSearch(event.target.value)} />{search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')}>×</button>}</label><div className="table-filter-controls"><label className="table-filter-control"><span>Status</span><select aria-label="Filter by status" value={selectedStatus} onChange={(event) => setSelectedStatus(event.target.value)}><option>All statuses</option>{Array.from(new Set(allRows.map((row) => row.status))).map((status) => <option key={status}>{status}</option>)}</select></label><label className="table-filter-control"><span>Type</span><select aria-label="Filter by type" value={selectedKind} onChange={(event) => setSelectedKind(event.target.value)}><option>All types</option>{Array.from(new Set(allRows.map((row) => row.kind))).map((kind) => <option key={kind}>{kind}</option>)}</select></label><label className="table-filter-control table-date-control"><span>Start date</span><input aria-label="Start date" type="date" value={startDate} max={endDate || undefined} onChange={(event) => setStartDate(event.target.value)} /></label><label className="table-filter-control table-date-control"><span>End date</span><input aria-label="End date" type="date" value={endDate} min={startDate || undefined} aria-invalid={dateRangeError} onChange={(event) => setEndDate(event.target.value)} /></label><button className="table-reset-button" type="button" disabled={!search && selectedStatus === 'All statuses' && selectedKind === 'All types' && !startDate && !endDate} onClick={() => { setSearch(''); setSelectedStatus('All statuses'); setSelectedKind('All types'); setStartDate(''); setEndDate('') }}>Reset</button></div>{dateRangeError && <p className="table-filter-error" role="alert">Start date must be on or before the end date.</p>}</div>
       <div className="desktop-table-wrap">
         <table className="data-table">
@@ -422,29 +422,29 @@ function Overview({ onAction, onOpenAction }: Props & { selectedRange: string; s
   return <>
     <div className="page-heading-row overview-heading"><div><div className="page-eyebrow">{todayLabel} <span>/</span> NANOMAILER</div><h1>{greetingName ? `${greeting}, ${greetingName}` : greeting} <span className="wave-mark">✦</span></h1><p>Your email program is looking healthy. Here’s the latest across your workspace.</p></div><div className="page-heading-actions"><button className="button button-primary" onClick={() => { window.location.href = '/app/campaigns/create' }}><Plus size={15} /> Create campaign</button></div></div>
     <AnalyticsPage embedded onAction={onAction} />
-    <section className="overview-lower-grid" style={{ marginTop: '20px' }}><article className="dashboard-panel recent-panel"><div className="panel-heading"><div><h2>Recent campaigns</h2><p>How your latest sends are performing</p></div><Link href="/app/campaigns">All campaigns {liveCampaigns.length > 0 ? `(${liveCampaigns.length})` : ''} <ArrowRight size={13} /></Link></div>
+    <section className="overview-lower-grid mt-5" ><article className="dashboard-panel recent-panel"><div className="panel-heading"><div><h2>Recent campaigns</h2><p>How your latest sends are performing</p></div><Link href="/app/campaigns">All campaigns {liveCampaigns.length > 0 ? `(${liveCampaigns.length})` : ''} <ArrowRight size={13} /></Link></div>
       {isLoadingCampaigns ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '14px' }}>
+        <div className="flex flex-col gap-2.5 mt-3.5">
           {[1, 2, 3].map((n) => (
-            <div key={n} style={{ display: 'grid', gridTemplateColumns: '30px minmax(0, 1fr) auto 20px', alignItems: 'center', gap: '9px', padding: '10px 4px', borderBottom: n < 3 ? '1px solid #f0f2f5' : 'none' }}>
-              <div style={{ width: 28, height: 28, borderRadius: 8, background: '#f1f5f9' }} />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
-                <div style={{ width: '55%', height: 14, borderRadius: 4, background: '#f1f5f9' }} />
-                <div style={{ width: '35%', height: 11, borderRadius: 4, background: '#f8fafc' }} />
+            <div key={n} className={`grid grid-cols-[30px_minmax(0,_1fr)_auto_20px] items-center gap-[9px] py-2.5 px-1 ${(n < 3) ? "border-b border-b-[#f0f2f5] dark:border-b-[#475569]" : "border-b-0"}`} >
+              <div className="w-7 h-7 rounded-[8px] bg-[#f1f5f9] dark:bg-[#0f172a]" />
+              <div className="flex flex-col gap-1.5 min-w-0">
+                <div className="w-[55%] h-3.5 rounded-[4px] bg-[#f1f5f9] dark:bg-[#0f172a]" />
+                <div className="w-[35%] h-[11px] rounded-[4px] bg-[#f8fafc] dark:bg-[#0f172a]" />
               </div>
-              <div style={{ width: 52, height: 20, borderRadius: 999, background: '#f1f5f9' }} />
-              <div style={{ width: 14, height: 14, borderRadius: 4, background: '#f1f5f9' }} />
+              <div className="w-[52px] h-5 rounded-[999px] bg-[#f1f5f9] dark:bg-[#0f172a]" />
+              <div className="w-3.5 h-3.5 rounded-[4px] bg-[#f1f5f9] dark:bg-[#0f172a]" />
             </div>
           ))}
         </div>
       ) : liveCampaigns.length === 0 ? (
-        <div style={{ padding: '24px 16px', textAlign: 'center', background: '#f8fafc', borderRadius: '10px', marginTop: '12px', border: '1px dashed #e2e8f0' }}>
-          <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#eef5ff', color: '#176ef5', display: 'grid', placeItems: 'center', margin: '0 auto 10px' }}>
+        <div className="py-6 px-4 text-center bg-[#f8fafc] dark:bg-[#0f172a] rounded-[10px] mt-3 border border-dashed border-[#e2e8f0] dark:border-[#475569]">
+          <div className="w-9 h-9 rounded-full bg-[#eef5ff] dark:bg-[rgba(59,130,246,0.15)] text-[#176ef5] grid place-items-center mt-0 mx-auto mb-2.5">
             <Mail size={18} />
           </div>
-          <p style={{ margin: '0 0 4px', fontSize: '14px', fontWeight: 650, color: '#334155' }}>No campaigns yet</p>
-          <p style={{ margin: '0 0 14px', fontSize: '13px', color: '#64748b' }}>Create your first email campaign to reach and engage your audience.</p>
-          <Link href="/app/campaigns/create" className="button button-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', padding: '6px 14px' }}>
+          <p className="mt-0 mx-0 mb-1 text-[14px] font-[650] text-[#334155] dark:text-[#cbd5e1]">No campaigns yet</p>
+          <p className="mt-0 mx-0 mb-3.5 text-[13px] text-[#64748b] dark:text-[#94a3b8]">Create your first email campaign to reach and engage your audience.</p>
+          <Link href="/app/campaigns/create" className="button button-primary inline-flex items-center gap-1.5 text-[13px] py-1.5 px-3.5" >
             <Plus size={14} /> Create campaign
           </Link>
         </div>
@@ -490,10 +490,10 @@ function Overview({ onAction, onOpenAction }: Props & { selectedRange: string; s
                   {isSending ? <Send size={15} /> : isDraft ? <Pencil size={15} /> : <Mail size={16} />}
                 </span>
                 <span>
-                  <b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <b className="overflow-hidden text-ellipsis whitespace-nowrap">
                     {campaign.name || 'Untitled campaign'}
                   </b>
-                  <small style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <small className="overflow-hidden text-ellipsis whitespace-nowrap">
                     {subtitle}
                   </small>
                 </span>
@@ -579,7 +579,7 @@ function DeveloperPage({ route, codeTab, setCodeTab, onAction, copyText }: { rou
           */}
         </div>
 
-        <section className="smtp-coming-soon-card" style={{ maxWidth: '100%' }}>
+        <section className="smtp-coming-soon-card max-w-full" >
           <div className="smtp-coming-soon-inner">
             <div className="smtp-coming-soon-icon">
               <Activity size={24} />
