@@ -443,7 +443,7 @@ export function DashboardApp({ route }: { route: string }) {
           <X size={18} />
         </button>
       </div>
-      <div className="workspace-switch-wrap" ref={workspaceRef}>
+      <div className="workspace-switch-wrap relative z-[80]" ref={workspaceRef}>
         <button
           className="workspace-switch"
           onClick={() => setWorkspaceOpen(!workspaceOpen)}
@@ -471,7 +471,7 @@ export function DashboardApp({ route }: { route: string }) {
           <ChevronDown className="workspace-chevron" size={14} />
         </button>
         {workspaceOpen && (
-          <div className="workspace-menu">
+          <div className="workspace-menu z-[90] max-h-[min(360px,_calc(100vh_-_150px))] overflow-y-auto">
             <b>Workspaces</b>
             {workspaces.map((ws) => {
               const isCurrent = ws.id === activeWorkspace?.id
