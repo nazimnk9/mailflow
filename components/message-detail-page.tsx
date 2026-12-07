@@ -216,6 +216,28 @@ export function MessageDetailPage({
                   : '—'}
               </b>
             </div>
+            <div>
+              <small>OPENED</small>
+              <b>
+                {mail.opened_at
+                  ? `${new Date(mail.opened_at).toLocaleString([], {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })} (${mail.open_count ?? 1} ${(mail.open_count ?? 1) === 1 ? 'time' : 'times'})`
+                  : 'Not yet'}
+              </b>
+            </div>
+            <div>
+              <small>CLICKED</small>
+              <b>
+                {mail.clicked_at
+                  ? `${new Date(mail.clicked_at).toLocaleString([], {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })} (${mail.click_count ?? 1} ${(mail.click_count ?? 1) === 1 ? 'time' : 'times'})`
+                  : 'Not yet'}
+              </b>
+            </div>
           </div>
 
           {/* Error Banner if message status is failed or error returned */}

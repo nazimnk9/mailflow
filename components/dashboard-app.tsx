@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Activity, Bell, Blocks, Braces, ChartNoAxesCombined, Check, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, Loader2, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from '@/components/solar-icons'
+import { Activity, AlertCircle, Bell, Blocks, Braces, ChartNoAxesCombined, Check, CheckCheck, ChevronDown, CircleHelp, ContactRound, CreditCard, Globe2, Inbox, Kanban, LayoutDashboard, LayoutTemplate, LifeBuoy, ListFilter, Loader2, LogOut, MailCheck, Menu, MessageSquare, PanelLeftClose, PanelLeftOpen, Plus, Route, Search, Send, Settings2, ShieldBan, Sliders, Smartphone, Sparkles, UserCircle2, Users, Webhook, Workflow, X } from '@/components/solar-icons'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/brand-mark'
 import { DashboardTabEnhancer } from '@/components/dashboard/dashboard-tab-enhancer'
@@ -857,7 +857,24 @@ export function DashboardApp({ route }: { route: string }) {
           </div> */}
         </div>
       </header>
-      <main className="dashboard-content-area"><DashboardContent route={routePath} search={search} setSearch={setSearch} onAction={(message) => setNotice(message)} onOpenAction={openAction} completed={completed} onToggleChecklist={toggleChecklist} customRows={customRows} onImportRows={addCustomRows} onCreateRows={addCustomRows} /></main>
+      <main className="dashboard-content-area">
+        {activeWorkspace?.sending_blocked && (
+          <div
+            className="mb-5 p-4 rounded-[10px] bg-[#fef2f2] dark:bg-[rgba(239,68,68,0.14)] border border-solid border-[#fecaca] dark:border-[rgba(239,68,68,0.35)] text-[#b91c1c] dark:text-[#fca5a5] flex items-start gap-3"
+            role="alert"
+          >
+            <AlertCircle size={18} className="shrink-0 mt-0.5" />
+            <div className="text-[13.5px] leading-[1.5]">
+              <strong className="font-semibold">Sending is disabled for this account.</strong>{' '}
+              {activeWorkspace.sending_blocked_reason ? (
+                <span>{activeWorkspace.sending_blocked_reason} </span>
+              ) : null}
+              <span>Clean your contact list before sending again. Contact support to turn it back on.</span>
+            </div>
+          </div>
+        )}
+        <DashboardContent route={routePath} search={search} setSearch={setSearch} onAction={(message) => setNotice(message)} onOpenAction={openAction} completed={completed} onToggleChecklist={toggleChecklist} customRows={customRows} onImportRows={addCustomRows} onCreateRows={addCustomRows} />
+      </main>
     </div>
     {dialog && <div className="dialog-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setDialog(null) }}><section ref={dialogRef} className="action-dialog" role="dialog" aria-modal="true" aria-labelledby="action-dialog-title"><button className="dialog-close" aria-label="Close dialog" onClick={() => setDialog(null)}><X size={18} /></button>{dialogSuccess ? <div className="dialog-success"><span><Sparkles size={21} /></span><h2 id="action-dialog-title">All set</h2><p>{dialog === 'domain' ? 'Your demo domain verification was queued.' : dialog === 'ticket' ? 'Your demo support request was submitted. No message was sent.' : 'Your demo workspace has been updated.'}</p><button className="button button-primary" onClick={() => setDialog(null)}>Done</button></div> : <><div className="dialog-icon">{dialog === 'key' ? <Braces size={19} /> : dialog === 'domain' ? <Globe2 size={19} /> : dialog === 'ticket' ? <LifeBuoy size={19} /> : <ContactRound size={19} />}</div><div className="eyebrow">DEMO WORKSPACE</div><h2 id="action-dialog-title">{dialog === 'contact' ? 'Add a contact' : dialog === 'key' ? 'Create an API key' : dialog === 'domain' ? 'Add a sending domain' : dialog === 'list' ? 'Create a contact list' : dialog === 'form' ? 'Create a signup form' : dialog === 'ticket' ? 'Create a support ticket' : 'Add a contact attribute'}</h2><p>{dialog === 'contact' ? 'Add a sample subscriber to your audience.' : dialog === 'key' ? 'Create a masked demo credential for your integration.' : dialog === 'domain' ? 'Start domain authentication and verification.' : dialog === 'list' ? 'Create a list to organize your audience.' : dialog === 'form' ? 'Create a reusable signup form for your website.' : dialog === 'ticket' ? 'Tell our team what you need help with.' : 'Add an attribute to describe your contacts.'}</p><form onSubmit={submitAction} className="dialog-form">{dialog === 'contact' && <><label>Name<input placeholder="Jordan Rivera" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label><label>Email address<input type="email" placeholder="jordan@company.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'dialog-email-error' : undefined} {...register('email')} />{errors.email && <small id="dialog-email-error" role="alert">{errors.email.message}</small>}</label></>}{(dialog === 'key' || dialog === 'list' || dialog === 'form' || dialog === 'attribute') && <label>{dialog === 'key' ? 'Key name' : dialog === 'list' ? 'List name' : dialog === 'form' ? 'Form name' : 'Attribute name'}<input placeholder={dialog === 'key' ? 'Production · Core API' : dialog === 'list' ? 'Product updates' : dialog === 'form' ? 'Newsletter signup' : 'Lifecycle stage'} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label>}{dialog === 'domain' && <label>Sending domain<input placeholder="mail.yourcompany.com" aria-invalid={Boolean(errors.domain)} aria-describedby={errors.domain ? 'dialog-domain-error' : undefined} {...register('domain')} />{errors.domain && <small id="dialog-domain-error" role="alert">{errors.domain.message}</small>}</label>}{dialog === 'ticket' && <><label>Your name<input placeholder="Alex Morgan" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'dialog-name-error' : undefined} {...register('name')} />{errors.name && <small id="dialog-name-error" role="alert">{errors.name.message}</small>}</label><label>Email address<input type="email" placeholder="you@company.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'dialog-email-error' : undefined} {...register('email')} />{errors.email && <small id="dialog-email-error" role="alert">{errors.email.message}</small>}</label><label>How can we help?<textarea rows={4} placeholder="Describe what you need help with…" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'dialog-message-error' : undefined} {...register('message')} />{errors.message && <small id="dialog-message-error" role="alert">{errors.message.message}</small>}</label></>}<button type="submit" className="button button-primary dialog-submit" disabled={isSubmitting}>{isSubmitting ? 'Saving…' : dialog === 'contact' ? 'Add contact' : dialog === 'key' ? 'Create key' : dialog === 'domain' ? 'Continue to DNS setup' : dialog === 'list' ? 'Create list' : dialog === 'form' ? 'Create form' : dialog === 'ticket' ? 'Submit ticket' : 'Add attribute'}</button><span className="dialog-demo-note">No data is sent to an external service.</span></form></>}</section></div>}
     <CreateWorkspaceModal
@@ -874,6 +891,21 @@ export function DashboardApp({ route }: { route: string }) {
         setNotice(`Workspace "${wsName}" created and activated.`)
       }}
     />
-    {notice && <div className="toast-message" role="status"><span className="toast-check">✓</span>{notice}<button aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={14} /></button></div>}
+    {notice && (() => {
+      const isWarn = notice.startsWith('warning:')
+      const displayMsg = isWarn ? notice.slice('warning:'.length).trim() : notice
+      return (
+        <div
+          className={`toast-message ${isWarn ? 'border-[#fde68a] dark:border-[rgba(245,158,11,0.4)] bg-[#fffbeb] dark:bg-[#1f1708] text-[#92400e] dark:text-[#fbbf24]' : ''}`}
+          role={isWarn ? 'alert' : 'status'}
+        >
+          <span className={`toast-check ${isWarn ? 'bg-amber-500 text-white' : ''}`}>
+            {isWarn ? '!' : '✓'}
+          </span>
+          {displayMsg}
+          <button aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={14} /></button>
+        </div>
+      )
+    })()}
   </div>
 }

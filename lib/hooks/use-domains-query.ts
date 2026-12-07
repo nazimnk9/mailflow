@@ -65,3 +65,33 @@ export function useDeleteDomainMutation() {
     },
   })
 }
+
+/**
+ * Hook to verify domain DNS ("I've updated my DNS" — schedules follow-up checks)
+ */
+export function useVerifyDomainMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation<GetDomainByIdResponse, ApiError, string>({
+    mutationFn: (domainId: string) => domainsApi.verifyDomain(domainId),
+    onSuccess: (res, domainId) => {
+      queryClient.setQueryData([...DOMAINS_QUERY_KEY, domainId], res)
+      queryClient.invalidateQueries({ queryKey: DOMAINS_QUERY_KEY })
+    },
+  })
+}
+
+/**
+ * Hook to quietly check domain DNS without scheduling follow-up checks or emails
+ */
+export function useCheckDomainMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation<GetDomainByIdResponse, ApiError, string>({
+    mutationFn: (domainId: string) => domainsApi.checkDomain(domainId),
+    onSuccess: (res, domainId) => {
+      queryClient.setQueryData([...DOMAINS_QUERY_KEY, domainId], res)
+      queryClient.invalidateQueries({ queryKey: DOMAINS_QUERY_KEY })
+    },
+  })
+}

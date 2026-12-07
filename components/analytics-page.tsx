@@ -117,6 +117,12 @@ export function AnalyticsPage({
 
   const bounceRate = calcRate(totals.bounced, totals.sent)
   const failRate = calcRate(totals.failed, totals.sent)
+  const openedTotal = totals.opened ?? 0
+  const clickedTotal = totals.clicked ?? 0
+  const openRateDisplay =
+    totals.delivered > 0 ? `${((openedTotal / totals.delivered) * 100).toFixed(1)}%` : '—'
+  const clickRateDisplay =
+    totals.delivered > 0 ? `${((clickedTotal / totals.delivered) * 100).toFixed(1)}%` : '—'
 
   // Period-over-period deltas
   const sentDelta = calcPercentChange(totals.sent, previous.sent)
@@ -362,6 +368,22 @@ export function AnalyticsPage({
               <span className={(failedDelta.positive && !failedDelta.neutral) ? "text-[#dc2626]" : "text-[#15956d]"}>
                 {failedDelta.positive ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
                 {failedDelta.label} vs prev {days}d ({previous.failed.toLocaleString()})
+              </span>
+            </article>
+
+            <article>
+              <small>Open rate (approx.)</small>
+              <b>{openRateDisplay}</b>
+              <span className="text-[#2563eb] dark:text-[#60a5fa]">
+                {openedTotal.toLocaleString()} opens · some apps block images
+              </span>
+            </article>
+
+            <article>
+              <small>Click rate (reliable)</small>
+              <b>{clickRateDisplay}</b>
+              <span className="text-[#7c3aed] dark:text-[#a78bfa]">
+                {clickedTotal.toLocaleString()} verified link clicks
               </span>
             </article>
           </section>

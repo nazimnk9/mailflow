@@ -32,6 +32,10 @@ export interface MailItem {
   node?: string
   status: string
   error?: string
+  opened_at?: string | null
+  clicked_at?: string | null
+  open_count?: number
+  click_count?: number
   events?: MailEvent[]
   created_at: string
 }
@@ -49,6 +53,7 @@ export interface SendMailPayload {
   headers?: Record<string, string>
   attachments?: MailAttachment[] | string[]
   node?: 'node-158' | 'node-253' | string
+  track?: boolean
 }
 
 export interface SendMailResponse {
@@ -83,6 +88,8 @@ export interface MailStatsCounts {
   delivered: number
   bounced: number
   failed: number
+  opened?: number
+  clicked?: number
 }
 
 export interface MailStatsDailyItem extends MailStatsCounts {

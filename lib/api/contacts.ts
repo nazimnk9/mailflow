@@ -10,6 +10,7 @@ export interface ContactItem {
   attributes?: Record<string, unknown>
   tags: string[]
   status: ContactStatus
+  is_blocked?: boolean
   created_at: string
   updated_at: string
 }
@@ -86,6 +87,7 @@ export interface ImportContactsResult {
   created: number
   existing: number
   invalid: number
+  blocked?: string[]
 }
 
 export interface ImportContactsResponse {

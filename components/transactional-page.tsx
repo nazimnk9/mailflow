@@ -108,6 +108,8 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
   // Submission feedback
   const [lastSentItem, setLastSentItem] = useState<MailItem | null>(null)
   const [apiError, setApiError] = useState<string | null>(null)
+  const [toFieldError, setToFieldError] = useState<string | null>(null)
+  const [trackOpensAndClicks, setTrackOpensAndClicks] = useState(true)
 
   // Attachment preview modal state
   const [previewModalOpen, setPreviewModalOpen] = useState(false)
@@ -386,6 +388,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
         formData.append('subject', subject.trim())
         formData.append('text', emailContent.text.trim() || `Test message: ${subject.trim()}`)
         formData.append('html', emailContent.html.trim() || `<p>${subject.trim()}</p>`)
+        formData.append('track', String(trackOpensAndClicks))
         if (headersObj && Object.keys(headersObj).length > 0) {
           formData.append('headers', JSON.stringify(headersObj))
         }
@@ -404,6 +407,7 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
           subject: subject.trim(),
           text: emailContent.text.trim() || `Test message: ${subject.trim()}`,
           html: emailContent.html.trim() || `<p>${subject.trim()}</p>`,
+          track: trackOpensAndClicks,
           ...(fromName.trim() ? { from_name: fromName.trim() } : {}),
           ...(cleanCc.length > 0 ? { cc: cleanCc } : {}),
           ...(cleanBcc.length > 0 ? { bcc: cleanBcc } : {}),
@@ -427,12 +431,20 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
       if (res && (res.data || res.success)) {
         if (res.data) setLastSentItem(res.data)
         setApiError(null)
+        setToFieldError(null)
         setAttachments([])
         if (fileInputRef.current) fileInputRef.current.value = ''
         onAction(`Message successfully sent to ${cleanTo.join(', ')} via ${selectedNode}.`)
         refetchMails()
       }
     } catch (err: unknown) {
+      const apiErr = err as { errors?: { to?: string[] | string } }
+      const toErr = apiErr?.errors?.to
+      if (toErr) {
+        setToFieldError(Array.isArray(toErr) ? toErr.join(' ') : String(toErr))
+      } else {
+        setToFieldError(null)
+      }
       const errorMsg = formatApiErrorMessage(err, 'Failed to send transactional message.')
       setApiError(errorMsg)
       onAction(`Send failed: ${errorMsg}`)
@@ -725,13 +737,21 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
                   onChange={(e) => {
                     setRecipient(e.target.value)
                     setApiError(null)
+                    setToFieldError(null)
                   }}
                   placeholder="customer@example.com (comma separated for multiple)"
-                  className="form-input"
+                  className={`form-input ${toFieldError ? 'border-rose-500' : ''}`}
+                  aria-invalid={Boolean(toFieldError)}
                 />
-                <span className="field-helper">
-                  Recipient email address or comma-separated list.
-                </span>
+                {toFieldError ? (
+                  <p className="mt-1 text-[12.5px] font-medium text-[#dc2626] dark:text-[#fca5a5]" role="alert">
+                    {toFieldError}
+                  </p>
+                ) : (
+                  <span className="field-helper">
+                    Recipient email address or comma-separated list.
+                  </span>
+                )}
               </label>
 
               {/* Node Selector - ONLY 2 options: node-158 and node-253 */}
@@ -1015,11 +1035,22 @@ export function TransactionalPage({ onAction }: { onAction: (message: string) =>
             )}
           </div>
 
-          {/* Footer with Send Button */}
+          {/* Footer with Track Toggle & Send Button */}
           <div className="transactional-form-footer">
-            <span>
-              <ShieldCheck size={14} /> Messages are dispatched via verified production cluster
-            </span>
+            <div className="flex flex-wrap items-center gap-4">
+              <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[#0f172a] dark:text-[#f8fafc] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={trackOpensAndClicks}
+                  onChange={(e) => setTrackOpensAndClicks(e.target.checked)}
+                  className="w-4 h-4 accent-[#1374f8] rounded cursor-pointer"
+                />
+                <span>Track opens and clicks</span>
+              </label>
+              <span className="text-[12.5px] text-[#64748b] dark:text-[#94a3b8] inline-flex items-center gap-1.5">
+                <ShieldCheck size={14} /> Verified production cluster
+              </span>
+            </div>
             <div className="transactional-footer-actions">
               {apiError && (
                 <div className="transactional-footer-error" role="alert">

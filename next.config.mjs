@@ -1,7 +1,23 @@
+const apiBase =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://mailer-backend.metrovps.art/api'
+const backendOrigin = apiBase.replace(/\/api\/?$/, '').replace(/\/$/, '')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
     unoptimized: true,
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/t/:kind/:token',
+        destination: `${backendOrigin}/t/:kind/:token`,
+      },
+      {
+        source: '/unsubscribe/:token',
+        destination: `${backendOrigin}/unsubscribe/:token`,
+      },
+    ]
   },
   async headers() {
     return [{

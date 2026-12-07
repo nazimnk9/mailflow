@@ -14,6 +14,8 @@ export interface WorkspaceItem {
   name: string
   image_url: string
   access: WorkspaceAccessRole
+  sending_blocked?: boolean
+  sending_blocked_reason?: string
 }
 
 export interface WorkspaceInvitation {

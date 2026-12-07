@@ -38,6 +38,7 @@ import { AnalyticsPage } from '@/components/analytics-page'
 import { SettingsPage } from '@/components/settings-page'
 import { PackagesManagement } from '@/components/packages-management'
 import { SuppressionsPage } from '@/components/suppressions-page'
+import { WebhooksPage } from '@/components/webhooks-page'
 
 type Props = { route: string; search: string; setSearch: (value: string) => void; onAction: (message: string) => void; onOpenAction: (action: 'contact' | 'key' | 'domain' | 'list' | 'form' | 'attribute' | 'ticket' | null) => void; completed: string[]; onToggleChecklist: (id: string) => void; customRows: MockRow[]; onImportRows: (rows: MockRow[]) => void; onCreateRows: (rows: MockRow[]) => void }
 const titles: Record<string, [string, string]> = {
@@ -156,7 +157,7 @@ export function DashboardContent(props: Props) {
   if (route.startsWith('settings')) return <SettingsPage route={route} selectedTab={selectedSettingsTab} setSelectedTab={setSelectedSettingsTab} onAction={onAction} saved={saved} setSaved={setSaved} showPassword={showPassword} setShowPassword={setShowPassword} />
   if (route.startsWith('domains')) return <DomainsManagement route={route} onAction={onAction} copiedRecord={copiedRecord} copyText={copyText} />
   if (route.startsWith('api-keys')) return <ApiKeysManagement route={route} onAction={onAction} />
-  if (route === 'webhooks') return <DeveloperPage route={route} codeTab={codeTab} setCodeTab={setCodeTab} onAction={onAction} copyText={copyText} />
+  if (route === 'webhooks' || route.startsWith('webhooks/')) return <WebhooksPage onAction={onAction} />
   if (route.startsWith('analytics')) return <AnalyticsPage route={route} onAction={onAction} />
   if (route.startsWith('integrations')) return <IntegrationPage onAction={onAction} />
   if (route.startsWith('packages') || route.startsWith('billing')) return <PackagesManagement route={route} onAction={onAction} />

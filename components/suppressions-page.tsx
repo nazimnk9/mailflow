@@ -34,6 +34,8 @@ import {
   useDeleteSuppressionMutation,
   useSuppressionsQuery,
 } from '@/lib/hooks/use-suppressions-query'
+import { authToken } from '@/lib/auth-token'
+import { useWorkspacesQuery } from '@/lib/hooks/use-workspaces-query'
 
 type Props = {
   route?: string
@@ -82,6 +84,14 @@ function getReasonBadgeStyle(reason: string): { bg: string; color: string; borde
 }
 
 export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
+  const { data: workspacesRes } = useWorkspacesQuery()
+  const isReadOnly = useMemo(() => {
+    const list = workspacesRes?.data?.workspaces ?? []
+    const storedId = typeof window !== 'undefined' ? authToken.getWorkspaceId() : null
+    const active = list.find((w) => w.id === storedId) ?? list[0]
+    return active?.access === 'read'
+  }, [workspacesRes])
+
   // Server-side filter & pagination state
   const [reasonFilter, setReasonFilter] = useState<string>(() => getReasonFromRoute(route))
   const [searchInput, setSearchInput] = useState('')
@@ -279,15 +289,16 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
 
           <DataExportMenu rows={exportRows} fileName="nanomailer-suppressions" onAction={onAction} />
 
-          <button
-            type="button"
-            className="button button-primary whitespace-nowrap"
-            
-            onClick={handleOpenAddModal}
-          >
-            <Plus size={15} />
-            <span>Suppress address</span>
-          </button>
+          {!isReadOnly && (
+            <button
+              type="button"
+              className="button button-primary whitespace-nowrap"
+              onClick={handleOpenAddModal}
+            >
+              <Plus size={15} />
+              <span>Suppress address</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -552,18 +563,22 @@ export function SuppressionsPage({ route = 'suppressions', onAction }: Props) {
                               setMenuAnchorRect(null)
                             }}
                           />
-                          <RowActionDivider />
-                          <RowActionMenuItem
-                            icon={Trash2}
-                            label="Remove suppression"
-                            isDanger
-                            onClick={() => {
-                              setDeleteError(null)
-                              setDeleteTarget(item)
-                              setExpandedId(null)
-                              setMenuAnchorRect(null)
-                            }}
-                          />
+                          {!isReadOnly && (
+                            <>
+                              <RowActionDivider />
+                              <RowActionMenuItem
+                                icon={Trash2}
+                                label="Remove suppression"
+                                isDanger
+                                onClick={() => {
+                                  setDeleteError(null)
+                                  setDeleteTarget(item)
+                                  setExpandedId(null)
+                                  setMenuAnchorRect(null)
+                                }}
+                              />
+                            </>
+                          )}
                         </FloatingRowActionMenu>
                       </td>
                     </tr>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   Activity,
@@ -24,10 +24,12 @@ import {
   X,
 } from '@/components/solar-icons'
 import {
+  useCheckDomainMutation,
   useCreateDomainMutation,
   useDeleteDomainMutation,
   useDomainByIdQuery,
   useDomainsQuery,
+  useVerifyDomainMutation,
 } from '@/lib/hooks/use-domains-query'
 import type { DnsRecord, DomainItem } from '@/lib/api/domains'
 import { formatApiErrorMessage } from '@/lib/api-client'
@@ -59,6 +61,40 @@ export function DomainsManagement({
   // Mutations
   const createDomainMutation = useCreateDomainMutation()
   const deleteDomainMutation = useDeleteDomainMutation()
+  const verifyDomainMutation = useVerifyDomainMutation()
+  const checkDomainMutation = useCheckDomainMutation()
+
+  const handleVerifyDomain = async (domainId: string, domainName: string) => {
+    try {
+      const res = await verifyDomainMutation.mutateAsync(domainId)
+      onAction(
+        res?.message ||
+          (res?.data?.is_verified
+            ? 'Domain verified. You can start sending.'
+            : `DNS check initiated for ${domainName}.`)
+      )
+    } catch (err) {
+      onAction(formatApiErrorMessage(err, `Failed to verify ${domainName}.`))
+    }
+  }
+
+  const handleQuietCheckDomain = async (domainId: string, domainName?: string, silent = false) => {
+    try {
+      const res = await checkDomainMutation.mutateAsync(domainId)
+      if (!silent) {
+        onAction(
+          res?.message ||
+            (res?.data?.is_verified
+              ? 'Domain verified. You can start sending.'
+              : `Checked DNS records for ${domainName || 'domain'}.`)
+        )
+      }
+    } catch (err) {
+      if (!silent) {
+        onAction(formatApiErrorMessage(err, `Failed to check DNS for ${domainName || 'domain'}.`))
+      }
+    }
+  }
 
   // Local state
   const [selectedDomainId, setSelectedDomainId] = useState<string | null>(null)
@@ -80,6 +116,17 @@ export function DomainsManagement({
   const domainsList = useMemo(() => {
     return domainsResponse?.data || []
   }, [domainsResponse])
+
+  // Quiet polling via check-domain while an unverified domain panel is open
+  useEffect(() => {
+    if (!selectedDomainId) return
+    const target = domainsList.find((d) => d.id === selectedDomainId)
+    if (!target || target.is_verified) return
+    const timer = window.setInterval(() => {
+      checkDomainMutation.mutate(selectedDomainId)
+    }, 15000)
+    return () => window.clearInterval(timer)
+  }, [selectedDomainId, domainsList, checkDomainMutation])
 
   // Filtered domains
   const filteredDomains = useMemo(() => {
@@ -547,21 +594,31 @@ export function DomainsManagement({
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        className="button button-secondary"
-                        disabled={isSingleRefetching}
-                        onClick={() => {
-                          refetchSingleDomain()
-                          onAction(`Checking DNS records for ${domain.name}…`)
-                        }}
-                      >
-                        <RefreshCw
-                          size={13}
-                          className={isSingleRefetching ? 'animate-spin' : ''}
-                        />
-                        <span>Check DNS status</span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          className="button button-primary"
+                          disabled={verifyDomainMutation.isPending}
+                          onClick={() => handleVerifyDomain(domain.id, domain.name)}
+                        >
+                          <ShieldCheck size={13} />
+                          <span>
+                            {verifyDomainMutation.isPending ? 'Verifying…' : "I've updated my DNS"}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="button button-secondary"
+                          disabled={checkDomainMutation.isPending || isSingleRefetching}
+                          onClick={() => handleQuietCheckDomain(domain.id, domain.name)}
+                        >
+                          <RefreshCw
+                            size={13}
+                            className={checkDomainMutation.isPending || isSingleRefetching ? 'animate-spin' : ''}
+                          />
+                          <span>Refresh status</span>
+                        </button>
+                      </div>
                     </div>
 
                     {isSingleLoading ? (
@@ -672,10 +729,11 @@ function DnsRecordRow({
   const isCopiedHost = copiedRecord === record.host
 
   const purposeLower = (record.purpose || 'dns').toLowerCase()
+  const isBounceOptional = purposeLower.includes('bounce')
 
   return (
     <article className="dns-record-card">
-      {/* 1. Header Row: Purpose pill, Type pill, Priority (if present), Status badge */}
+      {/* 1. Header Row: Purpose pill, Type pill, Optional badge, Priority (if present), Status badge */}
       <div className="dns-record-card-head">
         <div className="dns-record-tags">
           <span className={`dns-purpose-badge dns-purpose-${purposeLower}`}>
@@ -683,6 +741,12 @@ function DnsRecordRow({
           </span>
 
           <span className="dns-type-badge">{record.type}</span>
+
+          {isBounceOptional && (
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f1f5f9] dark:bg-[#1e293b] text-[#64748b] dark:text-[#94a3b8] border border-solid border-[#cbd5e1] dark:border-[#475569]">
+              Optional
+            </span>
+          )}
 
           {record.priority !== undefined && record.priority !== null && (
             <span className="dns-priority-badge">
@@ -694,11 +758,11 @@ function DnsRecordRow({
         <div className="dns-record-status-wrap">
           {record.is_verified ? (
             <span className="domain-badge-verified">
-              <Check size={12} /> Verified
+              <CheckCircle2 size={12} /> Verified
             </span>
           ) : (
             <span className="domain-badge-pending">
-              <Clock size={12} /> Pending DNS
+              <X size={12} /> {isBounceOptional ? 'Not matched (optional)' : 'Not matched'}
             </span>
           )}
         </div>

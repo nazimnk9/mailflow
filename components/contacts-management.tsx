@@ -639,7 +639,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       {
         onSuccess: (res) => {
           setCreateContactOpen(false)
-          onAction(res.message || `Contact “${res.data?.email || contactEmail}” added.`)
+          const msg = res.message || `Contact “${res.data?.email || contactEmail}” added.`
+          onAction(res.data?.is_blocked ? `warning:${msg}` : msg)
         },
         onError: (err) => {
           setContactFormError(formatApiErrorMessage(err))
@@ -688,7 +689,8 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       {
         onSuccess: (res) => {
           setEditContactTarget(null)
-          onAction(res.message || `Contact “${res.data?.email || contactEmail}” saved.`)
+          const msg = res.message || `Contact “${res.data?.email || contactEmail}” saved.`
+          onAction(res.data?.is_blocked ? `warning:${msg}` : msg)
         },
         onError: (err) => {
           setContactFormError(formatApiErrorMessage(err))
@@ -757,7 +759,14 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
       {
         onSuccess: (res) => {
           if (res.data) setImportResult(res.data)
-          onAction(res.message || 'Contacts imported successfully.')
+          const blockedList = res.data?.blocked
+          if (Array.isArray(blockedList) && blockedList.length > 0) {
+            onAction(
+              `warning:${res.message || `Imported ${res.data?.created ?? 0} contacts. Blocked (${blockedList.length}): ${blockedList.slice(0, 3).join(', ')}`}`
+            )
+          } else {
+            onAction(res.message || 'Contacts imported successfully.')
+          }
         },
         onError: (err) => {
           setImportError(formatApiErrorMessage(err))
@@ -1502,6 +1511,19 @@ export function ContactsManagement({ route = 'contacts', onAction }: ContactsMan
                     <span>Invalid</span>
                   </div>
                 </div>
+                {Array.isArray(importResult.blocked) && importResult.blocked.length > 0 && (
+                  <div className="mt-2.5 p-2.5 rounded-[6px] bg-[#fffbeb] dark:bg-[rgba(245,158,11,0.14)] border border-solid border-[#fde68a] dark:border-[rgba(245,158,11,0.35)] text-[#92400e] dark:text-[#fbbf24] text-[12.5px]">
+                    <strong>
+                      Blocked and won&apos;t receive mail ({importResult.blocked.length}):
+                    </strong>{' '}
+                    <span>
+                      {importResult.blocked.slice(0, 4).join(', ')}
+                      {importResult.blocked.length > 4
+                        ? ` and ${importResult.blocked.length - 4} more`
+                        : ''}
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 

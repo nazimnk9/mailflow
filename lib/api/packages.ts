@@ -9,6 +9,7 @@ export interface PackageItem {
   monthly_emails: number
   features: string[]
   is_default: boolean
+  dedicated_ip?: boolean
 }
 
 export interface PackageRequestItem {

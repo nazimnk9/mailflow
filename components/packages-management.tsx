@@ -31,6 +31,7 @@ import {
   useRequestPackageMutation,
   useSubscriptionQuery,
 } from '@/lib/hooks/use-packages-query'
+import { DedicatedIpPanel } from '@/components/packages/dedicated-ip-panel'
 
 function formatPrice(price: number): string {
   if (!price || price <= 0) return 'Free'
@@ -396,6 +397,14 @@ export function PackagesManagement({
           )}
 
           {/* ================================================================ */}
+          {/* DEDICATED IP MANAGEMENT PANEL                                    */}
+          {/* ================================================================ */}
+          <DedicatedIpPanel
+            packageAllowsDedicatedIp={Boolean(currentPackage?.dedicated_ip)}
+            onAction={onAction}
+          />
+
+          {/* ================================================================ */}
           {/* AVAILABLE PACKAGES GRID                                          */}
           {/* ================================================================ */}
           <section className="mb-6">
@@ -502,6 +511,14 @@ export function PackagesManagement({
                             </small>
                             <strong className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
                               {pkg.monthly_emails.toLocaleString()}
+                            </strong>
+                          </div>
+                          <div>
+                            <small className="block text-[11px] text-[#64748b] dark:text-[#94a3b8]">
+                              Sending IP
+                            </small>
+                            <strong className="text-[14px] text-[#0f172a] dark:text-[#f8fafc]">
+                              {pkg.dedicated_ip ? 'Dedicated IP' : 'Shared Pool'}
                             </strong>
                           </div>
                         </div>

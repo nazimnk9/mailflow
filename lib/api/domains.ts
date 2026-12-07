@@ -6,7 +6,7 @@ export interface DnsRecord {
   type: string
   host: string
   value: string
-  priority: number
+  priority: number | null
   is_verified: boolean
 }
 
@@ -98,6 +98,16 @@ export const domainsApi = {
    */
   verifyDomain(domainId: string): Promise<GetDomainByIdResponse> {
     return apiClient<GetDomainByIdResponse>(`/v1/domains/verify-domain/${domainId}`, {
+      method: 'POST',
+    })
+  },
+
+  /**
+   * Quiet DNS check without scheduling follow-up checks or emails
+   * POST /api/v1/domains/check-domain/{domain_id}
+   */
+  checkDomain(domainId: string): Promise<GetDomainByIdResponse> {
+    return apiClient<GetDomainByIdResponse>(`/v1/domains/check-domain/${domainId}`, {
       method: 'POST',
     })
   },

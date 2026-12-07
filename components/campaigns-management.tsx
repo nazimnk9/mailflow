@@ -2000,8 +2000,8 @@ function CampaignReportView({
   const failed = stats.failed ?? 0
 
   const deliveryRate = totalSent > 0 ? Math.round((delivered / totalSent) * 100) : 100
-  const openRate = delivered > 0 ? Math.round((opened / delivered) * 100) : 0
-  const clickRate = opened > 0 ? Math.round((clicked / opened) * 100) : 0
+  const openRateDisplay = delivered > 0 ? `${Math.round((opened / delivered) * 100)}%` : '—'
+  const clickRateDisplay = delivered > 0 ? `${Math.round((clicked / delivered) * 100)}%` : '—'
 
   return (
     <>
@@ -2063,16 +2063,16 @@ function CampaignReportView({
         </article>
         <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
           <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Opens (Rate)</div>
-          <b className="text-[24px] text-[#2563eb]">{openRate}%</b>
+          <b className="text-[24px] text-[#2563eb]">{openRateDisplay}</b>
           <div className="text-[#64748b] dark:text-[#94a3b8] text-[12px] mt-1">
-            {opened.toLocaleString()} total opens
+            {opened.toLocaleString()} opens (approx.; images may be blocked)
           </div>
         </article>
         <article className="stat-card p-4 bg-[#fff] dark:bg-[#111827] border border-solid border-[#e2e8f0] dark:border-[#475569] rounded-[10px]" >
           <div className="text-[#64748b] dark:text-[#94a3b8] text-[13px] mb-1.5">Clicks (Rate)</div>
-          <b className="text-[24px] text-[#7c3aed]">{clickRate}%</b>
+          <b className="text-[24px] text-[#7c3aed]">{clickRateDisplay}</b>
           <div className="text-[#64748b] dark:text-[#94a3b8] text-[12px] mt-1">
-            {clicked.toLocaleString()} link clicks
+            {clicked.toLocaleString()} link clicks (reliable)
           </div>
         </article>
       </section>
