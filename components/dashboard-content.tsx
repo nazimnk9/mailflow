@@ -28,6 +28,8 @@ import { MessageDetailPage } from '@/components/message-detail-page'
 import { StatusBadge } from '@/components/status-badge'
 import { useDomainsQuery } from '@/lib/hooks/use-domains-query'
 import { useCampaignsQuery } from '@/lib/hooks/use-campaigns-query'
+import { useMailStatsQuery } from '@/lib/hooks/use-mails-query'
+import { useWorkspacesQuery } from '@/lib/hooks/use-workspaces-query'
 import { useProfileQuery } from '@/lib/hooks/use-auth-mutations'
 import { authToken } from '@/lib/auth-token'
 import { ApiKeysManagement } from '@/components/api-keys-management'
@@ -388,8 +390,16 @@ function Overview({ onAction, onOpenAction }: Props & { selectedRange: string; s
     return () => window.clearInterval(timer)
   }, [])
 
-  const { data: domainsResponse } = useDomainsQuery()
+  const { data: domainsResponse, isLoading: isLoadingDomains } = useDomainsQuery()
   const liveDomains = domainsResponse?.data ?? []
+
+  const { data: mailStatsRes } = useMailStatsQuery(30)
+  const { data: workspacesRes } = useWorkspacesQuery()
+  const activeWorkspace = useMemo(() => {
+    const list = workspacesRes?.data?.workspaces ?? []
+    const storedId = typeof window !== 'undefined' ? authToken.getWorkspaceId() : null
+    return list.find((w) => w.id === storedId) ?? list[0] ?? null
+  }, [workspacesRes])
 
   const { data: campaignsResponse, isLoading: isLoadingCampaigns } = useCampaignsQuery({ page_size: 5 })
   const liveCampaigns = useMemo(() => extractCampaigns(campaignsResponse), [campaignsResponse])
@@ -405,17 +415,62 @@ function Overview({ onAction, onOpenAction }: Props & { selectedRange: string; s
     }
   }
 
-  const displayDomains = liveDomains.length > 0
-    ? liveDomains.slice(0, 3)
-    : [
-      { id: '1', name: 'mail.nanomailer.com', is_verified: true },
-      { id: '2', name: 'updates.nanomailer.com', is_verified: true },
-      { id: '3', name: 'mg.nanomailer.net', is_verified: false },
-    ]
+  const displayDomains = liveDomains.slice(0, 3)
+  const verifiedCount = liveDomains.filter((d) => d.is_verified).length
+  const domainScore = liveDomains.length > 0 ? Math.round((verifiedCount / liveDomains.length) * 100) : 0
 
-  const verifiedCount = displayDomains.filter((d) => d.is_verified).length
-  const healthScore = Math.min(100, Math.max(70, Math.round((verifiedCount / displayDomains.length) * 100)))
-  const healthLabel = healthScore >= 90 ? 'Excellent' : healthScore >= 75 ? 'Good' : 'Needs attention'
+  const mailTotals = mailStatsRes?.data?.totals
+  const mailPrev = mailStatsRes?.data?.previous
+  const currentDeliveryRate =
+    mailTotals && mailTotals.sent > 0 ? (mailTotals.delivered / mailTotals.sent) * 100 : null
+  const prevDeliveryRate =
+    mailPrev && mailPrev.sent > 0 ? (mailPrev.delivered / mailPrev.sent) * 100 : null
+  const deliverabilityDelta =
+    currentDeliveryRate !== null && prevDeliveryRate !== null
+      ? currentDeliveryRate - prevDeliveryRate
+      : null
+
+  const healthScore = activeWorkspace?.sending_blocked
+    ? 0
+    : liveDomains.length === 0 && currentDeliveryRate === null
+      ? 0
+      : currentDeliveryRate !== null && liveDomains.length > 0
+        ? Math.round(domainScore * 0.5 + currentDeliveryRate * 0.5)
+        : liveDomains.length > 0
+          ? domainScore
+          : Math.round(currentDeliveryRate ?? 0)
+
+  const healthLabel = activeWorkspace?.sending_blocked
+    ? 'Sending Blocked'
+    : isLoadingDomains
+      ? 'Checking…'
+      : liveDomains.length === 0
+        ? 'Setup Required'
+        : healthScore >= 90
+          ? 'Excellent'
+          : healthScore >= 70
+            ? 'Good'
+            : 'Needs attention'
+
+  const healthSubtext = activeWorkspace?.sending_blocked
+    ? activeWorkspace.sending_blocked_reason || 'Sending is disabled for this workspace'
+    : isLoadingDomains
+      ? 'Loading live domain & delivery health'
+      : liveDomains.length === 0
+        ? 'Add & verify a sending domain to begin'
+        : healthScore >= 90
+          ? 'Domains verified & delivery health is strong'
+          : healthScore >= 70
+            ? 'Authentication & delivery are active'
+            : 'Verify your remaining domain DNS records'
+
+  const healthTrendText =
+    deliverabilityDelta !== null
+      ? `${deliverabilityDelta >= 0 ? '+' : ''}${deliverabilityDelta.toFixed(1)}% deliverability vs prev 30d`
+      : currentDeliveryRate !== null
+        ? `${currentDeliveryRate.toFixed(1)}% delivery rate (30d)`
+        : `${verifiedCount} of ${liveDomains.length} domains verified`
+
   const radius = 38
   const circumference = 2 * Math.PI * radius
   const strokeDashoffset = circumference - (healthScore / 100) * circumference
@@ -516,7 +571,7 @@ function Overview({ onAction, onOpenAction }: Props & { selectedRange: string; s
           })}
         </div>
       )}
-    </article><article className="dashboard-panel domain-health-panel"><div className="panel-heading"><div><div className="health-panel-eyebrow"><ShieldCheck size={14} /> REPUTATION &amp; DELIVERABILITY</div><h2>Sending health</h2><p>Authentication &amp; reputation across your sending domains</p></div><button className="panel-more" aria-label="Domain health options" onClick={() => onAction('Domain health options opened.')}>···</button></div><div className="health-score-row"><div className="health-meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r={radius} className="meter-bg" /><circle className="health-meter-value" cx="50" cy="50" r={radius} style={{ strokeDasharray: circumference, strokeDashoffset }} /></svg><span className="health-meter-score">{healthScore}</span></div><div className="health-score-details"><b className="health-rating-title">{healthLabel}</b><small className="health-rating-sub">Reputation is healthy &amp; trusted</small><span className="health-trend"><ArrowUpRight size={14} /> +2.4% deliverability</span></div></div><div className="domain-health-list">{displayDomains.map((domain) => (<Link href="/app/domains" key={domain.id} className="domain-health-item"><div className="domain-item-left"><span className={`domain-icon ${domain.is_verified ? 'domain-icon-verified' : 'domain-icon-warn'}`}>{domain.is_verified ? <ShieldCheck size={18} /> : <Globe2 size={18} />}</span><div className="domain-item-meta"><b className="domain-name-text">{domain.name}</b><small className="domain-status-note">{domain.is_verified ? 'SPF, DKIM & DMARC Authenticated' : 'DNS Verification Pending'}</small></div></div><StatusBadge status={domain.is_verified ? 'Verified' : 'Action needed'} /></Link>))}</div><Link href="/app/domains" className="domain-health-link"><span>Manage sending domains</span><ArrowRight size={15} /></Link></article></section>
+    </article><article className="dashboard-panel domain-health-panel"><div className="panel-heading"><div><div className="health-panel-eyebrow"><ShieldCheck size={14} /> REPUTATION &amp; DELIVERABILITY</div><h2>Sending health</h2><p>Authentication &amp; reputation across your sending domains</p></div><Link href="/app/domains" className="panel-more" aria-label="Manage sending domains">···</Link></div><div className="health-score-row"><div className="health-meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r={radius} className="meter-bg" /><circle className="health-meter-value" cx="50" cy="50" r={radius} style={{ strokeDasharray: circumference, strokeDashoffset }} /></svg><span className="health-meter-score">{isLoadingDomains ? '—' : healthScore}</span></div><div className="health-score-details"><b className="health-rating-title">{healthLabel}</b><small className="health-rating-sub">{healthSubtext}</small><span className="health-trend"><ArrowUpRight size={14} /> {healthTrendText}</span></div></div><div className="domain-health-list">{isLoadingDomains ? (<div className="p-3 text-[13px] text-[#64748b] dark:text-[#94a3b8]">Loading sending domains…</div>) : displayDomains.length === 0 ? (<div className="p-4 rounded-[10px] bg-[#f8fafc] dark:bg-[#0f172a] border border-solid border-[#e2e8f0] dark:border-[#475569] text-[13px] text-[#64748b] dark:text-[#94a3b8]">No sending domains configured yet. Add a domain to authenticate SPF, DKIM, and DMARC.</div>) : (displayDomains.map((domain) => (<Link href="/app/domains" key={domain.id} className="domain-health-item"><div className="domain-item-left"><span className={`domain-icon ${domain.is_verified ? 'domain-icon-verified' : 'domain-icon-warn'}`}>{domain.is_verified ? <ShieldCheck size={18} /> : <Globe2 size={18} />}</span><div className="domain-item-meta"><b className="domain-name-text">{domain.name}</b><small className="domain-status-note">{domain.is_verified ? 'SPF, DKIM & DMARC Authenticated' : 'DNS Verification Pending'}</small></div></div><StatusBadge status={domain.is_verified ? 'Verified' : 'Action needed'} /></Link>)))}</div><Link href="/app/domains" className="domain-health-link"><span>Manage sending domains</span><ArrowRight size={15} /></Link></article></section>
     <section className="quick-actions-row"><div><span className="quick-actions-icon"><Sparkles size={16} /></span><span><b>Ready to make your next move?</b><small>Everything you need to keep your email program growing.</small></span></div><button onClick={() => onOpenAction('contact')}><Plus size={15} /> Add a contact</button><button onClick={() => { window.location.href = '/app/campaigns/create' }}><Send size={15} /> Create a campaign</button><button onClick={() => window.location.href = '/app/api-keys/docs'}><Braces size={15} /> Explore the API</button></section>
   </>
 }
